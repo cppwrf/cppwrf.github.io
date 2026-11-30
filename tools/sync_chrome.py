@@ -28,7 +28,6 @@ NAV = [
     ("bugs.html", "Bugs"),
     ("forecast.html", "Forecast"),
     ("docs.html", "Docs"),
-    ("demo.html", "Demo"),
     ("cite.html", "Cite"),
 ]
 
