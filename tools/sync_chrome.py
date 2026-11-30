@@ -40,7 +40,7 @@ HEAD = """<!-- chrome:head -->
   <link rel="apple-touch-icon" href="{p}assets/mark.png">
   <link rel="preload" href="{p}assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{p}styles.css">
+  <link rel="stylesheet" href="{p}styles.css?v=20261201">
   <script>document.documentElement.className="js";try{{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
   <script src="{p}assets/site.js" defer></script>
   <!-- /chrome:head -->"""
