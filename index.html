@@ -1,32 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CPPWRF is a C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.">
-  <title>CPPWRF | A C++20/CUDA port of WRF-ARW</title>
+  <title>CPPWRF · WRF-ARW 4.8.0 in C++20 and CUDA</title>
+  <meta name="description" content="CPPWRF is a C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs. In verified configurations its output is bit-identical to the WRF v4.8.0 gfortran 14.2 / glibc 2.41 reference builds.">
   <link rel="canonical" href="https://cppwrf.org/">
   <meta property="og:site_name" content="CPPWRF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CPPWRF | A C++20/CUDA port of WRF-ARW">
+  <meta property="og:title" content="CPPWRF · WRF-ARW 4.8.0 in C++20 and CUDA">
   <meta property="og:description" content="CPPWRF is a C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.">
   <meta property="og:url" content="https://cppwrf.org/">
   <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
   <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- chrome:head -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="assets/mark.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="assets/site.js" defer></script>
+  <!-- /chrome:head -->
 </head>
 <body>
+<!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="index.html"><picture><source srcset="assets/mark-dark.png" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/mark.png" alt="" width="44" height="44"></picture><span class="brand-word">CPPWRF</span></a>
-    <nav aria-label="Main">
-      <ul class="site-nav">
-        <li><a href="index.html" aria-current="page">Home</a></li>
+  <div class="shell head-bar">
+    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Overview</a></li>
         <li><a href="verification.html">Verification</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="docs.html">Docs</a></li>
@@ -34,69 +43,216 @@
         <li><a href="cite.html">Cite</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2" title="Latest release">v1.6.2</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </div>
 </header>
+<!-- /chrome:header -->
 <main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="project">
-    <div class="shell hero-layout">
+
+  <section class="hero" aria-labelledby="title">
+    <div class="shell">
       <div>
-        <p class="eyebrow">WRF-ARW v4.8.0 · CPPWRF v1.6.2</p>
-        <h1 id="project">CPPWRF</h1>
-        <p class="tagline">A C++20/CUDA port of the WRF-ARW weather model for OpenMP CPUs and NVIDIA GPUs.</p>
+        <p class="label">WRF-ARW v4.8.0 · C++20 · CUDA · OpenMP</p>
+        <h1 id="title">CPPWRF <span class="sub">The WRF-ARW weather model, ported to C++20 and CUDA</span></h1>
+        <p class="lede">One source tree for OpenMP CPUs and NVIDIA GPUs, in FP64 or FP32. In verified configurations its output is bit-identical to WRF’s: every compared value of every variable and output time is equal at tolerance&nbsp;0.</p>
+        <p class="scope small">Reference: WRF-ARW v4.8.0 built with gfortran 14.2 and Debian 13 glibc 2.41. FP64 builds are compared with WRF real*8, FP32 identity builds with WRF real*4. <a href="verification.html">Coverage and known limits</a>.</p>
         <ul class="actions">
-          <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF">View on GitHub</a></li>
-          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Latest release v1.6.2</a></li>
+          <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
+          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+          <li><a class="text-link" href="docs.html#install">Install and run</a></li>
         </ul>
       </div>
-      <section class="bench-panel" aria-labelledby="bench-head">
-        <h2 id="bench-head">Steady stepping on Colab G4</h2>
-        <p class="bench-note">Case C2, large daytime P4 grid (359 × 269 × 44), history off.</p>
-        <dl class="bench-metrics">
-          <div><dt>CUDA FP32 identity vs stock WRF real*4</dt><dd>11.18×</dd></div>
-          <div><dt>CUDA FP32 identity vs tuned WRF real*4</dt><dd>9.99×</dd></div>
-          <div><dt>CUDA FP64 vs stock WRF real*4</dt><dd>3.18×</dd></div>
-          <div><dt>CUDA FP64 vs WRF real*8</dt><dd>5.60×</dd></div>
-        </dl>
-        <p class="bench-note">CPPWRF v1.6.1 ran on one NVIDIA RTX PRO 6000 Blackwell Server Edition with four host threads. Speed-ups use median step times against GNU WRF v4.8.0 (gfortran 14.2, glibc 2.41, best of eight screened MPI/OpenMP layouts). The stock builds used <code>-O2 -ftree-vectorize -funroll-loops</code> and the tuned build used <code>-O3 -march=native -funroll-loops</code>. The WRF baseline came from the separate v1.2.1 session on an AMD EPYC 9B45 (24 cores, 48 vCPUs).</p>
-        <p class="bench-note"><a href="performance.html#steady">Benchmarks and protocol</a></p>
-      </section>
+
+      <figure class="readout" aria-labelledby="readout-title">
+        <div class="readout-head">
+          <p class="label" id="readout-title">What tolerance 0 means</p>
+          <p class="label">IEEE 754 binary64</p>
+        </div>
+        <div class="readout-rows">
+          <div class="bits-row">
+            <div class="bits-meta"><span class="who">WRF real*8</span><span class="hex">0x4072 0266 6666 6666</span></div>
+            <div class="bits" aria-hidden="true"><i></i><i class="b1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i></div>
+          </div>
+          <div class="bits-row">
+            <div class="bits-meta"><span class="who">CPPWRF FP64</span><span class="hex">0x4072 0266 6666 6666</span></div>
+            <div class="bits" aria-hidden="true"><i></i><i class="b1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i><i></i><i class="b1"></i><i class="b1"></i><i></i></div>
+          </div>
+          <div class="bits-row xor">
+            <div class="bits-meta"><span class="who">XOR</span><span class="hex">0x0000 0000 0000 0000</span></div>
+            <div class="bits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="bits-fields" aria-hidden="true"><span></span><span>exponent</span><span>mantissa (fraction)</span></div>
+        </div>
+        <figcaption class="readout-foot small">Illustration: the binary64 bit pattern of 288.15. A tolerance-0 check needs this equality for every compared value of every variable and output time, not a small difference.</figcaption>
+      </figure>
     </div>
   </section>
-  <div class="shell content home-content">
-    <section class="section split" aria-labelledby="identity">
+
+  <section class="section shell" aria-labelledby="verify-title">
+    <div class="sec-head">
+      <p class="label"><b>01</b> Verification · v1.6.2</p>
+      <h2 id="verify-title">Checked against WRF itself</h2>
+    </div>
+    <dl class="ledger">
       <div>
-        <h2 id="identity">Bit-identical verification</h2>
-        <p>For verified configurations, CPPWRF matches WRF-ARW v4.8.0 at tolerance 0 against the specified gfortran 14.2 and Debian 13 glibc 2.41 reference builds, generally run in one process. In v1.6.2, CPU CI passed 40/40 jobs. On one NVIDIA RTX PRO 6000 Blackwell (GCP G4, <code>sm_120</code>, <code>nvcc</code> 13.1.115), CUDA FP64 passed 510/510 checks against WRF real*8 and CUDA FP32 identity passed 63/63 against WRF real*4. Fast CUDA FP32 passed 47/47 at suite tolerances.</p>
-        <p><a href="verification.html">Verification method and coverage</a></p>
+        <dt>CPU CI, full suite</dt>
+        <dd class="fig">40/40<small>jobs</small></dd>
+        <dd class="cond">Release commit <code>b60770c2</code>, <a href="https://github.com/Xassemblianist/cppwrf-data/actions/runs/46355378550">CI run 46355378550</a>.</dd>
       </div>
-      <div class="panel">
-        <h3>WRF inputs and outputs</h3>
-        <p>CPPWRF ports the dynamical core, physics, static and moving nests, <code>real.exe</code> and <code>ideal.exe</code>. It reads WRF’s <code>wrfinput</code> and <code>wrfbdy</code> and writes <code>wrfout</code> and <code>wrfrst</code>.</p>
+      <div>
+        <dt>CUDA FP64 vs WRF real*8</dt>
+        <dd class="fig">510/510<small>checks</small></dd>
+        <dd class="cond">491 cases and 19 restart checks, tolerance 0.</dd>
       </div>
-    </section>
-    <section class="section" aria-labelledby="resources">
-      <h2 class="section-title" id="resources">Project resources</h2>
-      <div class="grid">
-        <article class="resource"><h3><a href="docs.html">Documentation</a></h3><p>Build, install and run a forecast from WPS inputs.</p></article>
-        <article class="resource"><h3><a href="performance.html#paper">Model description</a></h3><p>CPPWRF v1.6.0 software archive and citation.</p></article>
-        <article class="resource"><h3><a href="demo.html">Browser demo</a></h3><p>Run idealized WRF cases in WebAssembly.</p></article>
-        <article class="resource"><h3><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></h3><p>DOI <code>10.5281/zenodo.24442751</code> · all versions.</p></article>
+      <div>
+        <dt>CUDA FP32 identity vs WRF real*4</dt>
+        <dd class="fig">63/63<small>checks</small></dd>
+        <dd class="cond">Default CUDA FP32 build, tolerance 0.</dd>
       </div>
-    </section>
-  </div>
+      <div>
+        <dt>Fast CUDA FP32 (opt-in)</dt>
+        <dd class="fig">47/47<small>checks</small></dd>
+        <dd class="cond">At suite tolerances (relative L2 error), not bit identity.</dd>
+      </div>
+    </dl>
+    <p class="note after-ledger">CUDA ran on GCP G4: one NVIDIA RTX PRO 6000 Blackwell, <code>sm_120</code>, <code>nvcc</code> 13.1.115. The tested commit <code>bc9d2b4d</code> has the same device code as the release commit. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
+  </section>
+
+  <section class="section shell home-perf" aria-labelledby="perf-title">
+    <div class="sec-head">
+      <p class="label"><b>02</b> Performance · CPPWRF v1.6.1</p>
+      <h2 id="perf-title">Steady stepping on one GPU</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <p>Across the four benchmark cases, CUDA FP32 identity ran <strong class="mono">6.0–11.2×</strong> as fast as stock WRF real*4. CUDA FP64 ran <strong class="mono">1.9–3.3×</strong> as fast as stock WRF real*4 and <strong class="mono">2.9–5.6×</strong> as fast as WRF real*8.</p>
+        <p class="small">Both builds shown are the tolerance-0 builds, not the opt-in fast FP32 build. The largest case, C2, is a 359 × 269 × 44 daytime grid.</p>
+        <ul class="actions">
+          <li><a class="button secondary" href="performance.html#steady">Benchmarks and protocol</a></li>
+        </ul>
+      </div>
+      <div class="rail-main">
+        <table class="bars" style="--max: 12">
+          <caption class="label">Speed-up over stock WRF real*4, median steady step time, history off</caption>
+          <thead>
+            <tr><th scope="col">Case</th><th scope="col">CPPWRF build</th><th scope="col"><span class="visually-hidden">Speed-up</span></th></tr>
+          </thead>
+          <tbody>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C1</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 6.04"></div><span class="bar-val">6.04×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 1.85"></div><span class="bar-val">1.85×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C2</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 11.18"></div><span class="bar-val">11.18×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.18"></div><span class="bar-val">3.18×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C3</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 7.60"></div><span class="bar-val">7.60×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 2.46"></div><span class="bar-val">2.46×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C4</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 9.66"></div><span class="bar-val">9.66×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.25"></div><span class="bar-val">3.25×</span></td></tr>
+          </tbody>
+        </table>
+        <ul class="key" aria-hidden="true">
+          <li><i class="fp32"></i>CUDA FP32 identity</li>
+          <li><i></i>CUDA FP64</li>
+          <li><i class="ref"></i>1× (same speed as WRF)</li>
+        </ul>
+        <dl class="conditions">
+          <dt>CPPWRF</dt><dd>v1.6.1 (<code>418e0e60</code>), Release builds, <code>nvcc</code> 13.1.115, GCC/G++ 13.3.0</dd>
+          <dt>GPU</dt><dd>One NVIDIA RTX PRO 6000 Blackwell Server Edition (<code>sm_120</code>) on Google Colab G4, four OpenMP host threads</dd>
+          <dt>WRF</dt><dd>GNU WRF v4.8.0, gfortran 14.2, glibc 2.41, stock real*4 (<code>-O2 -ftree-vectorize -funroll-loops</code>), best of eight screened MPI/OpenMP layouts. Baseline reused from the v1.2.1 session on another G4 VM (AMD EPYC 9B45, 24 cores, 48 vCPUs)</dd>
+          <dt>Timing</dt><dd>History off. 30 simulated minutes of warm-up, then five interleaved timed blocks; medians. Speed-ups include variation between sessions</dd>
+          <dt>Cases</dt><dd>C1–C4 from GFS analyses of 12 October 2026; base grid 15 km, 44 levels, 60 s time step</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" aria-labelledby="dropin-title">
+    <div class="sec-head">
+      <p class="label"><b>03</b> Inputs and outputs</p>
+      <h2 id="dropin-title">Works with WRF’s files</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <p>CPPWRF ports the dynamical core, the physics, static and moving nests, <code>real.exe</code> and <code>ideal.exe</code>. It reads WRF’s <code>wrfinput</code> and <code>wrfbdy</code> and writes <code>wrfout</code> and <code>wrfrst</code>.</p>
+        <p class="small">The runtime tables come from WRF v4.8.0’s <code>run/</code> directory. <a href="docs.html#forecast">First real-data forecast</a>.</p>
+      </div>
+      <div class="rail-main">
+        <ol class="pipeline" aria-label="Real-data workflow">
+          <li><span><span class="k">WPS on GFS inputs</span><span class="v">writes the <code>met_em</code> files</span></span></li>
+          <li class="tool"><span><span class="k">cppwrf-realexe</span><span class="v">writes <code>wrfinput</code> and <code>wrfbdy</code>, like <code>real.exe</code></span></span></li>
+          <li class="tool"><span><span class="k">cppwrf-check namelist.input</span><span class="v">reports which namelist options are ported</span></span></li>
+          <li class="tool"><span><span class="k">cppwrf-wrf --mode cpu-fp64</span><span class="v">runs the model and writes <code>wrfout</code></span></span></li>
+          <li><span><span class="k">plot.py</span><span class="v">the quick-start example makes a map from the output</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" aria-labelledby="res-title">
+    <div class="sec-head">
+      <p class="label"><b>04</b> Resources</p>
+      <h2 id="res-title">Read, run, cite</h2>
+    </div>
+    <ul class="index two">
+      <li><a href="docs.html"><span class="t">Documentation</span><span class="m">docs</span><span class="d">Build, install and run a forecast from WPS inputs.</span></a></li>
+      <li><a href="verification.html"><span class="t">Verification</span><span class="m">tolerance 0</span><span class="d">Reference builds, comparison method, verified coverage and known limits.</span></a></li>
+      <li><a href="performance.html"><span class="t">Performance</span><span class="m">C1–C4</span><span class="d">Benchmark protocol, steady stepping, hourly history, figures and CPU MPI scaling.</span></a></li>
+      <li><a href="performance.html#paper"><span class="t">Model description</span><span class="m">GMD · submitted</span><span class="d">The CPPWRF v1.6.0 software archive accompanies the model description submitted to Geoscientific Model Development.</span></a></li>
+      <li><a href="demo.html"><span class="t">Browser demo</span><span class="m">WebAssembly</span><span class="d">Run WRF idealized cases in WebAssembly, in double precision.</span></a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.24442751"><span class="t">Zenodo archive</span><span class="m">10.5281/zenodo.24442751</span><span class="d">Concept DOI for all versions.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="section shell" aria-labelledby="rel-title">
+    <div class="sec-head">
+      <p class="label"><b>05</b> Related project</p>
+    </div>
+    <div class="related">
+      <h2 id="rel-title">CPPMPAS</h2>
+      <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a> is an FP64 port of MPAS-Atmosphere 8.4.2.</p>
+    </div>
+  </section>
+
 </main>
+<!-- chrome:footer -->
 <footer class="site-footer">
-  <div class="shell footer-inner">
-    <p>CPPWRF · Ömer Kaan Yılmaz</p>
-    <nav aria-label="Project links">
-      <ul class="footer-nav">
-        <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
-        <li><a href="cite.html">License and citation</a></li>
-      </ul>
-    </nav>
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
+        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
+      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+    </div>
   </div>
 </footer>
-<script src="assets/header.js" defer></script>
+<!-- /chrome:footer -->
 </body>
 </html>

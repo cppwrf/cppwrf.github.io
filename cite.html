@@ -1,32 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cite · CPPWRF</title>
   <meta name="description" content="Cite CPPWRF v1.6.2, find its Zenodo DOI, and read the software licensing terms.">
-  <title>Cite | CPPWRF</title>
   <link rel="canonical" href="https://cppwrf.org/cite.html">
   <meta property="og:site_name" content="CPPWRF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cite | CPPWRF">
+  <meta property="og:title" content="Cite · CPPWRF">
   <meta property="og:description" content="Cite CPPWRF v1.6.2, find its Zenodo DOI, and read the software licensing terms.">
   <meta property="og:url" content="https://cppwrf.org/cite.html">
   <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
   <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- chrome:head -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="assets/mark.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="assets/site.js" defer></script>
+  <!-- /chrome:head -->
 </head>
 <body>
+<!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="index.html"><picture><source srcset="assets/mark-dark.png" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/mark.png" alt="" width="44" height="44"></picture><span class="brand-word">CPPWRF</span></a>
-    <nav aria-label="Main">
-      <ul class="site-nav">
-        <li><a href="index.html">Home</a></li>
+  <div class="shell head-bar">
+    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
         <li><a href="verification.html">Verification</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="docs.html">Docs</a></li>
@@ -34,17 +43,47 @@
         <li><a href="cite.html" aria-current="page">Cite</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2" title="Latest release">v1.6.2</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </div>
 </header>
+<!-- /chrome:header -->
 <main id="main" tabindex="-1">
-  <header class="shell page-head">
-    <h1>Cite CPPWRF</h1>
-    <p class="measure">Use the software citation for CPPWRF v1.6.2 by Ömer Kaan Yılmaz.</p>
+  <header class="page-head">
+    <div class="shell">
+      <p class="label">Citation and license</p>
+      <h1>Cite CPPWRF</h1>
+      <p class="lede">Use the software citation for CPPWRF v1.6.2 by Ömer Kaan Yılmaz.</p>
+      <nav aria-label="On this page">
+        <ul class="toc">
+          <li><a href="#citation" data-n="01">Citation</a></li>
+          <li><a href="#license" data-n="02">License</a></li>
+          <li><a href="#related" data-n="03">Related project</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <div class="shell content">
-    <section class="section" id="citation">
-      <h2 class="section-title">BibLaTeX</h2>
-      <pre><code>@software{yilmaz_cppwrf_2026,
+
+  <section class="section shell" id="citation" aria-labelledby="citation-title">
+    <div class="sec-head">
+      <p class="label"><b>01</b> Citation</p>
+      <h2 id="citation-title">Software citation</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <dl class="conditions cite-ids">
+          <dt>All versions</dt><dd><a href="https://doi.org/10.5281/zenodo.24442751">10.5281/zenodo.24442751</a></dd>
+          <dt>v1.6.0</dt><dd><a href="https://doi.org/10.5281/zenodo.24573490">10.5281/zenodo.24573490</a></dd>
+          <dt>File</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/CITATION.cff">CITATION.cff</a></dd>
+        </dl>
+      </div>
+      <div class="rail-main">
+        <div class="code">
+          <p class="label"><span>BibLaTeX</span><span>v1.6.2</span></p>
+          <pre><code>@software{yilmaz_cppwrf_2026,
   author   = {Yılmaz, Ömer Kaan},
   title    = {{CPPWRF: a C++20/CUDA port of the WRF-ARW v4.8.0 weather model}},
   version  = {1.6.2},
@@ -54,34 +93,78 @@
   license  = {GPL-3.0-or-later},
   keywords = {WRF, numerical weather prediction, CUDA, GPU, bit-identical}
 }</code></pre>
-      <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/CITATION.cff">CITATION.cff</a> · <a href="https://doi.org/10.5281/zenodo.24442751">Zenodo DOI 10.5281/zenodo.24442751</a> (all versions) · <a href="https://doi.org/10.5281/zenodo.24573490">10.5281/zenodo.24573490</a> (v1.6.0)</p>
-    </section>
-    <section class="section split" id="license" aria-label="License and related project">
-      <article class="panel">
-        <h2>License</h2>
+        </div>
+        <p class="note">The model description is submitted to Geoscientific Model Development; the CPPWRF v1.6.0 software archive accompanies it. <a href="performance.html#paper">Model description</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="license" aria-labelledby="license-title">
+    <div class="sec-head">
+      <p class="label"><b>02</b> License</p>
+      <h2 id="license-title">License and notices</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <p class="big-figure">GPL-3.0<small>-or-later</small></p>
+      </div>
+      <div class="rail-main measure">
         <p>CPPWRF’s own code and its ports of public-domain WRF-ARW modules are licensed under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms. CPPWRF’s GPLv3 section 7 permission allows distribution of the combined work under those terms.</p>
-        <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
-        <p><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/LICENSE">LICENSE</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/NOTICE.md">Notices and attributions</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing guide</a></p>
-      </article>
-      <article class="panel">
-        <h2>Related project</h2>
-        <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a>, an FP64 port of MPAS-Atmosphere 8.4.2.</p>
-      </article>
-    </section>
-  </div>
+        <div class="callout after-cols">
+          <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+        </div>
+        <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/LICENSE">LICENSE</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/NOTICE.md">Notices and attributions</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing guide</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="related" aria-labelledby="related-title">
+    <div class="sec-head">
+      <p class="label"><b>03</b> Related project</p>
+    </div>
+    <div class="related">
+      <h2 id="related-title">CPPMPAS</h2>
+      <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a> is an FP64 port of MPAS-Atmosphere 8.4.2.</p>
+    </div>
+  </section>
 </main>
+<!-- chrome:footer -->
 <footer class="site-footer">
-  <div class="shell footer-inner">
-    <p>CPPWRF · Ömer Kaan Yılmaz</p>
-    <nav aria-label="Project links">
-      <ul class="footer-nav">
-        <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
-        <li><a href="cite.html">License and citation</a></li>
-      </ul>
-    </nav>
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
+        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
+      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+    </div>
   </div>
 </footer>
-<script src="assets/header.js" defer></script>
+<!-- /chrome:footer -->
 </body>
 </html>

@@ -1,32 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs · CPPWRF</title>
   <meta name="description" content="Install CPPWRF, run the self-test, and start a real-data forecast with WPS inputs.">
-  <title>Docs | CPPWRF</title>
   <link rel="canonical" href="https://cppwrf.org/docs.html">
   <meta property="og:site_name" content="CPPWRF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Docs | CPPWRF">
+  <meta property="og:title" content="Docs · CPPWRF">
   <meta property="og:description" content="Install CPPWRF, run the self-test, and start a real-data forecast with WPS inputs.">
   <meta property="og:url" content="https://cppwrf.org/docs.html">
   <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
   <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- chrome:head -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="assets/mark.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="assets/site.js" defer></script>
+  <!-- /chrome:head -->
 </head>
 <body>
+<!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="index.html"><picture><source srcset="assets/mark-dark.png" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/mark.png" alt="" width="44" height="44"></picture><span class="brand-word">CPPWRF</span></a>
-    <nav aria-label="Main">
-      <ul class="site-nav">
-        <li><a href="index.html">Home</a></li>
+  <div class="shell head-bar">
+    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
         <li><a href="verification.html">Verification</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="docs.html" aria-current="page">Docs</a></li>
@@ -34,32 +43,52 @@
         <li><a href="cite.html">Cite</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2" title="Latest release">v1.6.2</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </div>
 </header>
+<!-- /chrome:header -->
 <main id="main" tabindex="-1">
-  <header class="shell page-head">
-    <h1>Documentation</h1>
-    <p class="measure">Install CPPWRF, run the self-test, then use the WRF preprocessing workflow for a real-data case.</p>
-    <nav aria-label="On this page">
-      <ul class="jump-links">
-        <li><a href="#install">Install</a></li>
-        <li><a href="#forecast">First forecast</a></li>
-        <li><a href="#guides">Guides</a></li>
-      </ul>
-    </nav>
+  <header class="page-head">
+    <div class="shell">
+      <p class="label">Documentation · v1.6.2</p>
+      <h1>Documentation</h1>
+      <p class="lede">Install CPPWRF, run the self-test, then use the WRF preprocessing workflow for a real-data case. The full guides live in the repository, pinned to the v1.6.2 tag.</p>
+      <nav aria-label="On this page">
+        <ul class="toc">
+          <li><a href="#install" data-n="01">Install</a></li>
+          <li><a href="#forecast" data-n="02">First forecast</a></li>
+          <li><a href="#guides" data-n="03">Guides</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <div class="shell content">
-    <section class="section" id="install">
-      <h2 class="section-title">Install CPPWRF</h2>
-      <div class="split">
-        <div>
-          <p>Build from source, use a release tarball for your build flavor, or use a container. The source build needs a C++20 compiler (GNU <code>g++</code> 11–14 are known to work), CMake 3.24 or later, OpenMP and NetCDF-C headers. The tools use Python 3 with NumPy and netCDF4. Plotting also requires Matplotlib.</p>
-          <p>For CUDA builds, the minimum is CUDA Toolkit 12.1 and an NVIDIA GPU with compute capability 7.0. Check the install guide for toolkit requirements on your GPU and host compiler.</p>
-          <p><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/INSTALL.md">Full installation guide</a> · <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release tarballs</a></p>
-        </div>
-        <div>
-          <h3>Build and test CPU FP64</h3>
-          <p class="small">From the v1.6.2 source tree with the prerequisites installed.</p>
+
+  <section class="section shell" id="install" aria-labelledby="install-title">
+    <div class="sec-head">
+      <p class="label"><b>01</b> Install</p>
+      <h2 id="install-title">Install CPPWRF</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <p>Build from source, use a release tarball for your build flavor, or use a container.</p>
+        <dl class="conditions">
+          <dt>Compiler</dt><dd>C++20 (GNU <code>g++</code> 11–14 are known to work)</dd>
+          <dt>Build</dt><dd>CMake 3.24 or later, OpenMP, NetCDF-C headers</dd>
+          <dt>Tools</dt><dd>Python 3 with NumPy and netCDF4; plotting also needs Matplotlib</dd>
+          <dt>CUDA</dt><dd>CUDA Toolkit 12.1 or later and an NVIDIA GPU with compute capability 7.0 or higher. Check the install guide for toolkit requirements on your GPU and host compiler</dd>
+        </dl>
+        <ul class="actions">
+          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/INSTALL.md">Full installation guide</a></li>
+          <li><a class="text-link" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release tarballs</a></li>
+        </ul>
+      </div>
+      <div class="rail-main">
+        <div class="code">
+          <p class="label"><span>Build and test CPU FP64</span><span>bash</span></p>
           <pre><code>cmake -S . -B build-cpu \
   -DCMAKE_BUILD_TYPE=Release \
   -DCPPWRF_ENABLE_CUDA=OFF \
@@ -69,58 +98,96 @@ cmake --install build-cpu --prefix "$HOME/cppwrf"
 export PATH="$HOME/cppwrf/bin:$PATH"
 "$HOME/cppwrf/share/cppwrf/examples/selftest/run.sh" cpu-fp64</code></pre>
         </div>
+        <p class="note">From the v1.6.2 source tree with the prerequisites installed.</p>
       </div>
-    </section>
-    <section class="section" id="forecast">
-      <h2 class="section-title">First real-data forecast</h2>
-      <div class="panel">
-        <ol class="step-list">
-          <li>Run WPS on GFS inputs to produce the <code>met_em</code> files.</li>
-          <li>Place the <code>met_em</code> files and <code>namelist.input</code> in a run directory. Match <code>num_metgrid_levels</code> and <code>num_land_cat</code> to the inputs, then run <code>cppwrf-realexe</code> to write <code>wrfinput</code> and <code>wrfbdy</code>.</li>
-          <li>Link the runtime tables from WRF v4.8.0’s <code>run/</code> directory. Check the options with <code>cppwrf-check namelist.input</code> and run <code>cppwrf-wrf --mode cpu-fp64</code> to write <code>wrfout</code>.</li>
-          <li>Run the quick-start <code>plot.py</code> example to make a map from the output.</li>
-        </ol>
-        <p><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/QUICKSTART.md">Full quick start</a></p>
-      </div>
-    </section>
-    <section class="section" id="guides">
-      <h2 class="section-title">Guides on GitHub</h2>
-      <div class="panel">
-        <ul class="link-list">
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/USER_GUIDE.md">User guide and namelist options</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/MIGRATING_FROM_WRF.md">Migrating from WRF</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FAQ.md">Frequently asked questions</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/REAL.md">Real-data initialization</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/NESTING.md">Nesting</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/MPI.md">MPI and domain decomposition</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/PHYSICS_SUITE.md">Physics suite</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/STATUS.md">Implementation and verification status</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FP32_IDENTITY.md">FP32 identity</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FP32_ACCURACY.md">Fast FP32 accuracy</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/PYTHON.md">Python interface</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/TOOLS.md">Command-line tools</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/POST.md">Post-processing</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/VERIFY_OBS.md">Verification against observations</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2 release notes</a> · <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.1">v1.6.1 release notes</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
+    </div>
+  </section>
+
+  <section class="section shell" id="forecast" aria-labelledby="forecast-title">
+    <div class="sec-head">
+      <p class="label"><b>02</b> First forecast</p>
+      <h2 id="forecast-title">First real-data forecast</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <p>The workflow is WRF’s: WPS first, then the CPPWRF replacements for <code>real.exe</code> and <code>wrf.exe</code> in a run directory.</p>
+        <ul class="actions">
+          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/QUICKSTART.md">Full quick start</a></li>
         </ul>
-        <p><a href="https://github.com/Xassemblianist/CPPWRF/tree/v1.6.2/docs">Browse all v1.6.2 documentation files</a></p>
       </div>
-    </section>
-  </div>
+      <ol class="steps rail-main">
+        <li><p>Run WPS on GFS inputs to produce the <code>met_em</code> files.</p></li>
+        <li><p>Place the <code>met_em</code> files and <code>namelist.input</code> in a run directory. Match <code>num_metgrid_levels</code> and <code>num_land_cat</code> to the inputs, then run <code>cppwrf-realexe</code> to write <code>wrfinput</code> and <code>wrfbdy</code>.</p></li>
+        <li><p>Link the runtime tables from WRF v4.8.0’s <code>run/</code> directory. Check the options with <code>cppwrf-check namelist.input</code> and run <code>cppwrf-wrf --mode cpu-fp64</code> to write <code>wrfout</code>.</p></li>
+        <li><p>Run the quick-start <code>plot.py</code> example to make a map from the output.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section shell" id="guides" aria-labelledby="guides-title">
+    <div class="sec-head">
+      <p class="label"><b>03</b> Guides</p>
+      <h2 id="guides-title">Guides on GitHub</h2>
+    </div>
+    <ul class="index dense two">
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/USER_GUIDE.md"><span class="t">User guide and namelist options</span><span class="m">USER_GUIDE.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/MIGRATING_FROM_WRF.md"><span class="t">Migrating from WRF</span><span class="m">MIGRATING_FROM_WRF.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FAQ.md"><span class="t">Frequently asked questions</span><span class="m">FAQ.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/REAL.md"><span class="t">Real-data initialization</span><span class="m">REAL.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/NESTING.md"><span class="t">Nesting</span><span class="m">NESTING.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/MPI.md"><span class="t">MPI and domain decomposition</span><span class="m">MPI.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/PHYSICS_SUITE.md"><span class="t">Physics suite</span><span class="m">PHYSICS_SUITE.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/STATUS.md"><span class="t">Implementation and verification status</span><span class="m">STATUS.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FP32_IDENTITY.md"><span class="t">FP32 identity</span><span class="m">FP32_IDENTITY.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FP32_ACCURACY.md"><span class="t">Fast FP32 accuracy</span><span class="m">FP32_ACCURACY.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/PYTHON.md"><span class="t">Python interface</span><span class="m">PYTHON.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/TOOLS.md"><span class="t">Command-line tools</span><span class="m">TOOLS.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/POST.md"><span class="t">Post-processing</span><span class="m">POST.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/VERIFY_OBS.md"><span class="t">Verification against observations</span><span class="m">VERIFY_OBS.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md"><span class="t">Licensing</span><span class="m">LICENSING.md</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2"><span class="t">v1.6.2 release notes</span><span class="m">GitHub release</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.1"><span class="t">v1.6.1 release notes</span><span class="m">GitHub release</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/tree/v1.6.2/docs"><span class="t">Browse all v1.6.2 documentation files</span><span class="m">docs/</span></a></li>
+    </ul>
+  </section>
 </main>
+<!-- chrome:footer -->
 <footer class="site-footer">
-  <div class="shell footer-inner">
-    <p>CPPWRF · Ömer Kaan Yılmaz</p>
-    <nav aria-label="Project links">
-      <ul class="footer-nav">
-        <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
-        <li><a href="cite.html">License and citation</a></li>
-      </ul>
-    </nav>
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
+        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
+      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+    </div>
   </div>
 </footer>
-<script src="assets/header.js" defer></script>
+<!-- /chrome:footer -->
 </body>
 </html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Port of bugs.html (main checkout, unreleased) to the new design. To publish: move to the site root, drop the
+       <base> and robots lines, run tools/sync_chrome.py. Content copied unchanged on 2026-11-30. -->
+  <base href="/">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="WRF and NVIDIA CUDA toolchain bugs found during CPPWRF bit-identity testing, with reproduction evidence and upstream status.">
+  <title>Bugs · CPPWRF</title>
+  <!-- chrome:head -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/mark.png">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="/assets/site.js" defer></script>
+  <!-- /chrome:head -->
+</head>
+<body>
+<!-- chrome:header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell head-bar">
+    <a class="brand" href="/index.html"><img class="mark-light" src="/assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="/assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/index.html">Overview</a></li>
+        <li><a href="/verification.html">Verification</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+        <li><a href="/bugs.html" aria-current="page">Bugs</a></li>
+        <li><a href="/docs.html">Docs</a></li>
+        <li><a href="/demo.html">Demo</a></li>
+        <li><a href="/cite.html">Cite</a></li>
+      </ul>
+    </nav>
+    <div class="head-tools">
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2" title="Latest release">v1.6.2</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+<!-- /chrome:header -->
+<main id="main" tabindex="-1">
+  <header class="page-head">
+    <div class="shell">
+      <p class="label">Findings from tolerance-0 testing</p>
+      <h1>Bugs found by bit-identity testing</h1>
+      <p class="lede">CPPWRF’s tolerance-zero tests use WRF-ARW v4.8.0 reference builds with gfortran 14.2 and glibc 2.41 for verified configurations. The investigations below used specific WRF builds and NVIDIA CUDA toolchains to isolate failures found during verification.</p>
+      <nav aria-label="On this page">
+        <ul class="toc">
+          <li><a href="#wrf" data-n="01">WRF</a></li>
+          <li><a href="#cuda" data-n="02">NVIDIA CUDA toolchain</a></li>
+          <li><a href="#why" data-n="03">Why bit identity finds bugs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <section class="section shell" id="wrf" aria-labelledby="wrf-title">
+      <div class="sec-head">
+        <p class="label"><b>01</b> WRF</p>
+        <h2 id="wrf-title">WRF</h2>
+      </div>
+      <article class="finding measure" id="spectral-nudging-real8">
+        <h3>Spectral nudging crashes in real*8 builds</h3>
+        <p>With <code>grid_fdda = 2</code>, the spectral filter passes default <code>REAL</code> arrays to FFTPACK5 routines that expect <code>REAL(KIND=4)</code>. In a real*8 build, the routines interpret eight-byte values as four-byte values and corrupt the filtered fields.</p>
+        <p>While generating CPPWRF references, the team ran a serial 120 × 90 × 45 real-data case at 15 km with WRF <code>develop</code> at <code>9bc6373</code> and gfortran 14.2. With wavenumber 3 in each horizontal direction, the Make <code>-r8</code> build segfaulted at step 3. It completed three hours with nudging disabled, and the real*4 build completed with nudging enabled. Staging the FFT in explicit real*4 arrays let the real*8 case finish with finite output. The patched Make and CMake real*8 history files matched byte for byte, and real*4 files matched before and after the patch for each build system.</p>
+        <p class="status"><strong>Upstream status</strong> The issue and proposed FFT fix were open as of 30 November 2026. <a href="https://github.com/wrf-model/WRF/issues/2506">WRF issue #2506</a> · <a href="https://github.com/wrf-model/WRF/pull/2507">WRF pull request #2507</a></p>
+      </article>
+      <article class="finding measure" id="serial-water-vapor">
+        <h3>Serial spectral nudging leaves water vapor unfiltered</h3>
+        <p>The water-vapor block selects the MPI transpose path whenever <code>DM_PARALLEL</code> is defined, including serial builds that also define <code>STUBMPI</code>. The serial transpose stubs do nothing, so the water-vapor tendency <code>RQVNDGDTEN</code> uses the raw analysis differences at all wavelengths.</p>
+        <p>In a 15 km WRF v4.8.0 real*4 case with <code>grid_fdda = 2</code> and wavenumber 3 in each direction, CPPWRF isolated the nudged variables one at a time and compared history output at every step. With water vapor nudged, the serial result diverged from CPPWRF’s filtered calculation at step 2 and matched exactly when CPPWRF left water vapor unfiltered. A one-rank <code>dmpar</code> run matched the filtered calculation. Giving the serial water-vapor block the same MPI guard as the other variables restored bit identity with the one-rank run in the compared history fields.</p>
+        <p class="status"><strong>Upstream status</strong> The issue and proposed guard change were open as of 30 November 2026. <a href="https://github.com/wrf-model/WRF/issues/2508">WRF issue #2508</a> · <a href="https://github.com/wrf-model/WRF/pull/2509">WRF pull request #2509</a></p>
+      </article>
+      <article class="finding measure" id="noah-mp-nests">
+        <h3>Noah-MP nests corrupt the heap in real*8 builds</h3>
+        <p>The WRF Registry assigns REAL interpolation and feedback routines to five INTEGER crop and irrigation fields. In a real*8 build, those routines write eight-byte values into arrays of four-byte integers. AddressSanitizer caught the first out-of-bounds write in <code>interp_mask_field</code> on <code>cropcat</code> during nest initialization.</p>
+        <p>The failure blocked generation of a CPPWRF reference using WRF v4.8.0, serial <code>-r8</code>, a two-way nest, and <code>sf_surface_physics = 4</code> on both domains, with crop and irrigation options off. After switching the fields to the integer nesting routines, the real*8 run completed without AddressSanitizer errors. For the same configuration in real*4, every compared history and restart variable was byte-identical before and after the change.</p>
+        <p class="status"><strong>Upstream status</strong> The issue and proposed Registry fix were open as of 30 November 2026. The pull request also addresses the same mismatch in <code>irr_rand_field</code>, identified by inspecting the Registry. The configuration that allocates that field remains untested. <a href="https://github.com/wrf-model/WRF/issues/2510">WRF issue #2510</a> · <a href="https://github.com/wrf-model/WRF/pull/2511">WRF pull request #2511</a></p>
+      </article>
+      <article class="finding measure" id="skebs-real8">
+        <h3>Related observation in stochastic backscatter</h3>
+        <p>During the real*8 spectral-nudging investigation, CPPWRF ran the same WRF case with nudging off and stochastic kinetic energy backscatter enabled (<code>skebs = 1</code>). The real*8 run segfaulted at step 2, and the real*4 run completed. The stochastic code also passes default-kind arrays to explicit kind-4 FFTPACK5 routines. The cause of this crash remains unconfirmed.</p>
+        <p class="status"><strong>Upstream status</strong> The observation is documented in the spectral-nudging issue. The proposed spectral-nudging patch leaves the stochastic code unchanged. <a href="https://github.com/wrf-model/WRF/issues/2506#additional-context">WRF issue #2506, additional context</a></p>
+      </article>
+    </section>
+
+    <section class="section shell" id="cuda" aria-labelledby="cuda-title">
+      <div class="sec-head">
+        <p class="label"><b>02</b> NVIDIA CUDA toolchain</p>
+        <h2 id="cuda-title">NVIDIA CUDA toolchain</h2>
+      </div>
+      <article class="finding measure" id="ptxas-integer-add">
+        <h3>CUDA 13.0 ptxas emits a floating-point add for an integer add</h3>
+        <p>CPU–GPU bit comparisons of the double-precision logarithm on an <code>sm_120</code> GPU exposed wrong results for inputs near 1. In CUDA 13.0.48 and 13.0.88, <code>ptxas -O3</code> assembled a PTX <code>add.s64</code> on the bit pattern of a double into a floating-point <code>DADD</code>. The integer immediate <code>0xc012000000000000</code> became −4.5. The error appeared in kernels that inline the logarithm, including a dynamics kernel.</p>
+        <p>The evidence is a comparison of the same kernel’s PTX and disassembly. With <code>ptxas -O0</code>, the error disappeared. The small isolated kernels tried during minimization produced the intended integer add, so the reproducing evidence uses the original inlined kernel.</p>
+        <p class="status"><strong>Upstream status</strong> CPPWRF did not report this to NVIDIA. Project tests found the miscompilation absent in <code>ptxas</code> 13.1.115 and in the later versions tested. The toolkit release is documented in the <a href="https://docs.nvidia.com/cuda/archive/13.1.2/cuda-toolkit-release-notes/index.html#cuda-toolkit-major-components">NVIDIA CUDA 13.1 Update 2 component list</a>.</p>
+      </article>
+      <article class="finding measure" id="nvcc-by-value-functor">
+        <h3>CUDA 13.1 nvcc miscompiles a by-value kernel argument</h3>
+        <p>The FP64 verification run stopped in CPPWRF’s Noah land-surface kernel with an illegal memory access on <code>sm_120</code>. With <code>nvcc</code> 13.1.115, a non-inlined functor call used a local-memory load (<code>LDL</code>) through the address of a by-value kernel parameter in parameter space. NVIDIA Compute Sanitizer identified the invalid read on the first affected member access.</p>
+        <p>A standalone CUDA test compiled with <code>-O3 -arch=sm_120</code> passes a 2,840-byte functor by value and calls its non-inlined <code>operator()</code>. The test checks a 32 × 32 FP64 output against exact host results. CUDA 13.1.115 faulted before the comparison. The same test passed with 13.0.88 and with an explicit local copy of the functor on 13.1.115.</p>
+        <p class="status"><strong>Upstream status</strong> CPPWRF did not report this to NVIDIA. The standalone test passed with CUDA 13.2.2 and 13.5.0. The first passing release after 13.1 that CPPWRF tested is documented in the <a href="https://docs.nvidia.com/cuda/archive/13.2.2/cuda-toolkit-release-notes/index.html#cuda-toolkit-major-components">NVIDIA CUDA 13.2 Update 2 component list</a>.</p>
+      </article>
+    </section>
+
+    <section class="section shell" id="why" aria-labelledby="why-title">
+      <div class="sec-head">
+        <p class="label"><b>03</b> Method</p>
+        <h2 id="why-title">Why bit identity finds bugs</h2>
+      </div>
+      <p>For a verified configuration, a tolerance-zero comparison can flag the first field and output time that differ, even if the forecast still looks plausible. Comparing intermediate values and changing one option, execution path or compiler version at a time helps localize the discrepancy. When a reference case crashes, the same controlled comparisons narrow the conditions that trigger it, and tools such as sanitizers and disassemblers can then pinpoint the faulty operation. <a href="verification.html#method">CPPWRF comparison method</a></p>
+    </section>
+</main>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><img class="mark-light" src="/assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="/assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
+        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/index.html">Overview</a></li>
+          <li><a href="/verification.html">Verification</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="/bugs.html">Bugs</a></li>
+          <li><a href="/docs.html">Docs</a></li>
+          <li><a href="/demo.html">Demo</a></li>
+          <li><a href="/cite.html">Cite</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="/cite.html">Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="/cite.html#license">License</a>.</p>
+      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+</body>
+</html>

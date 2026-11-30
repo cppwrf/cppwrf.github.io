@@ -1,32 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo · CPPWRF</title>
   <meta name="description" content="Run idealized CPPWRF cases in WebAssembly or explore the separate forecast site.">
-  <title>Demo | CPPWRF</title>
   <link rel="canonical" href="https://cppwrf.org/demo.html">
   <meta property="og:site_name" content="CPPWRF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Demo | CPPWRF">
+  <meta property="og:title" content="Demo · CPPWRF">
   <meta property="og:description" content="Run idealized CPPWRF cases in WebAssembly or explore the separate forecast site.">
   <meta property="og:url" content="https://cppwrf.org/demo.html">
   <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
   <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- chrome:head -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="assets/mark.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="assets/site.js" defer></script>
+  <!-- /chrome:head -->
 </head>
 <body>
+<!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="index.html"><picture><source srcset="assets/mark-dark.png" media="(prefers-color-scheme: dark)"><img class="brand-mark" src="assets/mark.png" alt="" width="44" height="44"></picture><span class="brand-word">CPPWRF</span></a>
-    <nav aria-label="Main">
-      <ul class="site-nav">
-        <li><a href="index.html">Home</a></li>
+  <div class="shell head-bar">
+    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
         <li><a href="verification.html">Verification</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="docs.html">Docs</a></li>
@@ -34,42 +43,99 @@
         <li><a href="cite.html">Cite</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2" title="Latest release">v1.6.2</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </div>
 </header>
+<!-- /chrome:header -->
 <main id="main" tabindex="-1">
-  <header class="shell page-head">
-    <h1>Browser demo</h1>
-    <p class="measure">CPPWRF-Web provides a WebAssembly model demo and a separate forecast interface.</p>
+  <header class="page-head">
+    <div class="shell">
+      <p class="label">CPPWRF-Web</p>
+      <h1>Browser demo</h1>
+      <p class="lede">CPPWRF-Web provides a WebAssembly model demo and a separate forecast interface.</p>
+    </div>
   </header>
-  <div class="shell content">
-    <section class="section split" aria-label="CPPWRF-Web pages">
-      <article class="panel">
-        <h2>Run an idealized case</h2>
+
+  <section class="section shell" aria-labelledby="wasm-title">
+    <div class="sec-head">
+      <p class="label"><b>01</b> WebAssembly</p>
+      <h2 id="wasm-title">Run an idealized case</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <ul class="actions">
+          <li><a class="button" href="https://xassemblianist.github.io/CPPWRF-WEB/web1.html">Open WebAssembly demo</a></li>
+        </ul>
+      </div>
+      <div class="rail-main">
         <p>CPPWRF runs in double precision in WebAssembly. Choose the 2D squall line (<code>em_squall2d_x</code>) or the 3D supercell (<code>em_quarter_ss</code>) and watch vertical sections of potential-temperature perturbation, vertical velocity and rainwater.</p>
-        <p>For both idealized cases, WebAssembly and native CPU FP64 CPPWRF v1.0.0 produced byte-identical <code>wrfout</code> files. The demo checks each variable and output time against the native run.</p>
-        <ul class="actions"><li><a class="button" href="https://xassemblianist.github.io/CPPWRF-WEB/web1.html">Open WebAssembly demo</a></li></ul>
-      </article>
-      <article class="panel">
-        <h2>Explore the forecast site</h2>
-        <p>The Turkish and English forecast interface displays forecasts on a WebGL2 map with a meteogram and Skew-T. It can run real-data CPPWRF forecasts through a local server, and the public page shows sample forecasts when that server is unavailable. The forecasts are experimental and for demonstration.</p>
-        <ul class="actions"><li><a class="button secondary" href="https://xassemblianist.github.io/CPPWRF-WEB/">Open forecast site</a></li></ul>
-      </article>
-    </section>
-    <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF-WEB/blob/main/README.md">CPPWRF-Web README</a></p>
-  </div>
+        <div class="callout after-cols">
+          <p>For both idealized cases, WebAssembly and native CPU FP64 CPPWRF v1.0.0 produced byte-identical <code>wrfout</code> files. The demo checks each variable and output time against the native run.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" aria-labelledby="site-title">
+    <div class="sec-head">
+      <p class="label"><b>02</b> Forecast interface</p>
+      <h2 id="site-title">Explore the forecast site</h2>
+    </div>
+    <div class="rail">
+      <div class="rail-side">
+        <ul class="actions">
+          <li><a class="button secondary" href="https://xassemblianist.github.io/CPPWRF-WEB/">Open forecast site</a></li>
+        </ul>
+      </div>
+      <div class="rail-main">
+        <p>The Turkish and English forecast interface displays forecasts on a WebGL2 map with a meteogram and Skew-T. It can run real-data CPPWRF forecasts through a local server, and the public page shows sample forecasts when that server is unavailable.</p>
+        <p class="note">The forecasts are experimental and for demonstration.</p>
+      </div>
+    </div>
+    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF-WEB/blob/main/README.md">CPPWRF-Web README</a></p>
+  </section>
 </main>
+<!-- chrome:footer -->
 <footer class="site-footer">
-  <div class="shell footer-inner">
-    <p>CPPWRF · Ömer Kaan Yılmaz</p>
-    <nav aria-label="Project links">
-      <ul class="footer-nav">
-        <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
-        <li><a href="cite.html">License and citation</a></li>
-      </ul>
-    </nav>
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
+        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="cite.html">Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
+      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+    </div>
   </div>
 </footer>
-<script src="assets/header.js" defer></script>
+<!-- /chrome:footer -->
 </body>
 </html>
