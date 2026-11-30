@@ -104,6 +104,7 @@ def footer(page, p):
           <li><a href="{REPO}/releases/tag/{RELEASE}">Release {RELEASE}</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
           <li><a href="{REPO}/blob/{RELEASE}/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
           <li><a href="{p}cite.html">Cite</a></li>
         </ul>
       </nav>
