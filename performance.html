@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CPPWRF paper benchmark cases, build settings, steady stepping, hourly history and verification results on Colab G4.">
+  <meta name="description" content="CPPWRF benchmarks on Colab G4, including v1.6.1 steady stepping and earlier hourly history and verification results.">
   <title>Performance | CPPWRF</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
@@ -28,7 +28,7 @@
 <main id="main" tabindex="-1">
   <header class="shell page-head">
     <h1>Performance</h1>
-    <p class="measure">The paper benchmark ran on one Google Colab G4 runtime on 23–24 November 2026, using the model code of CPPWRF release 1.4.0 (<code>a63ed9f</code>) and WRF v4.8.0.</p>
+    <p class="measure">The v1.6.1 GPU benchmark ran on one Google Colab G4 runtime on 29 November 2026. The earlier results are from 23–24 November 2026 and used the model code of CPPWRF v1.4.0 (<code>a63ed9f</code>) and WRF v4.8.0.</p>
     <nav aria-label="On this page">
       <ul class="jump-links">
         <li><a href="#protocol">Protocol</a></li>
@@ -41,7 +41,7 @@
   </header>
   <div class="shell content">
     <section class="section" id="protocol">
-      <h2 class="section-title">Benchmark protocol</h2>
+      <h2 class="section-title">CPPWRF v1.4.0 benchmark protocol</h2>
       <div class="grid">
         <article class="method-card">
           <h3>Hardware and builds</h3>
@@ -50,7 +50,7 @@
         </article>
         <article class="method-card">
           <h3>Timing and layouts</h3>
-          <p>Steady stepping excludes the first step and subtracts timed input and output from subsequent domain 1 steps. With history off, the models write the initial frame only. With hourly history, the paper reports wall time from launch to exit.</p>
+          <p>Steady stepping excludes the first step and subtracts timed input and output from subsequent domain 1 steps. With history off, the models write the initial frame only. With hourly history, the benchmark reports wall time from launch to exit.</p>
           <p>WRF uses the fastest of eight screened MPI or MPI + OpenMP layouts for each case and build. CPPWRF’s CPU FP64 uses the faster of 24 and 48 OpenMP threads. Its CUDA builds use one GPU with four OpenMP host threads. Speed-ups are medians of within-block WRF-to-CPPWRF time ratios.</p>
         </article>
       </div>
@@ -103,10 +103,95 @@
 
     <section class="section" id="steady">
       <h2>Steady stepping with history off</h2>
-      <p class="measure">Same-precision speed-ups use stock WRF real*4 for the FP32 builds and stock WRF real*8 for the FP64 builds. Timings use five blocks, with three for CPPWRF CPU FP64.</p>
+      <h3>CPPWRF v1.6.1 on Colab G4</h3>
+      <p class="measure">Across C1–C4, CUDA FP32 identity ran 6.0–11.2× as fast as stock WRF real*4. CUDA FP64 ran 1.9–3.3× as fast as stock WRF real*4 and 2.9–5.6× as fast as WRF real*8.</p>
+      <p class="measure">CPPWRF v1.6.1 (<code>418e0e60</code>) used Release builds with <code>nvcc</code> 13.1.115 and GCC/G++ 13.3.0. It ran on an NVIDIA RTX PRO 6000 Blackwell Server Edition (<code>sm_120</code>) with four OpenMP host threads. The runs used the same C1–C4 inputs as the v1.2.1 session, with a warm-up of 30 simulated minutes for each case and build, then five interleaved timed blocks with history off.</p>
+      <p class="measure">The v1.6.1 session measured CPPWRF only and reused the WRF baseline from the v1.2.1 session. That baseline used GNU builds of WRF v4.8.0 in real*4, real*4 with <code>-O3 -march=native</code> and real*8 at the best screened layout for each case and build. The baseline came from a different Colab G4 VM of the same type, with an AMD EPYC 9B45 (24 cores, 48 vCPUs). Speed-ups divide the earlier WRF median step time by the v1.6.1 CPPWRF median step time and include variation between sessions.</p>
       <div class="table-box">
         <table role="table" class="matrix">
-          <caption>Median seconds per simulated hour (speed-up in parentheses)</caption>
+          <caption>CPPWRF v1.6.1 median steady step times and speed-ups</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Case</th>
+              <th role="columnheader" scope="col">CPPWRF CUDA build</th>
+              <th role="columnheader" scope="col" class="num">Median ms/step</th>
+              <th role="columnheader" scope="col" class="num">vs WRF real*4</th>
+              <th role="columnheader" scope="col" class="num">vs tuned WRF real*4</th>
+              <th role="columnheader" scope="col" class="num">vs WRF real*8</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">C1</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP32 identity</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>7.7</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>6.04×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>5.31×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>9.45×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C1</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP64</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>25.2</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>1.85×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>1.62×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>2.89×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C2</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP32 identity</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>42.8</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>11.18×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>9.99×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>19.68×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C2</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP64</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>150.4</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>3.18×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>2.84×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>5.60×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C3</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP32 identity</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>25.9</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>7.60×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>5.85×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>9.33×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C3</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP64</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>80.2</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>2.46×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>1.89×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>3.01×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C4</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP32 identity</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>51.9</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>9.66×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>7.75×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>13.57×</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">C4</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">CPPWRF CUDA build</span><span>FP64</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Median ms/step</span><span>154.4</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*4</span><span>3.25×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs tuned WRF real*4</span><span>2.61×</span></td>
+              <td role="cell" class="num"><span class="cell-label" aria-hidden="true">vs WRF real*8</span><span>4.56×</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="measure fit-note">For v1.4.0, same-precision speed-ups use stock WRF real*4 for the FP32 builds and stock WRF real*8 for the FP64 builds. Timings use five blocks, with three for CPPWRF CPU FP64.</p>
+      <div class="table-box">
+        <table role="table" class="matrix">
+          <caption>CPPWRF v1.4.0 median seconds per simulated hour (speed-up in parentheses)</caption>
           <thead role="rowgroup">
             <tr role="row">
               <th role="columnheader" scope="col">Case</th>
@@ -350,7 +435,7 @@
     </section>
 
     <section class="section" id="history">
-      <h2>Wall time with hourly history</h2>
+      <h2>v1.4.0 wall time with hourly history</h2>
       <p class="measure">The runs write NetCDF-4 using WRF’s chunking, shuffle and deflate level 2. The 24 h C1 run writes 25 frames per domain. Each 6 h run writes 7. Times and speed-ups are medians across three timed blocks.</p>
       <p class="measure">Across C1–C4, fast CUDA FP32 was 3.1–7.4× as fast as stock WRF real*4 when both used serial HDF5 compression, and 6.1–8.9× as fast with CPPWRF’s threaded compression.</p>
       <details class="disclosure">
@@ -603,7 +688,7 @@
     </section>
 
     <section class="section" id="comparison">
-      <h2>Exact checks within the benchmark</h2>
+      <h2>Exact checks within the v1.4.0 benchmark</h2>
       <p class="measure">Comparisons use every variable and frame at tolerance 0, including dimensions, types and attributes, with <code>TITLE</code> excluded. On the AMD host, the default CPPWRF FP64 build uses Intel-equivalent vector <code>log</code> and <code>log10</code>. The CPU FP64 machine-math build uses the host’s versions.</p>
       <div class="table-box">
         <table role="table" class="identity-table">
@@ -653,7 +738,7 @@
     </section>
 
     <section class="section" id="figures">
-      <h2>Paper figures</h2>
+      <h2>v1.4.0 benchmark figures</h2>
       <div class="figure-content">
         <h3>Speed-up by case and WRF build</h3>
         
@@ -770,9 +855,9 @@
 
     <section class="section panel" id="paper">
       <h2>Paper / preprint</h2>
-      <p>In preparation. The paper describes CPPWRF release 1.4.0 and reports the Colab G4 benchmark of its model code at <code>a63ed9f</code>. The benchmark covers one runtime and one GPU model. WRF performance uses GNU builds, with the tuned variant measured for real*4 only.</p>
+      <p>The CPPWRF v1.6.0 model description was submitted to Geoscientific Model Development as <code>egusphere-2026-7502</code>.</p>
       <ul class="actions">
-        <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.4.0">CPPWRF v1.4.0 release</a></li>
+        <li><a class="button secondary" href="https://doi.org/10.5281/zenodo.24573490">CPPWRF v1.6.0 archive</a></li>
         <li><a class="button secondary" href="cite.html">Cite CPPWRF</a></li>
       </ul>
     </section>
@@ -784,7 +869,7 @@
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.0">v1.6.0</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
         <li><a href="cite.html#license">License and citation</a></li>
       </ul>
     </nav>

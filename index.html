@@ -29,25 +29,25 @@
   <section class="hero" aria-labelledby="project">
     <div class="shell hero-layout">
       <div>
-        <p class="eyebrow">WRF-ARW v4.8.0 · CPPWRF v1.6.0</p>
+        <p class="eyebrow">WRF-ARW v4.8.0 · CPPWRF v1.6.2</p>
         <h1 id="project">CPPWRF</h1>
         <p class="tagline">A C++20/CUDA port of the WRF-ARW weather model for OpenMP CPUs and NVIDIA GPUs.</p>
         <ul class="actions">
           <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF">View on GitHub</a></li>
-          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.0">Latest release v1.6.0</a></li>
+          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Latest release v1.6.2</a></li>
         </ul>
       </div>
       <section class="bench-panel" aria-labelledby="bench-head">
         <h2 id="bench-head">Steady stepping on Colab G4</h2>
         <p class="bench-note">Case C2, large daytime P4 grid (359 × 269 × 44), history off.</p>
         <dl class="bench-metrics">
-          <div><dt>CUDA FP32 fast vs stock WRF real*4</dt><dd>10.54×</dd></div>
-          <div><dt>CUDA FP32 fast vs tuned WRF real*4</dt><dd>9.42×</dd></div>
-          <div><dt>CUDA FP32 identity vs stock WRF real*4</dt><dd>10.32×</dd></div>
-          <div><dt>CUDA FP64 vs stock WRF real*8</dt><dd>5.53×</dd></div>
+          <div><dt>CUDA FP32 identity vs stock WRF real*4</dt><dd>11.18×</dd></div>
+          <div><dt>CUDA FP32 identity vs tuned WRF real*4</dt><dd>9.99×</dd></div>
+          <div><dt>CUDA FP64 vs stock WRF real*4</dt><dd>3.18×</dd></div>
+          <div><dt>CUDA FP64 vs WRF real*8</dt><dd>5.60×</dd></div>
         </dl>
-        <p class="bench-note">Median per-block speed-ups on one NVIDIA RTX PRO 6000 Blackwell Server Edition versus the fastest screened WRF layouts on the same runtime’s AMD EPYC 9B45 (24 cores, 48 hardware threads). CPPWRF model code of release 1.4.0 (<code>a63ed9f</code>).</p>
-        <p class="bench-note"><a href="performance.html">Paper benchmarks and protocol</a></p>
+        <p class="bench-note">CPPWRF v1.6.1 ran on one NVIDIA RTX PRO 6000 Blackwell Server Edition. Speed-ups use median step times and reuse the GNU WRF v4.8.0 baseline from the v1.2.1 session on an AMD EPYC 9B45 (24 cores, 48 vCPUs).</p>
+        <p class="bench-note"><a href="performance.html#steady">Benchmarks and protocol</a></p>
       </section>
     </div>
   </section>
@@ -55,7 +55,7 @@
     <section class="section split" aria-labelledby="identity">
       <div>
         <h2 id="identity">Bit identity with WRF</h2>
-        <p>In v1.6.0, CPU CI passed 567 checks against WRF at tolerance 0, CUDA FP64 passed 446 checks against WRF real*8 at tolerance 0, and CUDA FP32 identity passed 48 checks against WRF real*4 at tolerance 0.</p>
+        <p>In v1.6.2, the full CPU CI suite passed 40/40 jobs. At tolerance 0 on GCP G4, CUDA FP64 passed 510/510 checks against WRF real*8 and CUDA FP32 identity passed 63/63 against WRF real*4. Fast CUDA FP32 passed 47/47 at suite tolerances.</p>
         <p><a href="verification.html">Verification method and coverage</a></p>
       </div>
       <div class="panel">
@@ -67,7 +67,7 @@
       <h2 class="section-title" id="resources">Project resources</h2>
       <div class="grid">
         <article class="resource"><h3><a href="docs.html">Documentation</a></h3><p>Build, install and run a forecast from WPS inputs.</p></article>
-        <article class="resource"><h3><a href="performance.html#paper">Paper / preprint</a></h3><p>In preparation.</p></article>
+        <article class="resource"><h3><a href="performance.html#paper">Paper / preprint</a></h3><p>CPPWRF v1.6.0 model description, GMD submission <code>egusphere-2026-7502</code>.</p></article>
         <article class="resource"><h3><a href="demo.html">Browser demo</a></h3><p>Run idealized WRF cases in WebAssembly.</p></article>
         <article class="resource"><h3><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></h3><p>DOI <code>10.5281/zenodo.24442751</code> · all versions.</p></article>
       </div>
@@ -80,7 +80,7 @@
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.0">v1.6.0</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
         <li><a href="cite.html#license">License and citation</a></li>
       </ul>
     </nav>
