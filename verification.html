@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="WRF reference builds, tolerance-zero comparisons, verified configurations and known limits of CPPWRF.">
   <title>Verification | CPPWRF</title>
+  <link rel="canonical" href="https://cppwrf.org/verification.html">
+  <meta property="og:site_name" content="CPPWRF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verification | CPPWRF">
+  <meta property="og:description" content="WRF reference builds, tolerance-zero comparisons, verified configurations and known limits of CPPWRF.">
+  <meta property="og:url" content="https://cppwrf.org/verification.html">
+  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -44,7 +55,7 @@
       <div class="grid three">
         <article class="method-card">
           <h3>CPU CI · 40/40 jobs</h3>
-          <p>The full suite passed on the release commit <code>b60770c2</code>. <a href="https://github.com/Xassemblianist/CPPWRF/actions/runs/46355378550">CI run 46355378550</a></p>
+          <p>The full suite passed on the release commit <code>b60770c2</code>. <a href="https://github.com/Xassemblianist/cppwrf-data/actions/runs/46355378550">CI run 46355378550</a></p>
         </article>
         <article class="method-card">
           <h3>CUDA FP64 · 510/510 checks</h3>
@@ -64,11 +75,11 @@
       <div class="grid">
         <article class="method-card">
           <h3>Reference WRF builds</h3>
-          <p>The references use the GNU build of WRF v4.8.0 on x86-64 Intel, with gfortran 14.2 and Debian 13 glibc 2.41, run in one process. FP64 uses <code>-fdefault-real-8</code>, with <code>-fdefault-double-8</code> where the reference requires it. FP32 uses stock WRF real*4.</p>
+          <p>Most references use one process on x86-64 Intel with GNU WRF v4.8.0, gfortran 14.2 and Debian 13 glibc 2.41. The moving-nest references use the corresponding WRF distributed-memory builds with moving-nest options enabled. FP64 uses <code>-fdefault-real-8</code>, with <code>-fdefault-double-8</code> where the reference requires it. FP32 uses stock WRF real*4.</p>
         </article>
         <article class="method-card">
           <h3>Variables and output times</h3>
-          <p>Runs start from the same inputs. For each exact check, CPPWRF compares every reference variable and output time at tolerance 0, including types and attributes. Signed zeros differ, and NaNs compare equal to one another. Separate checks cover WRF-format restart files and resumed runs.</p>
+          <p>Runs start from the same inputs. For each exact check, CPPWRF compares the reference variables and output times at tolerance 0, including types and attributes, subject to the documented exclusions for each comparison. Signed zeros differ, and NaNs compare equal to one another. Separate checks cover WRF-format restart files and resumed runs.</p>
         </article>
         <article class="method-card">
           <h3>Column and kernel tests</h3>
@@ -86,8 +97,8 @@
       <div class="split">
         <div>
           <h3>Dynamics, physics and I/O</h3>
-          <p>The verified options include split-explicit RK3 dynamics, diffusion and advection, microphysics, cumulus, boundary-layer and surface schemes, and radiation. The suite also covers grid nudging, static one-way and two-way nests, WRF-format history and restarts, and WRF idealized cases.</p>
-          <p>v1.6.1 adds Purdue Lin microphysics (<code>mp_physics = 2</code>), FP32 spectral nudging, <code>tslist</code> station output, pressure- and height-level diagnostics (<code>p_lev_diags</code>, <code>z_lev_diags</code>) and <code>nwp_diagnostics</code>. It also adds Noah-MP, aerosol-aware Thompson and P3 on two-way nests, and an AMD libmvec mode for CPU runs (<code>CPPWRF_LIBMVEC_VENDOR=amd</code>).</p>
+          <p>The verified options include split-explicit RK3 dynamics, diffusion and advection, microphysics, cumulus, boundary-layer and surface schemes, and radiation. The suite also covers grid and observation nudging, static one-way and two-way nests, prescribed moves and vortex-following nests, the single-domain CLM lake model, WRF-format history and restarts, and WRF idealized cases.</p>
+          <p>v1.6.1 adds Purdue Lin microphysics (<code>mp_physics = 2</code>), FP32 spectral nudging, <code>tslist</code> station output, pressure- and height-level diagnostics (<code>p_lev_diags</code>, <code>z_lev_diags</code>) and <code>nwp_diagnostics</code>. It also adds Noah-MP, aerosol-aware Thompson and P3 on two-way nests, and an AMD libmvec mode (<code>CPPWRF_LIBMVEC_VENDOR=amd</code>). The AMD mode matched WRF for CPU FP64 cases P4, NMP1 and MYNN on AMD EPYC Zen 3/5. Whole-model CUDA runs in this mode remain unverified.</p>
         </div>
         <div>
           <h3>Cases and layouts</h3>
@@ -95,19 +106,19 @@
           <p>v1.6.2 supports RUC, single-layer UCM, the CLM lake model, NSSL, WDM5 and WDM6, and the terrain options <code>topo_wind</code>, <code>slope_rad</code> and <code>topo_shading</code> on FP64 two-way nests. The release also fixes the exact CUDA FP32 and FP64 min/max helpers to preserve the sign and payload of a NaN they pass through.</p>
         </div>
       </div>
-      <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/STATUS.md">Full coverage matrix</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FP32_IDENTITY.md">FP32 identity cases</a> · <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.1">v1.6.1 release notes</a></p>
+      <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/STATUS.md">Coverage matrix through v1.6.1</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/FP32_IDENTITY.md">FP32 identity cases</a> · <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.1">v1.6.1 release notes</a></p>
     </section>
 
     <section class="section" id="limits">
       <h2 class="section-title">Known limits</h2>
       <div class="panel">
         <ul>
-          <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. The new nest options and the WRF comparisons for pressure and height diagnostics, <code>nwp_diagnostics</code> and <code>tslist</code> require FP64.</li>
+          <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. The FP32 build refuses the new nest options, pressure and height diagnostics (<code>p_lev_diags</code> and <code>z_lev_diags</code>), <code>nwp_diagnostics</code> and <code>tslist</code>.</li>
           <li>Decomposed nests with terrain corrections or the lake model are unsupported. Prescribed moving nests that write restarts require <code>cppwrf.allow_unverified = true</code>. <code>ndown.exe</code> and multilayer urban models are unported.</li>
           <li>Native restart files have limits with nests, adaptive time stepping and <code>tmn_update</code>. For those configurations, use WRF-format <code>wrfrst</code> files.</li>
           <li>Single-machine MPI verification covers up to 48 CPU ranks and nine CUDA FP64 layouts on two T4 GPUs. Runs across several nodes remain untested.</li>
           <li>HIP support is compile-only. Runtime verification covers NVIDIA GPUs through CUDA.</li>
-          <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA clamps against non-zero constants may still return a canonical NaN and lose its payload.</li>
+          <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA clamps against non-zero constants, including ones in Thompson microphysics and Kain–Fritsch convection, can still canonicalize a NaN and lose its payload.</li>
         </ul>
       </div>
       <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/MPI.md">MPI verification</a></p>
@@ -120,8 +131,8 @@
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
-        <li><a href="cite.html#license">License and citation</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+        <li><a href="cite.html">License and citation</a></li>
       </ul>
     </nav>
   </div>

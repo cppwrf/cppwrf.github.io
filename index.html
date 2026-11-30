@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CPPWRF is a C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.">
   <title>CPPWRF | A C++20/CUDA port of WRF-ARW</title>
+  <link rel="canonical" href="https://cppwrf.org/">
+  <meta property="og:site_name" content="CPPWRF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CPPWRF | A C++20/CUDA port of WRF-ARW">
+  <meta property="og:description" content="CPPWRF is a C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.">
+  <meta property="og:url" content="https://cppwrf.org/">
+  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -46,7 +57,7 @@
           <div><dt>CUDA FP64 vs stock WRF real*4</dt><dd>3.18×</dd></div>
           <div><dt>CUDA FP64 vs WRF real*8</dt><dd>5.60×</dd></div>
         </dl>
-        <p class="bench-note">CPPWRF v1.6.1 ran on one NVIDIA RTX PRO 6000 Blackwell Server Edition. Speed-ups use median step times and reuse the GNU WRF v4.8.0 baseline from the v1.2.1 session on an AMD EPYC 9B45 (24 cores, 48 vCPUs).</p>
+        <p class="bench-note">CPPWRF v1.6.1 ran on one NVIDIA RTX PRO 6000 Blackwell Server Edition with four host threads. Speed-ups use median step times against GNU WRF v4.8.0 (gfortran 14.2, glibc 2.41, best of eight screened MPI/OpenMP layouts). The stock builds used <code>-O2 -ftree-vectorize -funroll-loops</code> and the tuned build used <code>-O3 -march=native -funroll-loops</code>. The WRF baseline came from the separate v1.2.1 session on an AMD EPYC 9B45 (24 cores, 48 vCPUs).</p>
         <p class="bench-note"><a href="performance.html#steady">Benchmarks and protocol</a></p>
       </section>
     </div>
@@ -54,20 +65,20 @@
   <div class="shell content home-content">
     <section class="section split" aria-labelledby="identity">
       <div>
-        <h2 id="identity">Bit identity with WRF</h2>
-        <p>In v1.6.2, the full CPU CI suite passed 40/40 jobs. At tolerance 0 on GCP G4, CUDA FP64 passed 510/510 checks against WRF real*8 and CUDA FP32 identity passed 63/63 against WRF real*4. Fast CUDA FP32 passed 47/47 at suite tolerances.</p>
+        <h2 id="identity">Bit-identical verification</h2>
+        <p>For verified configurations, CPPWRF matches WRF-ARW v4.8.0 at tolerance 0 against the specified gfortran 14.2 and Debian 13 glibc 2.41 reference builds, generally run in one process. In v1.6.2, CPU CI passed 40/40 jobs. On one NVIDIA RTX PRO 6000 Blackwell (GCP G4, <code>sm_120</code>, <code>nvcc</code> 13.1.115), CUDA FP64 passed 510/510 checks against WRF real*8 and CUDA FP32 identity passed 63/63 against WRF real*4. Fast CUDA FP32 passed 47/47 at suite tolerances.</p>
         <p><a href="verification.html">Verification method and coverage</a></p>
       </div>
       <div class="panel">
         <h3>WRF inputs and outputs</h3>
-        <p>CPPWRF ports the dynamical core, physics, static nesting, <code>real.exe</code> and <code>ideal.exe</code>. It reads WRF’s <code>wrfinput</code> and <code>wrfbdy</code> and writes <code>wrfout</code> and <code>wrfrst</code>.</p>
+        <p>CPPWRF ports the dynamical core, physics, static and moving nests, <code>real.exe</code> and <code>ideal.exe</code>. It reads WRF’s <code>wrfinput</code> and <code>wrfbdy</code> and writes <code>wrfout</code> and <code>wrfrst</code>.</p>
       </div>
     </section>
     <section class="section" aria-labelledby="resources">
       <h2 class="section-title" id="resources">Project resources</h2>
       <div class="grid">
         <article class="resource"><h3><a href="docs.html">Documentation</a></h3><p>Build, install and run a forecast from WPS inputs.</p></article>
-        <article class="resource"><h3><a href="performance.html#paper">Paper / preprint</a></h3><p>CPPWRF v1.6.0 model description, GMD submission <code>egusphere-2026-7502</code>.</p></article>
+        <article class="resource"><h3><a href="performance.html#paper">Model description</a></h3><p>CPPWRF v1.6.0 software archive and citation.</p></article>
         <article class="resource"><h3><a href="demo.html">Browser demo</a></h3><p>Run idealized WRF cases in WebAssembly.</p></article>
         <article class="resource"><h3><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></h3><p>DOI <code>10.5281/zenodo.24442751</code> · all versions.</p></article>
       </div>
@@ -80,8 +91,8 @@
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
-        <li><a href="cite.html#license">License and citation</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+        <li><a href="cite.html">License and citation</a></li>
       </ul>
     </nav>
   </div>

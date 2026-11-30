@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Install CPPWRF, run the self-test, and start a real-data forecast with WPS inputs.">
   <title>Docs | CPPWRF</title>
+  <link rel="canonical" href="https://cppwrf.org/docs.html">
+  <meta property="og:site_name" content="CPPWRF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Docs | CPPWRF">
+  <meta property="og:description" content="Install CPPWRF, run the self-test, and start a real-data forecast with WPS inputs.">
+  <meta property="og:url" content="https://cppwrf.org/docs.html">
+  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -42,7 +53,7 @@
       <h2 class="section-title">Install CPPWRF</h2>
       <div class="split">
         <div>
-          <p>Build from source, use a release tarball for your build flavour, or use a container. The source build needs a C++20 compiler, CMake 3.24 or later, OpenMP and NetCDF-C headers. The tools use Python 3 with NumPy and netCDF4.</p>
+          <p>Build from source, use a release tarball for your build flavor, or use a container. The source build needs a C++20 compiler (GNU <code>g++</code> 11–14 are known to work), CMake 3.24 or later, OpenMP and NetCDF-C headers. The tools use Python 3 with NumPy and netCDF4. Plotting also requires Matplotlib.</p>
           <p>For CUDA builds, the minimum is CUDA Toolkit 12.1 and an NVIDIA GPU with compute capability 7.0. Check the install guide for toolkit requirements on your GPU and host compiler.</p>
           <p><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/INSTALL.md">Full installation guide</a> · <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release tarballs</a></p>
         </div>
@@ -104,8 +115,8 @@ export PATH="$HOME/cppwrf/bin:$PATH"
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
-        <li><a href="cite.html#license">License and citation</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+        <li><a href="cite.html">License and citation</a></li>
       </ul>
     </nav>
   </div>

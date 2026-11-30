@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Run idealized CPPWRF cases in WebAssembly or explore the separate forecast site.">
   <title>Demo | CPPWRF</title>
+  <link rel="canonical" href="https://cppwrf.org/demo.html">
+  <meta property="og:site_name" content="CPPWRF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Demo | CPPWRF">
+  <meta property="og:description" content="Run idealized CPPWRF cases in WebAssembly or explore the separate forecast site.">
+  <meta property="og:url" content="https://cppwrf.org/demo.html">
+  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,12 +46,12 @@
       <article class="panel">
         <h2>Run an idealized case</h2>
         <p>CPPWRF runs in double precision in WebAssembly. Choose the 2D squall line (<code>em_squall2d_x</code>) or the 3D supercell (<code>em_quarter_ss</code>) and watch vertical sections of potential-temperature perturbation, vertical velocity and rainwater.</p>
-        <p>At the end, the demo checks hashes for every <code>wrfout</code> variable and output time against native CPU FP64 CPPWRF. The project reports matching hashes and byte-identical files for both cases. This build uses CPPWRF v1.0.0.</p>
+        <p>For both idealized cases, WebAssembly and native CPU FP64 CPPWRF v1.0.0 produced byte-identical <code>wrfout</code> files. The demo checks each variable and output time against the native run.</p>
         <ul class="actions"><li><a class="button" href="https://xassemblianist.github.io/CPPWRF-WEB/web1.html">Open WebAssembly demo</a></li></ul>
       </article>
       <article class="panel">
         <h2>Explore the forecast site</h2>
-        <p>The Turkish-language forecast interface displays forecasts on a WebGL2 map with a meteogram and Skew-T. It can run real-data CPPWRF forecasts through a local server, and the public page shows sample forecasts when that server is unavailable.</p>
+        <p>The Turkish and English forecast interface displays forecasts on a WebGL2 map with a meteogram and Skew-T. It can run real-data CPPWRF forecasts through a local server, and the public page shows sample forecasts when that server is unavailable. The forecasts are experimental and for demonstration.</p>
         <ul class="actions"><li><a class="button secondary" href="https://xassemblianist.github.io/CPPWRF-WEB/">Open forecast site</a></li></ul>
       </article>
     </section>
@@ -53,8 +64,8 @@
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
-        <li><a href="cite.html#license">License and citation</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+        <li><a href="cite.html">License and citation</a></li>
       </ul>
     </nav>
   </div>

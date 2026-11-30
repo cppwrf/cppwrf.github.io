@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cite CPPWRF v1.6.2, find its Zenodo DOI, and read the software licensing terms.">
   <title>Cite | CPPWRF</title>
+  <link rel="canonical" href="https://cppwrf.org/cite.html">
+  <meta property="og:site_name" content="CPPWRF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cite | CPPWRF">
+  <meta property="og:description" content="Cite CPPWRF v1.6.2, find its Zenodo DOI, and read the software licensing terms.">
+  <meta property="og:url" content="https://cppwrf.org/cite.html">
+  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/mark-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,30 +43,29 @@
   </header>
   <div class="shell content">
     <section class="section" id="citation">
-      <h2 class="section-title">BibTeX</h2>
+      <h2 class="section-title">BibLaTeX</h2>
       <pre><code>@software{yilmaz_cppwrf_2026,
   author   = {Yılmaz, Ömer Kaan},
-  title    = {{CPPWRF: a C++20/CUDA port of the WRF-ARW v4.8.0 weather model, bit-identical to WRF}},
+  title    = {{CPPWRF: a C++20/CUDA port of the WRF-ARW v4.8.0 weather model}},
   version  = {1.6.2},
   date     = {2026-11-30},
-  year     = {2026},
-  doi      = {10.5281/zenodo.24673646},
-  url      = {https://github.com/Xassemblianist/CPPWRF},
+  doi      = {10.5281/zenodo.24442751},
+  url      = {https://cppwrf.org},
   license  = {GPL-3.0-or-later},
   keywords = {WRF, numerical weather prediction, CUDA, GPU, bit-identical}
 }</code></pre>
-      <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/CITATION.cff">CITATION.cff</a> · <a href="https://doi.org/10.5281/zenodo.24442751">Zenodo DOI 10.5281/zenodo.24442751</a> (all versions) · <a href="https://doi.org/10.5281/zenodo.24673646">10.5281/zenodo.24673646</a> (v1.6.2) · <a href="https://doi.org/10.5281/zenodo.24660552">10.5281/zenodo.24660552</a> (v1.6.1) · <a href="https://doi.org/10.5281/zenodo.24573490">10.5281/zenodo.24573490</a> (v1.6.0)</p>
-      <p class="fit-note">The CPPWRF v1.6.0 model description was submitted to Geoscientific Model Development as <code>egusphere-2026-7502</code>.</p>
+      <p class="fit-note"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/CITATION.cff">CITATION.cff</a> · <a href="https://doi.org/10.5281/zenodo.24442751">Zenodo DOI 10.5281/zenodo.24442751</a> (all versions) · <a href="https://doi.org/10.5281/zenodo.24573490">10.5281/zenodo.24573490</a> (v1.6.0)</p>
     </section>
     <section class="section split" id="license" aria-label="License and related project">
       <article class="panel">
         <h2>License</h2>
-        <p>CPPWRF’s own code is licensed under GPL-3.0-or-later. The repository’s licensing guide explains the terms for included third-party code and data.</p>
-        <p><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing guide</a></p>
+        <p>CPPWRF’s own code and its ports of public-domain WRF-ARW modules are licensed under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms. CPPWRF’s GPLv3 section 7 permission allows distribution of the combined work under those terms.</p>
+        <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
+        <p><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/LICENSE">LICENSE</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/NOTICE.md">Notices and attributions</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing guide</a></p>
       </article>
       <article class="panel">
         <h2>Related project</h2>
-        <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a>, a planned port of MPAS-Atmosphere.</p>
+        <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a>, an FP64 port of MPAS-Atmosphere 8.4.2.</p>
       </article>
     </section>
   </div>
@@ -66,8 +76,8 @@
     <nav aria-label="Project links">
       <ul class="footer-nav">
         <li><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></li>
-        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">v1.6.2</a></li>
-        <li><a href="cite.html#license">License and citation</a></li>
+        <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
+        <li><a href="cite.html">License and citation</a></li>
       </ul>
     </nav>
   </div>
