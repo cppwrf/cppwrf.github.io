@@ -3,23 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Port of bugs.html (main checkout, unreleased) to the new design. To publish: move to the site root, drop the
-       <base> and robots lines, run tools/sync_chrome.py. Content copied unchanged on 2026-11-30. -->
-  <base href="/">
-  <meta name="robots" content="noindex">
   <meta name="description" content="WRF and NVIDIA CUDA toolchain bugs found during CPPWRF bit-identity testing, with reproduction evidence and upstream status.">
   <title>Bugs · CPPWRF</title>
   <!-- chrome:head -->
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="apple-touch-icon" href="/assets/mark.png">
-  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/mark.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <script src="/assets/site.js" defer></script>
+  <script src="assets/site.js" defer></script>
   <!-- /chrome:head -->
 </head>
 <body>
@@ -27,16 +23,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell head-bar">
-    <a class="brand" href="/index.html"><img class="mark-light" src="/assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="/assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
+    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/index.html">Overview</a></li>
-        <li><a href="/verification.html">Verification</a></li>
-        <li><a href="/performance.html">Performance</a></li>
-        <li><a href="/bugs.html" aria-current="page">Bugs</a></li>
-        <li><a href="/docs.html">Docs</a></li>
-        <li><a href="/demo.html">Demo</a></li>
-        <li><a href="/cite.html">Cite</a></li>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="verification.html">Verification</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="bugs.html" aria-current="page">Bugs</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="cite.html">Cite</a></li>
       </ul>
     </nav>
     <div class="head-tools">
@@ -125,20 +121,20 @@
   <div class="shell">
     <div class="foot-grid">
       <div>
-        <p class="foot-brand"><img class="mark-light" src="/assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="/assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
+        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
         <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
         <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
       </div>
       <nav aria-label="Site">
         <h2>Site</h2>
         <ul>
-          <li><a href="/index.html">Overview</a></li>
-          <li><a href="/verification.html">Verification</a></li>
-          <li><a href="/performance.html">Performance</a></li>
-          <li><a href="/bugs.html">Bugs</a></li>
-          <li><a href="/docs.html">Docs</a></li>
-          <li><a href="/demo.html">Demo</a></li>
-          <li><a href="/cite.html">Cite</a></li>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="bugs.html">Bugs</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="cite.html">Cite</a></li>
         </ul>
       </nav>
       <nav aria-label="Project">
@@ -148,12 +144,12 @@
           <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.6.2">Release v1.6.2</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
           <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.6.2/docs/LICENSING.md">Licensing</a></li>
-          <li><a href="/cite.html">Cite</a></li>
+          <li><a href="cite.html">Cite</a></li>
         </ul>
       </nav>
     </div>
     <div class="foot-legal">
-      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="/cite.html#license">License</a>.</p>
+      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
       <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
     </div>
   </div>
