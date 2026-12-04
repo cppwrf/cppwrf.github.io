@@ -153,6 +153,12 @@
         <p>The suite exercises real-data and idealized cases, including a three-domain two-way nest in CPU and CUDA FP64. Tiled and MPI checks apply to the configurations run in those layouts.</p>
       </div>
       <div>
+        <h3><span class="mono">v1.7.4</span> additions</h3>
+        <p>v1.7.4 adds the NOAA/GSL orographic drag (<code>gwd_opt = 3</code>) with YSU, the Shin-Hong PBL (<code>bl_pbl_physics = 11</code>), BEP+BEM (<code>sf_urban_physics = 3</code>), BEP with BouLac, BEP and BEP+BEM restarts, the RRTMG options <code>icloud</code> 2 / 3, <code>swint_opt = 1</code> and <code>aer_opt = 1</code>, the 3-D PWP ocean (<code>sf_ocean_physics = 2</code>) and SMS-3DTKE (<code>km_opt = 5</code>), each on one domain. The Shin-Hong references are WRF 4.8.0 with the fix of WRF PR #2376. In the CUDA FP64 and FP32 identity builds Kain-Fritsch runs on a second stream beside the surface and PBL schemes with unchanged outputs (see the release notes).</p>
+        <h3><span class="mono">v1.7.3</span> additions</h3>
+        <p>v1.7.3 adds the adaptive time step on a two-way nest, nests initialised through input stream 2 (<code>fine_input_stream = 2</code>), moving nests with WRF's CONUS and tropical physics suites (FP64), Ferrier-Aligo on a two-way nest and in FP32, the 1-D ocean mixed layer (<code>sf_ocean_physics = 1</code>), the lightning diagnostics (FP64, one domain) and the BEP multi-layer urban canopy model (<code>sf_urban_physics = 2</code>) with Noah and YSU on one domain (see the release notes).</p>
+        <h3><span class="mono">v1.7.2</span> additions</h3>
+        <p>v1.7.2 adds implicit-explicit vertical advection (<code>zadvect_implicit = 1</code>), digital filter initialisation (<code>dfi_opt</code> 2 / 3, FP64, one domain), stochastic physics (<code>&amp;stoch</code>, FP32 builds only, as WRF's <code>-r8</code> build has no valid patterns), LES nests without a PBL scheme under a PBL parent and restarts with the single-layer UCM. FP32 identity now covers a three-domain case whose innermost time step WRF real*4 rounds, and the nwp, pressure-level and height-level diagnostics cover more configurations (see the release notes).</p>
         <h3><span class="mono">v1.7.1</span> additions</h3>
         <p>v1.7.1 adds FP32 identity for the CLM lake model (<code>sf_lake_physics = 1</code>) and the single-layer UCM (<code>sf_urban_physics = 1</code>) on one domain and on two-way nests; on nests the FP32 lake model runs with the Noah LSM only. MIN / MAX now return WRF's operand on a signed-zero tie or a NaN at more sites, including New Tiedtke. Ferrier-Aligo with ACM2, Goddard 4-ice with MYNN or ACM2, and the lake model on moving nests are refused as not proven against WRF. The YSU and WSM6 kernels of the CUDA FP64 and FP32 identity builds are lighter with the same results (see the release notes).</p>
         <h3><span class="mono">v1.7.0</span> additions</h3>
@@ -166,8 +172,8 @@
     <ul class="index dense two after-cols">
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.0"><span class="t">v1.7.0 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4"><span class="t">v1.7.4 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases"><span class="t">Earlier release notes</span><span class="m">GitHub</span><span class="d">v1.7.3, v1.7.2 and before.</span></a></li>
     </ul>
   </section>
 
@@ -181,8 +187,8 @@
         <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.7.4.</p>
       </div>
       <ol class="register rail-main">
-        <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. The FP32 build refuses nests with terrain corrections, pressure and height diagnostics (<code>p_lev_diags</code> and <code>z_lev_diags</code>), <code>nwp_diagnostics</code> and <code>tslist</code>.</li>
-        <li>Decomposed nests with terrain corrections or the lake model are unsupported. The lake model and the single-layer UCM refuse moving nests. Prescribed moving nests that write restarts require <code>cppwrf.allow_unverified = true</code>. <code>ndown.exe</code> and multilayer urban models are unported.</li>
+        <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. The FP32 builds refuse a few options, among them Goddard microphysics, the Pleim-Xiu LSM, DFI, lightning, <code>nwp_diagnostics</code>, <code>tslist</code> and some nest combinations.</li>
+        <li>Decomposed nests with terrain corrections or the lake model are unsupported. The lake model and the single-layer UCM refuse moving nests. Prescribed moving nests that write restarts require <code>cppwrf.allow_unverified = true</code>. The multi-layer urban models (BEP, BEP+BEM) and the 3-D PWP ocean run on one domain only; <code>ndown.exe</code> is unported.</li>
         <li>Native restart files have limits with nests, adaptive time stepping and <code>tmn_update</code>. For those configurations, use WRF-format <code>wrfrst</code> files.</li>
         <li>Single-machine MPI verification covers up to 48 CPU ranks and nine CUDA FP64 layouts on two T4 GPUs. Runs across several nodes remain untested.</li>
         <li>HIP support is compile-only. Runtime verification covers NVIDIA GPUs through CUDA.</li>
