@@ -44,7 +44,7 @@
       </ul>
     </nav>
     <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.1" title="Latest release">v1.7.1</a>
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4" title="Latest release">v1.7.4</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -54,7 +54,7 @@
 <main id="main" tabindex="-1">
   <header class="page-head">
     <div class="shell">
-      <p class="label">Verification · v1.7.1</p>
+      <p class="label">Verification · v1.7.4</p>
       <h1>Verification</h1>
       <p class="lede">CPPWRF checks its output against WRF-ARW v4.8.0 for the configurations in the verification suite. An exact check passes only when the compared values are equal at tolerance 0.</p>
       <nav aria-label="On this page">
@@ -71,22 +71,22 @@
   <section class="section shell" id="results" aria-labelledby="results-title">
     <div class="sec-head">
       <p class="label"><b>01</b> Release results</p>
-      <h2 id="results-title">v1.7.1 verification results</h2>
+      <h2 id="results-title">v1.7.4 verification results</h2>
     </div>
     <dl class="ledger">
       <div>
         <dt>CPU CI, full suite</dt>
-        <dd class="fig">40/40<small>jobs</small></dd>
-        <dd class="cond">The full suite passed on the release commit <code>df4069b5</code>. <a href="https://github.com/Xassemblianist/cppwrf-data/actions/runs/46920136546">CI run 46920136546</a></dd>
+        <dd class="fig">51/51<small>jobs</small></dd>
+        <dd class="cond">The full suite passed on the release commit <code>492d33c9</code>. <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3154599931">GitLab pipeline 3154599931</a></dd>
       </div>
       <div>
         <dt>CUDA FP64 vs WRF real*8</dt>
-        <dd class="fig">533/533<small>checks</small></dd>
-        <dd class="cond">509 cases and 24 restart checks passed at tolerance 0.</dd>
+        <dd class="fig">631/631<small>checks</small></dd>
+        <dd class="cond">628 checks at <code>027eeb3b</code> and 3 added cases at <code>2cc2787e</code> passed at tolerance 0.</dd>
       </div>
       <div>
         <dt>CUDA FP32 identity vs WRF real*4</dt>
-        <dd class="fig">107/107<small>checks</small></dd>
+        <dd class="fig">176/176<small>checks</small></dd>
         <dd class="cond">The default identity build, at tolerance 0.</dd>
       </div>
       <div>
@@ -96,9 +96,9 @@
       </div>
     </dl>
     <dl class="conditions">
-      <dt>GPU</dt><dd>GCP G4: NVIDIA RTX PRO 6000 Blackwell, <code>sm_120</code>, <code>nvcc</code> 13.1.115</dd>
-      <dt>Commit</dt><dd>The tested commit <code>74a6f2e0</code> has the same device code as the release commit <code>df4069b5</code></dd>
-      <dt>Notes</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.1">v1.7.1 release notes</a></dd>
+      <dt>GPU</dt><dd>Colab G4: NVIDIA RTX PRO 6000 Blackwell, <code>sm_120</code>, <code>nvcc</code> 13.1.115</dd>
+      <dt>Commit</dt><dd>The tested commit <code>027eeb3b</code> has the same device code as the release commit <code>492d33c9</code></dd>
+      <dt>Notes</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4">v1.7.4 release notes</a></dd>
     </dl>
   </section>
 
@@ -164,10 +164,10 @@
       </div>
     </div>
     <ul class="index dense two after-cols">
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.1/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.1/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.0"><span class="t">v1.7.0 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.1"><span class="t">v1.7.1 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4"><span class="t">v1.7.4 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
     </ul>
   </section>
 
@@ -178,7 +178,7 @@
     </div>
     <div class="rail">
       <div class="rail-side">
-        <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.7.1.</p>
+        <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.7.4.</p>
       </div>
       <ol class="register rail-main">
         <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. The FP32 build refuses nests with terrain corrections, pressure and height diagnostics (<code>p_lev_diags</code> and <code>z_lev_diags</code>), <code>nwp_diagnostics</code> and <code>tslist</code>.</li>
@@ -189,7 +189,7 @@
         <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA clamps against non-zero constants, including ones in Thompson microphysics and Kain–Fritsch convection, can still canonicalize a NaN and lose its payload.</li>
       </ol>
     </div>
-    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.1/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.1/docs/MPI.md">MPI verification</a></p>
+    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/MPI.md">MPI verification</a></p>
   </section>
 </main>
 <!-- chrome:footer -->
@@ -216,9 +216,9 @@
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.1">Release v1.7.1</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4">Release v1.7.4</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.1/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
           <li><a href="cite.html">Cite</a></li>
         </ul>
