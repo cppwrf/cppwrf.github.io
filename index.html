@@ -44,7 +44,7 @@
       </ul>
     </nav>
     <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4" title="Latest release">v1.7.4</a>
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0" title="Latest release">v1.8.0</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -62,7 +62,7 @@
         <p class="scope small">Reference: WRF-ARW v4.8.0 built with gfortran 14.2 and Debian 13 glibc 2.41. FP64 builds are compared with WRF real*8, FP32 identity builds with WRF real*4. <a href="verification.html">Coverage and known limits</a>.</p>
         <ul class="actions">
           <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4">Release v1.7.4</a></li>
+          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0">Release v1.8.0</a></li>
           <li><a class="text-link" href="docs.html#install">Install and run</a></li>
         </ul>
       </div>
@@ -94,32 +94,32 @@
 
   <section class="section shell" aria-labelledby="verify-title">
     <div class="sec-head">
-      <p class="label"><b>01</b> Verification · v1.7.4</p>
+      <p class="label"><b>01</b> Verification · v1.8.0</p>
       <h2 id="verify-title">Checked against WRF itself</h2>
     </div>
     <dl class="ledger">
       <div>
         <dt>CPU CI, full suite</dt>
-        <dd class="fig">51/51<small>jobs</small></dd>
-        <dd class="cond">Release commit <code>492d33c9</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3154599931">GitLab pipeline 3154599931</a>.</dd>
+        <dd class="fig">1019/1019<small>cases</small></dd>
+        <dd class="cond">1017 against WRF at tolerance 0, 2 self-consistency; files 44, ideal files 14, differential tests 58/58, ctest 89/89. Release commit <code>f55a8fbd</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3159566344">GitLab pipeline 3159566344</a>.</dd>
       </div>
       <div>
         <dt>CUDA FP64 vs WRF real*8</dt>
-        <dd class="fig">631/631<small>checks</small></dd>
-        <dd class="cond">628 checks at <code>027eeb3b</code> and 3 added cases at <code>2cc2787e</code>, tolerance 0.</dd>
+        <dd class="fig">695/695<small>checks</small></dd>
+        <dd class="cond">All checks of the release across three A100 runs (<code>de4a62d6</code>, <code>fd22ab86</code>, <code>f8bcafef</code>), tolerance 0.</dd>
       </div>
       <div>
         <dt>CUDA FP32 identity vs WRF real*4</dt>
-        <dd class="fig">176/176<small>checks</small></dd>
-        <dd class="cond">Default CUDA FP32 build, tolerance 0.</dd>
+        <dd class="fig">248/248<small>checks</small></dd>
+        <dd class="cond">Default CUDA FP32 build, same three A100 runs, tolerance 0.</dd>
       </div>
       <div>
-        <dt>Fast CUDA FP32 (opt-in)</dt>
-        <dd class="fig">47/47<small>checks</small></dd>
-        <dd class="cond">At suite tolerances (relative L2 error), not bit identity.</dd>
+        <dt>Fast CUDA FP32 (deprecated)</dt>
+        <dd class="fig">–<small>not run</small></dd>
+        <dd class="cond">Deprecated in 1.8.0 and not part of its GPU proof; last result 1.7.4: 47/47 checks at suite tolerances. To be removed in 1.9.0.</dd>
       </div>
     </dl>
-    <p class="note after-ledger">CUDA ran on a Colab G4: one NVIDIA RTX PRO 6000 Blackwell, <code>sm_120</code>, <code>nvcc</code> 13.1.115. The tested commit <code>027eeb3b</code> has the same device code as the release commit. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
+    <p class="note after-ledger">CUDA ran on a Colab A100 80 GB (<code>sm_80</code>, <code>nvcc</code> 13.1.115); <code>src/</code> and the build files at <code>f8bcafef</code> are the same as at the release commit. A Colab G4 (RTX PRO 6000 Blackwell, <code>sm_120</code>) passed the full GPU suite at <code>0de58c78</code> (CUDA FP64 680/680, FP32 identity 228/228), before the RRTMG longwave band-sweep default and the late FP32 / nest fixes: the full GPU suite of the release code has not yet run on an <code>sm_120</code> GPU. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
   </section>
 
   <section class="section shell home-perf" aria-labelledby="perf-title">
@@ -130,7 +130,7 @@
     <div class="rail">
       <div class="rail-side">
         <p>Across the four benchmark cases, CUDA FP32 identity ran <strong class="mono">6.0–11.2×</strong> as fast as stock WRF real*4. CUDA FP64 ran <strong class="mono">1.9–3.3×</strong> as fast as stock WRF real*4 and <strong class="mono">2.9–5.6×</strong> as fast as WRF real*8.</p>
-        <p class="small">Both builds shown are the tolerance-0 builds, not the opt-in fast FP32 build. The largest case, C2, is a 359 × 269 × 44 daytime grid.</p>
+        <p class="small">Both builds shown are the tolerance-0 builds, not the fast FP32 build (deprecated in 1.8.0). The largest case, C2, is a 359 × 269 × 44 daytime grid.</p>
         <ul class="actions">
           <li><a class="button secondary" href="performance.html#steady">Benchmarks and protocol</a></li>
         </ul>
@@ -239,9 +239,9 @@
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.7.4">Release v1.7.4</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0">Release v1.8.0</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.7.4/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.0/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
           <li><a href="cite.html">Cite</a></li>
         </ul>
