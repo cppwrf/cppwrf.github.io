@@ -18,4 +18,4 @@ python3 tools/sync_chrome.py
 
 `tools/contrast.py` checks the colour tokens against WCAG AA, and `tools/shoot.py` takes full-page screenshots with headless Chrome (desktop and phone, light and dark) into `review/`.
 
-Release documentation links point to [CPPWRF v1.8.0](https://github.com/Xassemblianist/CPPWRF/tree/v1.8.0). Verification covers v1.8.0. The performance page shows v1.6.1 GPU timings against the v1.2.1 WRF baseline and the v1.4.0 benchmark tables and figures.
+Release documentation links point to [CPPWRF v1.8.1](https://github.com/Xassemblianist/CPPWRF/tree/v1.8.1). Verification covers v1.8.1. The performance page shows v1.6.1 GPU timings against the v1.2.1 WRF baseline and the v1.4.0 benchmark tables and figures.

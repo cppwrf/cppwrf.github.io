@@ -44,7 +44,7 @@
       </ul>
     </nav>
     <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0" title="Latest release">v1.8.0</a>
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1" title="Latest release">v1.8.1</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -54,7 +54,7 @@
 <main id="main" tabindex="-1">
   <header class="page-head">
     <div class="shell">
-      <p class="label">Verification · v1.8.0</p>
+      <p class="label">Verification · v1.8.1</p>
       <h1>Verification</h1>
       <p class="lede">CPPWRF checks its output against WRF-ARW v4.8.0 for the configurations in the verification suite. An exact check passes only when the compared values are equal at tolerance 0.</p>
       <nav aria-label="On this page">
@@ -71,18 +71,18 @@
   <section class="section shell" id="results" aria-labelledby="results-title">
     <div class="sec-head">
       <p class="label"><b>01</b> Release results</p>
-      <h2 id="results-title">v1.8.0 verification results</h2>
+      <h2 id="results-title">v1.8.1 verification results</h2>
     </div>
     <dl class="ledger">
       <div>
         <dt>CPU CI, full suite</dt>
-        <dd class="fig">1019/1019<small>cases</small></dd>
-        <dd class="cond">The full suite passed on the release commit <code>f55a8fbd</code>: 1017 cases against WRF at tolerance 0 and 2 CPPWRF self-consistency cases; files 44, ideal files 14, differential tests 58/58, ctest 89/89. <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3159566344">GitLab pipeline 3159566344</a></dd>
+        <dd class="fig">1037/1037<small>cases</small></dd>
+        <dd class="cond">The full suite passed on the release commit <code>62a5e233</code>: 1035 against WRF at tolerance 0, 2 CPPWRF self-consistency checks; 44 output-file, 14 ideal-file, 58 differential, 94 CPU FP64 and 96 CPU FP32 ctest tests. <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3162090268">GitLab pipeline 3162090268</a></dd>
       </div>
       <div>
         <dt>CUDA FP64 vs WRF real*8</dt>
         <dd class="fig">695/695<small>checks</small></dd>
-        <dd class="cond">All CUDA FP64 checks of the release passed at tolerance 0 on a Colab A100 (see below).</dd>
+        <dd class="cond">Passed at tolerance 0.</dd>
       </div>
       <div>
         <dt>CUDA FP32 identity vs WRF real*4</dt>
@@ -96,11 +96,11 @@
       </div>
     </dl>
     <dl class="conditions">
-      <dt>GPU</dt><dd>Colab A100 80 GB: <code>sm_80</code>, <code>nvcc</code> 13.1.115</dd>
-      <dt>Commits</dt><dd><code>de4a62d6</code> (CUDA FP64 687/687, FP32 identity 241/241), <code>fd22ab86</code> (the nest, Noah-MP and lake changes: 301/301 and 80/80) and <code>f8bcafef</code> (the last nest fixes: 20/20 CUDA twins and the <code>SF1</code> restart case); together all 695 CUDA FP64 and 248 FP32 identity checks of the release. <code>src/</code> and the build files at <code>f8bcafef</code> are the same as at the release commit <code>f55a8fbd</code></dd>
+      <dt>GPU</dt><dd>Colab A100 (full suite, v1.8.0) and T4 / Modal RTX PRO 6000 (1.8.1's device changes): </dd>
+      <dt>Commits</dt><dd>Full CUDA suite on v1.8.0 (de4a62d6, fd22ab86, f8bcafef); 1.8.1 device changes re-run at tolerance 0: 22 FP32 identity cases on the T4 (db0d1a39) and all 34 cases reaching the changed device atan2 on sm_120 (f683a085, 7c574eb9)</dd>
       <dt>sm_120</dt><dd>Colab G4 (RTX PRO 6000 Blackwell, <code>sm_120</code>, <code>nvcc</code> 13.1.115) at <code>0de58c78</code>, before the RRTMG longwave band-sweep default and the late FP32 / nest fixes: CUDA FP64 680/680, FP32 identity 228/228. The full GPU suite of the release code has not yet run on an <code>sm_120</code> GPU</dd>
       <dt>sm_75</dt><dd>Colab T4 at <code>de4a62d6</code>: the FP32 radar fix, 4/4 CUDA FP32 identity cases</dd>
-      <dt>Notes</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0">v1.8.0 release notes</a></dd>
+      <dt>Notes</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1">v1.8.1 release notes</a></dd>
     </dl>
   </section>
 
@@ -174,9 +174,9 @@
       </div>
     </div>
     <ul class="index dense two after-cols">
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.0/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.0/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0"><span class="t">v1.8.0 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1"><span class="t">v1.8.1 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/releases"><span class="t">Earlier release notes</span><span class="m">GitHub</span><span class="d">v1.7.4 and before.</span></a></li>
     </ul>
   </section>
@@ -188,7 +188,7 @@
     </div>
     <div class="rail">
       <div class="rail-side">
-        <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.8.0.</p>
+        <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.8.1.</p>
       </div>
       <ol class="register rail-main">
         <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. Runs outside the verified combinations stop at start-up unless <code>cppwrf.allow_unverified = true</code>. The FP32 builds refuse a few options, among them Goddard microphysics, the Pleim-Xiu LSM, DFI, lightning, <code>aer_opt = 3</code>, <code>nwp_diagnostics</code> with a microphysics other than WSM6, <code>tslist</code> and some nest combinations.</li>
@@ -199,7 +199,7 @@
         <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA clamps against non-zero constants, including ones in Thompson microphysics and Kain–Fritsch convection, can still canonicalize a NaN and lose its payload.</li>
       </ol>
     </div>
-    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.0/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.0/docs/MPI.md">MPI verification</a></p>
+    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/MPI.md">MPI verification</a></p>
   </section>
 </main>
 <!-- chrome:footer -->
@@ -226,9 +226,9 @@
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.0">Release v1.8.0</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1">Release v1.8.1</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.0/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
           <li><a href="cite.html">Cite</a></li>
         </ul>

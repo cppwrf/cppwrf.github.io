@@ -18,7 +18,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RELEASE = "v1.8.0"
+RELEASE = "v1.8.1"
 REPO = "https://github.com/Xassemblianist/CPPWRF"
 
 NAV = [
