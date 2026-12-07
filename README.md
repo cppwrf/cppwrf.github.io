@@ -18,4 +18,4 @@ python3 tools/sync_chrome.py
 
 `tools/contrast.py` checks the colour tokens against WCAG AA, and `tools/shoot.py` takes full-page screenshots with headless Chrome (desktop and phone, light and dark) into `review/`.
 
-Release documentation links point to [CPPWRF v1.8.1](https://github.com/Xassemblianist/CPPWRF/tree/v1.8.1). Verification covers v1.8.1. The performance page shows v1.6.1 GPU timings against the v1.2.1 WRF baseline and the v1.4.0 benchmark tables and figures.
+Release documentation links point to [CPPWRF v1.8.1](https://github.com/Xassemblianist/CPPWRF/tree/v1.8.1). Verification covers v1.8.1. The performance page headlines the 7 December 2026 full-node comparison (CPPWRF v1.8.1 on one RTX PRO 6000 Blackwell vs WRF v4.8.0 on a full 176-vCPU GCP `c3-highcpu-176` node) and keeps the earlier 24-core Colab G4 benchmarks (v1.6.1 and v1.4.0) as historical reference.

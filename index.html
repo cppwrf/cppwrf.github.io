@@ -124,45 +124,50 @@
 
   <section class="section shell home-perf" aria-labelledby="perf-title">
     <div class="sec-head">
-      <p class="label"><b>02</b> Performance · CPPWRF v1.6.1</p>
-      <h2 id="perf-title">Steady stepping on one GPU</h2>
+      <p class="label"><b>02</b> Performance · CPPWRF v1.8.1</p>
+      <h2 id="perf-title">One GPU against a full CPU node</h2>
     </div>
     <div class="rail">
       <div class="rail-side">
-        <p>Across the four benchmark cases, CUDA FP32 identity ran <strong class="mono">6.0–11.2×</strong> as fast as stock WRF real*4. CUDA FP64 ran <strong class="mono">1.9–3.3×</strong> as fast as stock WRF real*4 and <strong class="mono">2.9–5.6×</strong> as fast as WRF real*8.</p>
-        <p class="small">Both builds shown are the tolerance-0 builds, not the fast FP32 build (deprecated in 1.8.0). The largest case, C2, is a 359 × 269 × 44 daytime grid.</p>
+        <p>Against WRF v4.8.0 on a full 176-vCPU GCP node (<code>c3-highcpu-176</code>), one RTX PRO 6000 Blackwell ran <strong class="mono">4.4–8.1×</strong> as fast in steady stepping with CUDA FP32 identity (vs best WRF real*4) and <strong class="mono">1.8–3.1×</strong> with CUDA FP64 (vs best WRF real*8).</p>
+        <p class="small">With hourly NetCDF-4 output, whole-run wall speed-ups are <strong class="mono">4.1–7.8×</strong> (FP32 identity) and <strong class="mono">2.2–4.6×</strong> (FP64). At 7 December 2026 GCP spot list prices, 24 h forecast costs are <strong class="mono">7.6–14.2×</strong> and <strong class="mono">3.4–7.9×</strong> lower; the GPU ran on Modal at a higher real price (divide cost ratios by 2.46). GPU board energy was measured; CPU energy was not measurable on the VM. Timing only — bit identity comes from the <a href="verification.html">verification suite</a>.</p>
         <ul class="actions">
-          <li><a class="button secondary" href="performance.html#steady">Benchmarks and protocol</a></li>
+          <li><a class="button secondary" href="performance.html">Full benchmark and conditions</a></li>
         </ul>
       </div>
       <div class="rail-main">
-        <table class="bars" style="--max: 12">
-          <caption class="label">Speed-up over stock WRF real*4, median steady step time, history off</caption>
+        <table class="bars" style="--max: 9">
+          <caption class="label">Steady-step speed-up vs best same-precision WRF (real*4 for FP32 identity, real*8 for FP64), history off</caption>
           <thead>
             <tr><th scope="col">Case</th><th scope="col">CPPWRF build</th><th scope="col"><span class="visually-hidden">Speed-up</span></th></tr>
           </thead>
           <tbody>
-            <tr class="fp32 group-start"><th scope="row" rowspan="2">C1</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 6.04"></div><span class="bar-val">6.04×</span></td></tr>
-            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 1.85"></div><span class="bar-val">1.85×</span></td></tr>
-            <tr class="fp32 group-start"><th scope="row" rowspan="2">C2</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 11.18"></div><span class="bar-val">11.18×</span></td></tr>
-            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.18"></div><span class="bar-val">3.18×</span></td></tr>
-            <tr class="fp32 group-start"><th scope="row" rowspan="2">C3</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 7.60"></div><span class="bar-val">7.60×</span></td></tr>
-            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 2.46"></div><span class="bar-val">2.46×</span></td></tr>
-            <tr class="fp32 group-start"><th scope="row" rowspan="2">C4</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 9.66"></div><span class="bar-val">9.66×</span></td></tr>
-            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.25"></div><span class="bar-val">3.25×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C1</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 6.02"></div><span class="bar-val">6.02×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 2.54"></div><span class="bar-val">2.54×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C2</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 6.73"></div><span class="bar-val">6.73×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 2.95"></div><span class="bar-val">2.95×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C3</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 4.42"></div><span class="bar-val">4.42×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 1.78"></div><span class="bar-val">1.78×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">C4</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 8.09"></div><span class="bar-val">8.09×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.03"></div><span class="bar-val">3.03×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">M15</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 6.29"></div><span class="bar-val">6.29×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.01"></div><span class="bar-val">3.01×</span></td></tr>
+            <tr class="fp32 group-start"><th scope="row" rowspan="2">L15</th><td class="build">FP32 identity</td><td class="bar-cell"><div class="bar" style="--v: 6.39"></div><span class="bar-val">6.39×</span></td></tr>
+            <tr class="fp64"><td class="build">FP64</td><td class="bar-cell"><div class="bar" style="--v: 3.08"></div><span class="bar-val">3.08×</span></td></tr>
           </tbody>
         </table>
         <ul class="key" aria-hidden="true">
-          <li><i class="fp32"></i>CUDA FP32 identity</li>
-          <li><i></i>CUDA FP64</li>
+          <li><i class="fp32"></i>CUDA FP32 identity vs best WRF real*4</li>
+          <li><i></i>CUDA FP64 vs best WRF real*8</li>
           <li><i class="ref"></i>1× (same speed as WRF)</li>
         </ul>
         <dl class="conditions">
-          <dt>CPPWRF</dt><dd>v1.6.1 (<code>418e0e60</code>), Release builds, <code>nvcc</code> 13.1.115, GCC/G++ 13.3.0</dd>
-          <dt>GPU</dt><dd>One NVIDIA RTX PRO 6000 Blackwell Server Edition (<code>sm_120</code>) on Google Colab G4, four OpenMP host threads</dd>
-          <dt>WRF</dt><dd>GNU WRF v4.8.0, gfortran 14.2, glibc 2.41, stock real*4 (<code>-O2 -ftree-vectorize -funroll-loops</code>), best of eight screened MPI/OpenMP layouts. Baseline reused from the v1.2.1 session on another G4 VM (AMD EPYC 9B45, 24 cores, 48 vCPUs)</dd>
-          <dt>Timing</dt><dd>History off. 30 simulated minutes of warm-up, then five interleaved timed blocks; medians. Speed-ups include variation between sessions</dd>
-          <dt>Cases</dt><dd>C1–C4 from GFS analyses of 12 October 2026; base grid 15 km, 44 levels, 60 s time step</dd>
+          <dt>Date &amp; scope</dt><dd>7 December 2026. Timing, cost and GPU board energy only; bit identity comes from the verification suite proofs</dd>
+          <dt>CPPWRF</dt><dd>v1.8.1 (<code>62a5e233</code>), Release (<code>-O3 -DNDEBUG</code>), <code>nvcc</code> 13.1.115, <code>g++-14</code> 14.2.0, <code>sm_120</code></dd>
+          <dt>GPU</dt><dd>One NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB, 600 W limit) on Modal, four OpenMP host threads</dd>
+          <dt>WRF</dt><dd>WRF-ARW v4.8.0 on a full GCP <code>c3-highcpu-176</code> spot node (Intel Xeon Platinum 8481C, 2 sockets, 88 cores, 176 vCPUs, Debian 13, gfortran 14.2.0, glibc 2.41, MPICH 4.2.1). Best of stock (<code>-O2 -ftree-vectorize -funroll-loops</code>) and tuned (<code>-O3 -march=native -funroll-loops</code>) at the fastest of eight screened layouts (<code>sm88x2</code> for real*4, <code>sm44x4</code> for real*8)</dd>
+          <dt>Timing &amp; cases</dt><dd>Medians of timed runs after a 30-min warm-up (history off: 3–4 WRF across two spot VMs, 3 GPU; hourly output: 2 each). Six cases from 12 October 2026 GFS: C1 (24 h), C2–C4 (6 h), M15 and L15 (1 h); 24 h costs extrapolate C2–C4, M15 and L15</dd>
+          <dt>Prices &amp; energy</dt><dd>GCP spot list prices of 7 December 2026 (<code>us-central1</code>: CPU $2.652/h, GPU $1.738/h); GPU ran on Modal at a higher real price (divide cost ratios by 2.46). GPU board energy measured via <code>nvidia-smi</code>; CPU energy not measurable on the VM</dd>
         </dl>
       </div>
     </div>
@@ -198,7 +203,7 @@
     <ul class="index two">
       <li><a href="docs.html"><span class="t">Documentation</span><span class="m">docs</span><span class="d">Build, install and run a forecast from WPS inputs.</span></a></li>
       <li><a href="verification.html"><span class="t">Verification</span><span class="m">tolerance 0</span><span class="d">Reference builds, comparison method, verified coverage and known limits.</span></a></li>
-      <li><a href="performance.html"><span class="t">Performance</span><span class="m">C1–C4</span><span class="d">Benchmark protocol, steady stepping, hourly history, figures and CPU MPI scaling.</span></a></li>
+      <li><a href="performance.html"><span class="t">Performance</span><span class="m">v1.8.1 · 6 cases</span><span class="d">Full CPU node vs one GPU: steady stepping, hourly output, 24 h forecast cost, GPU energy and earlier history.</span></a></li>
       <li><a href="performance.html#paper"><span class="t">Model description</span><span class="m">GMD · submitted</span><span class="d">The CPPWRF v1.6.0 software archive accompanies the model description submitted to Geoscientific Model Development.</span></a></li>
       <li><a href="https://doi.org/10.5281/zenodo.24442751"><span class="t">Zenodo archive</span><span class="m">10.5281/zenodo.24442751</span><span class="d">Concept DOI for all versions.</span></a></li>
     </ul>
