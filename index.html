@@ -106,20 +106,20 @@
       <div>
         <dt>CUDA FP64 vs WRF real*8</dt>
         <dd class="fig">695/695<small>checks</small></dd>
-        <dd class="cond">Tolerance 0.</dd>
+        <dd class="cond">Tolerance 0: full suite on v1.8.0 A100; all 33 cases reaching v1.8.1’s <code>atan2</code> change re-run.</dd>
       </div>
       <div>
         <dt>CUDA FP32 identity vs WRF real*4</dt>
-        <dd class="fig">248/248<small>checks</small></dd>
-        <dd class="cond">Default CUDA FP32 build, same three A100 runs, tolerance 0.</dd>
+        <dd class="fig">266/266<small>checks</small></dd>
+        <dd class="cond">Default CUDA FP32 build, tolerance 0: 248 on v1.8.0 A100, 18 new (+ 4 existing) on v1.8.1 T4.</dd>
       </div>
       <div>
         <dt>Fast CUDA FP32 (deprecated)</dt>
         <dd class="fig">–<small>not run</small></dd>
-        <dd class="cond">Deprecated in 1.8.0 and not part of its GPU proof; last result 1.7.4: 47/47 checks at suite tolerances. To be removed in 1.9.0.</dd>
+        <dd class="cond">Deprecated in 1.8.0 and not part of the v1.8.0 or v1.8.1 GPU proofs; last result 1.7.4: 47/47 checks at suite tolerances. To be removed in 1.9.0.</dd>
       </div>
     </dl>
-    <p class="note after-ledger">CUDA ran on Colab A100 (full suite, v1.8.0) and T4 / Modal RTX PRO 6000 (1.8.1's device changes): an A100 80GB (sm_80), a T4 (sm_75) and an RTX PRO 6000 Blackwell (sm_120). Full CUDA suite on v1.8.0 (de4a62d6, fd22ab86, f8bcafef); 1.8.1 device changes re-run at tolerance 0: 22 FP32 identity cases on the T4 (db0d1a39) and all 34 cases reaching the changed device atan2 on sm_120 (f683a085, 7c574eb9). <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
+    <p class="note after-ledger">CUDA ran on a Colab A100 80 GB (<code>sm_80</code>, <code>nvcc</code> 13.1.115) for the full v1.8.0 suite (<code>de4a62d6</code>, <code>fd22ab86</code>, <code>f8bcafef</code>), and on a Colab T4 (<code>sm_75</code>) and Modal RTX PRO 6000 Blackwell (<code>sm_120</code>, both <code>nvcc</code> 13.1.115) for v1.8.1’s two device changes, all at tolerance 0. On T4 (<code>db0d1a39</code>): the 18 new and 4 existing CUDA FP32 identity cases (the 22 cases tested through the RRTMG longwave band-sweep table check; other RRTMG longwave FP32 identity cases did not re-run on GPU in v1.8.1) and 18 CUDA FP64 GWDO/GSL cases. On <code>sm_120</code> (<code>f683a085</code>, <code>7c574eb9</code>): all 34 suite cases reaching the changed device <code>atan2</code> (33 CUDA FP64, plus CUDA FP32 identity <code>NWP1</code> 1 h). No device code changed between <code>db0d1a39</code> and release commit <code>62a5e233</code> (later <code>src/</code> edits are host-only FP32 option-rule code tested in CPU FP32 CI ctest); v1.8.0’s A100 results hold for unchanged device code, and the full GPU suite has not yet run on <code>sm_120</code>. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
   </section>
 
   <section class="section shell home-perf" aria-labelledby="perf-title">
