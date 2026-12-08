@@ -158,7 +158,7 @@
         <h3><span class="mono">v1.8.1</span> additions</h3>
         <p>v1.8.1 adds an FP32 option-value check (<code>data/verified_options.txt</code>): FP32 builds (not FP64) check listed run options against the values that build’s suite cases run and stop on unproven values (and unproven defaults where the option acts) unless <code>cppwrf.allow_unverified = true</code>, which warns and marks output files. Eighteen new CPU FP32 cases with their CUDA FP32 identity twins cover 71 option values that had no CPU FP32 or CUDA FP32 identity case before (261 CPU FP32 and 266 CUDA FP32 identity cases in all, against WRF real*4 at tolerance 0). CPU CI now runs ctest on a CPU FP32 build, <code>install_clean.yml</code> checks the documented install routes on clean containers, glibc’s device <code>atan2</code> keeps each of its two range tests as two comparisons on <code>sm_120</code> (matching the host), and the GPU RRTMG longwave band-sweep forms check for RRTMG’s g-point table layout (see the release notes).</p>
         <h3><span class="mono">v1.8.0</span> additions</h3>
-        <p>v1.8.0 adds the RRTMG aerosol options <code>aer_opt = 2</code> and <code>aer_opt = 3</code> (with <code>mp_physics = 28</code>, FP64 only), the aerosol-aware Thompson on two-way nests from <code>real.exe</code>’s <code>mp_physics = 28</code> inputs, surface analysis nudging (<code>grid_sfdda = 1</code>, one patch), <code>cppwrf_ndown</code> (WRF 4.8.0’s <code>ndown.exe</code>, in the references’ configuration only) and FP32 identity cases against WRF real*4 (reaching 243 CPU FP32 cases in v1.8.0, 67 of them new). Only combinations of schemes and features that the suite covers run without <code>cppwrf.allow_unverified = true</code> (which runs others with marked output files), the documentation’s claims are checked against the suite, and <code>tools/verify/verify_my_machine.sh</code> repeats the comparison with WRF on your own machine (<a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/VERIFY.md">VERIFY.md</a>). The fast CUDA FP32 build is deprecated (see the release notes).</p>
+        <p>v1.8.0 adds the RRTMG aerosol options <code>aer_opt = 2</code> and <code>aer_opt = 3</code> (with <code>mp_physics = 28</code>, FP64 only), the aerosol-aware Thompson on two-way nests from <code>real.exe</code>’s <code>mp_physics = 28</code> inputs, surface analysis nudging (<code>grid_sfdda = 1</code>, one patch), <code>cppwrf_ndown</code> (WRF 4.8.0’s <code>ndown.exe</code>, in the references’ configuration only) and FP32 identity cases against WRF real*4 (reaching 243 CPU FP32 cases in v1.8.0, 67 of them new). Only combinations of schemes and features that the suite covers run without <code>cppwrf.allow_unverified = true</code> (which runs others with marked output files), the documentation’s claims are checked against the suite, and <code>tools/verify/verify_my_machine.sh</code> repeats the comparison with WRF on your own machine (<a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/VERIFY.md">VERIFY.md</a>). The fast CUDA FP32 build is deprecated (see the release notes).</p>
         <h3><span class="mono">v1.7.4</span> additions</h3>
         <p>v1.7.4 adds the NOAA/GSL orographic drag (<code>gwd_opt = 3</code>) with YSU, the Shin-Hong PBL (<code>bl_pbl_physics = 11</code>), BEP+BEM (<code>sf_urban_physics = 3</code>), BEP with BouLac, BEP and BEP+BEM restarts, the RRTMG options <code>icloud</code> 2 / 3, <code>swint_opt = 1</code> and <code>aer_opt = 1</code>, the 3-D PWP ocean (<code>sf_ocean_physics = 2</code>) and SMS-3DTKE (<code>km_opt = 5</code>), each on one domain. The Shin-Hong references are WRF 4.8.0 with the fix of WRF PR #2376. In the CUDA FP64 and FP32 identity builds Kain-Fritsch runs on a second stream beside the surface and PBL schemes with unchanged outputs (see the release notes).</p>
         <h3><span class="mono">v1.7.3</span> additions</h3>
@@ -176,8 +176,8 @@
       </div>
     </div>
     <ul class="index dense two after-cols">
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1"><span class="t">v1.8.1 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/releases"><span class="t">Earlier release notes</span><span class="m">GitHub</span><span class="d">v1.8.0 and before.</span></a></li>
     </ul>
@@ -202,7 +202,7 @@
         <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA clamps against non-zero constants, including ones in Thompson microphysics and Kain–Fritsch convection, can still canonicalize a NaN and lose its payload.</li>
       </ol>
     </div>
-    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/MPI.md">MPI verification</a></p>
+    <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/MPI.md">MPI verification</a></p>
   </section>
 </main>
 <!-- chrome:footer -->
@@ -231,7 +231,7 @@
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
           <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1">Release v1.8.1</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/v1.8.1/docs/LICENSING.md">Licensing</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
           <li><a href="cite.html">Cite</a></li>
         </ul>
