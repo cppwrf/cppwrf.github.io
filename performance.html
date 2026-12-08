@@ -94,9 +94,9 @@
         <dd class="cond">FP32 identity vs best WRF real*4; FP64 is 2.2–4.6× vs best WRF real*8.</dd>
       </div>
       <div>
-        <dt>24 h cost ratio (GCP spot)</dt>
+        <dt>24 h cost ratio (GCP spot, projected)</dt>
         <dd class="fig">7.6–14.2×</dd>
-        <dd class="cond">FP32 identity with hourly output (FP64: 3.4–7.9×). GPU ran on Modal at a higher real price: divide ratios by 2.46.</dd>
+        <dd class="cond">FP32 identity with hourly output (FP64: 3.4–7.9×). <code>c3-highcpu-176</code> spot vs <code>g4-standard-48</code> spot list prices; GPU timings measured on Modal and priced at the GCP <code>g4-standard-48</code> list price as a projection.</dd>
       </div>
     </dl>
     <div class="cols after-cols">
@@ -542,14 +542,14 @@
       <p class="label"><b>04</b> Forecast cost</p>
       <h2 id="cost-title">24 h forecast cost</h2>
     </div>
-    <p class="measure">Costs use Google Cloud Compute Engine spot list prices effective 7 December 2026 in <code>us-central1</code>: <strong class="mono">$2.652/h</strong> for the full <code>c3-highcpu-176</code> CPU node and <strong class="mono">$1.738/h</strong> for a single-GPU RTX PRO 6000 Blackwell spot VM (TRY equivalents use GCP’s 7 December 2026 billing conversion rate, 50.67735 TRY/USD).</p>
-    <p class="measure">A 24 h forecast time counts fixed start-up and initial-frame time once plus marginal stepping and output time scaled to 24 simulated hours (<code>fixed + marginal × 86,400 / simulated seconds</code>). Only C1 ran a full 24 h; C2, C3 and C4 (6 h runs) and M15 and L15 (1 h runs) are extrapolated to a 24 h day. With hourly output at GCP spot list prices, CPPWRF cuts 24 h forecast cost by <strong class="mono">7.6–14.2×</strong> in CUDA FP32 identity (vs best WRF real*4) and <strong class="mono">3.4–7.9×</strong> in CUDA FP64 (vs best WRF real*8).</p>
+    <p class="measure">Cost figures are projections: measured run times multiplied by Google Cloud Compute Engine spot list prices effective 7 December 2026 in <code>us-central1</code> (vCPU, memory and GPU charges only; disk and network not included). CPU: one <code>c3-highcpu-176</code> spot VM (176 vCPUs, 352 GiB), the machine type WRF ran on, at <strong class="mono">$2.651968/h</strong> (176 × $0.01228 per vCPU-hour + 352 × $0.001394 per GiB-hour). GPU: one <code>g4-standard-48</code> spot VM (1 × RTX PRO 6000 96 GB, 48 vCPUs, 180 GiB) at <strong class="mono">$1.737880/h</strong> (1 × $0.4672 per GPU-hour + 48 × $0.01826 per vCPU-hour + 180 × $0.00219 per GiB-hour). TRY equivalents use GCP’s 7 December 2026 billing conversion rate, 50.67735 TRY/USD.</p>
+    <p class="measure">A 24 h forecast time counts fixed start-up and initial-frame time once plus marginal stepping and output time scaled to 24 simulated hours (<code>fixed + marginal × 86,400 / simulated seconds</code>). Only C1 ran a full 24 h; C2, C3 and C4 (6 h runs) and M15 and L15 (1 h runs) are extrapolated to a 24 h day. With hourly output, at these GCP spot list prices (GPU projected), CPPWRF cuts 24 h forecast cost by <strong class="mono">7.6–14.2×</strong> in CUDA FP32 identity (vs best WRF real*4) and <strong class="mono">3.4–7.9×</strong> in CUDA FP64 (vs best WRF real*8).</p>
     <div class="callout after-cols measure">
-      <p><strong>Actual GPU host price (Modal):</strong> the CPPWRF GPU runs executed on Modal at a higher real hourly price than the GCP spot list price used in the tables below. At Modal’s price, <strong>divide all CPU/GPU cost ratios by 2.46</strong> — giving <strong class="mono">3.1–5.8×</strong> lower cost for CUDA FP32 identity and <strong class="mono">1.4–3.2×</strong> for CUDA FP64 with hourly output (<strong class="mono">2.7–4.9×</strong> and <strong class="mono">1.1–1.9×</strong> with history off).</p>
+      <p><strong>GPU cost is a projection:</strong> the CPPWRF GPU timings were measured on Modal (one RTX PRO 6000 Blackwell in an 8-vCPU, 64 GiB container), not on a GCP <code>g4-standard-48</code> VM, and are priced at the GCP <code>g4-standard-48</code> spot list price. The GPU costs below are therefore not a measured GCP bill; start-up and NetCDF-4 output times reflect the Modal host. The WRF timings were measured on the <code>c3-highcpu-176</code> spot VMs they are priced at.</p>
     </div>
     <div class="table-box">
       <table role="table">
-        <caption>24 h forecast cost, hourly output, at 7 December 2026 GCP spot list prices — USD and TRY (CPU/GPU cost ratio in parentheses; divide ratios by 2.46 for Modal’s real GPU price)</caption>
+        <caption>24 h forecast cost, hourly output, at 7 December 2026 GCP spot list prices (<code>c3-highcpu-176</code> $2.651968/h, <code>g4-standard-48</code> $1.737880/h; GPU projected) — USD and TRY (CPU/GPU cost ratio in parentheses)</caption>
         <thead role="rowgroup">
           <tr role="row">
             <th role="columnheader" scope="col">Case (basis)</th>
@@ -579,13 +579,13 @@
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r4</span><span>$0.1232 · 6.24 TRY</span></td>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP32 identity</span><span>$0.0163 · 0.83 TRY <span class="ratio">(7.6×)</span></span></td>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r8</span><span>$0.1701 · 8.62 TRY</span></td>
-            <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP64</span><span>$0.0497 · 2.52 TRY <span class="ratio">(3.4×)</span></span></td>
+            <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP64</span><span>$0.0496 · 2.52 TRY <span class="ratio">(3.4×)</span></span></td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row">C4 (6 h → 24 h)</th>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r4</span><span>$0.3512 · 17.80 TRY</span></td>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP32 identity</span><span>$0.0284 · 1.44 TRY <span class="ratio">(12.4×)</span></span></td>
-            <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r8</span><span>$0.4656 · 23.60 TRY</span></td>
+            <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r8</span><span>$0.4656 · 23.59 TRY</span></td>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP64</span><span>$0.0937 · 4.75 TRY <span class="ratio">(5.0×)</span></span></td>
           </tr>
           <tr role="row">
@@ -598,20 +598,20 @@
           <tr role="row">
             <th role="rowheader" scope="row">L15 (1 h → 24 h)</th>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r4</span><span>$0.3749 · 19.00 TRY</span></td>
-            <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP32 identity</span><span>$0.0265 · 1.34 TRY <span class="ratio">(14.2×)</span></span></td>
+            <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP32 identity</span><span>$0.0264 · 1.34 TRY <span class="ratio">(14.2×)</span></span></td>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">Best WRF r8</span><span>$0.7117 · 36.07 TRY</span></td>
             <td role="cell" class="num"><span class="cell-label" aria-hidden="true">CPPWRF FP64</span><span>$0.0905 · 4.59 TRY <span class="ratio">(7.9×)</span></span></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Ratios compare unrounded costs of the faster same-precision WRF build against CPPWRF at 7 December 2026 GCP spot list prices. Divide cost ratios by 2.46 for the actual Modal GPU price. Entries marked <code>→ 24 h</code> extrapolate a 24 h day from 6 h (C2–C4) or 1 h (M15, L15) runs.</p>
+    <p class="note">Ratios compare unrounded costs of the faster same-precision WRF build against CPPWRF at 7 December 2026 GCP spot list prices. Entries marked <code>→ 24 h</code> extrapolate a 24 h day from 6 h (C2–C4) or 1 h (M15, L15) runs.</p>
     <details class="disclosure">
       <summary>Cost per forecast hour (USD), history off and hourly output, all WRF builds</summary>
       <div class="disclosure-body">
         <div class="table-box">
           <table role="table">
-            <caption>Cost per forecast hour (USD) for a 24 h forecast — GCP spot list prices of 7 December 2026 (CPU $2.652/h, GPU $1.738/h; CPU/GPU cost ratio vs best same-precision WRF in parentheses)</caption>
+            <caption>Cost per forecast hour (USD) for a 24 h forecast — GCP spot list prices of 7 December 2026 (CPU <code>c3-highcpu-176</code> $2.651968/h, GPU <code>g4-standard-48</code> $1.737880/h, GPU projected; CPU/GPU cost ratio vs best same-precision WRF in parentheses)</caption>
             <thead role="rowgroup">
               <tr role="row">
                 <th role="columnheader" scope="col">Case · out</th>
@@ -735,7 +735,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Cost per forecast hour = 24 h forecast cost ÷ 24. At Modal’s real GPU price, divide all cost ratios by 2.46.</p>
+        <p class="note">Cost per forecast hour = 24 h forecast cost ÷ 24.</p>
       </div>
     </details>
   </section>

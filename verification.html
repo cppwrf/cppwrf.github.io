@@ -81,13 +81,13 @@
       </div>
       <div>
         <dt>CUDA FP64 vs WRF real*8</dt>
-        <dd class="fig">695/695<small>checks</small></dd>
-        <dd class="cond">Tolerance 0: full suite on v1.8.0 A100; all 33 cases reaching v1.8.1’s <code>atan2</code> change re-run (below).</dd>
+        <dd class="fig">33/33<small>v1.8.1 cases</small></dd>
+        <dd class="cond">Tolerance 0: all 33 cases reaching v1.8.1’s <code>atan2</code> change, on <code>sm_120</code> (18 also on T4; below). Full v1.8.0 suite: 695/695 checks on A100.</dd>
       </div>
       <div>
         <dt>CUDA FP32 identity vs WRF real*4</dt>
-        <dd class="fig">266/266<small>checks</small></dd>
-        <dd class="cond">Default CUDA FP32 build, tolerance 0: 248 on v1.8.0 A100, 18 new (+ 4 existing) on v1.8.1 T4 (below).</dd>
+        <dd class="fig">22/22<small>v1.8.1 cases</small></dd>
+        <dd class="cond">Default CUDA FP32 build, tolerance 0: 18 new and 4 existing cases on v1.8.1 T4 (below). Full v1.8.0 suite: 248/248 checks on A100.</dd>
       </div>
       <div>
         <dt>Fast CUDA FP32 (deprecated)</dt>
@@ -136,7 +136,7 @@
         <tbody>
           <tr><th scope="row">CPU FP64, CUDA FP64</th><td><span class="cell-label" aria-hidden="true">Reference</span><span>WRF real*8</span></td><td><span class="cell-label" aria-hidden="true">Criterion</span><span>Tolerance 0</span></td></tr>
           <tr><th scope="row">CPU FP32, default CUDA FP32 (identity)</th><td><span class="cell-label" aria-hidden="true">Reference</span><span>WRF real*4</span></td><td><span class="cell-label" aria-hidden="true">Criterion</span><span>Tolerance 0, verified configurations</span></td></tr>
-          <tr><th scope="row">Fast CUDA FP32 (deprecated)</th><td><span class="cell-label" aria-hidden="true">Reference</span><span>WRF real*4</span></td><td><span class="cell-label" aria-hidden="true">Criterion</span><span>Relative L2 error, suite tolerances</span></td></tr>
+          <tr><th scope="row">Fast CUDA FP32 (deprecated)</th><td><span class="cell-label" aria-hidden="true">Reference</span><span>WRF real*4 or real*8 (by case)</span></td><td><span class="cell-label" aria-hidden="true">Criterion</span><span>Relative L2 error, suite tolerances</span></td></tr>
         </tbody>
       </table>
     </div>
