@@ -120,7 +120,7 @@
       </div>
       <div>
         <dt><span class="label">Kernels</span>Column and kernel tests</dt>
-        <dd>CPPWRF and WRF’s compiled Fortran routines receive the same inputs. The tests compare CPU FP64 outputs at tolerance 0.</dd>
+        <dd>For most schemes, CPPWRF and WRF’s compiled Fortran routines receive the same inputs and are compared at tolerance 0 in CPU FP64 (and, for several schemes, CPU FP32 against WRF real*4). Schemes without a standalone column test, such as RRTMG, are checked by the full model runs.</dd>
       </div>
       <div>
         <dt><span class="label">Precision</span>Precision and backend</dt>
@@ -199,7 +199,7 @@
         <li>Native restart files have limits with nests, adaptive time stepping, <code>tmn_update</code> and stochastic physics (<code>&amp;stoch</code>), and by default are read only by the commit that wrote them (<code>run.restart_any_commit = true</code> skips that check). For those configurations and for resuming across versions, use WRF-format <code>wrfrst</code> files.</li>
         <li>Single-machine MPI verification covers up to 48 CPU ranks and two Tesla T4 GPUs (nine CUDA FP64 layouts and seven CUDA FP32 identity layouts). Runs across several nodes, more than two GPUs and GPU-aware MPI remain untested.</li>
         <li>HIP support is compile-only. Runtime verification covers NVIDIA GPUs through CUDA.</li>
-        <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA clamps against non-zero constants, including ones in Thompson microphysics and Kain–Fritsch convection, can still canonicalize a NaN and lose its payload.</li>
+        <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA min/max clamps against non-zero constants can still lower to hardware min/max (<code>FMNMX</code> in FP32) and return a canonical NaN, losing the selected NaN’s sign and payload.</li>
       </ol>
     </div>
     <p class="note after-ledger"><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/STATUS.md#not-yet-implemented">Configuration and restart limits</a> · <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/MPI.md">MPI verification</a></p>

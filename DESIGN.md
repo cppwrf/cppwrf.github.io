@@ -2,7 +2,7 @@
 
 ## Direction: the reference sheet
 
-CPPWRF's one claim that no other WRF port makes is that, in verified configurations, its output is
+CPPWRF's defining claim is that, in verified configurations, its output is
 **equal to WRF's, bit for bit**. The site is designed like the documents that sit next to an instrument:
 a calibration sheet, a synoptic chart, a well-set technical report. It should feel exact, quiet and dense,
 and every number on it should carry its conditions.
