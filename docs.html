@@ -44,7 +44,7 @@
       </ul>
     </nav>
     <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1" title="Latest release">v1.8.1</a>
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.2" title="Latest release">v1.8.2</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -54,9 +54,9 @@
 <main id="main" tabindex="-1">
   <header class="page-head">
     <div class="shell">
-      <p class="label">Documentation · v1.8.1</p>
+      <p class="label">Documentation · v1.8.2</p>
       <h1>Documentation</h1>
-      <p class="lede">Install CPPWRF, run the self-test, then use the WRF preprocessing workflow for a real-data case. The full guides live on the repository’s <code>main</code> branch; source archives stay on the v1.8.1 release tag.</p>
+      <p class="lede">Install CPPWRF, run the self-test, then use the WRF preprocessing workflow for a real-data case. The full guides live on the repository’s <code>main</code> branch; source archives stay on the v1.8.2 release tag.</p>
       <nav aria-label="On this page">
         <ul class="toc">
           <li><a href="#install" data-n="01">Install</a></li>
@@ -83,7 +83,7 @@
         </dl>
         <ul class="actions">
           <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/INSTALL.md">Full installation guide</a></li>
-          <li><a class="text-link" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1">Release v1.8.1 (source)</a></li>
+          <li><a class="text-link" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.2">Release v1.8.2 (source)</a></li>
         </ul>
       </div>
       <div class="rail-main">
@@ -98,7 +98,7 @@ cmake --install build-cpu --prefix "$HOME/cppwrf"
 export PATH="$HOME/cppwrf/bin:$PATH"
 "$HOME/cppwrf/share/cppwrf/examples/selftest/run.sh" cpu-fp64</code></pre>
         </div>
-        <p class="note">From the v1.8.1 source tree with the prerequisites installed.</p>
+        <p class="note">From the v1.8.2 source tree with the prerequisites installed.</p>
       </div>
     </div>
   </section>
@@ -118,7 +118,7 @@ export PATH="$HOME/cppwrf/bin:$PATH"
       <ol class="steps rail-main">
         <li><p>Run WPS on GFS inputs to produce the <code>met_em</code> files.</p></li>
         <li><p>Place the <code>met_em</code> files and <code>namelist.input</code> in a run directory. Match <code>num_metgrid_levels</code> and <code>num_land_cat</code> to the inputs, then run <code>cppwrf-realexe</code> to write <code>wrfinput</code> and <code>wrfbdy</code>.</p></li>
-        <li><p>Link the runtime tables from WRF v4.8.0’s <code>run/</code> directory. Check the options with <code>cppwrf-check namelist.input</code> and run <code>cppwrf-wrf --mode cpu-fp64</code> to write <code>wrfout</code>.</p></li>
+        <li><p>Link the runtime tables from WRF v4.8.0’s <code>run/</code> directory. Check the options with <code>cppwrf-check namelist.input</code> (add <code>--suggest</code> to propose edits that pass the build’s verification checks) and run <code>cppwrf-wrf --mode cpu-fp64</code> to write <code>wrfout</code>.</p></li>
         <li><p>Run the quick-start <code>plot.py</code> example to make a map from the output.</p></li>
       </ol>
     </div>
@@ -146,7 +146,7 @@ export PATH="$HOME/cppwrf/bin:$PATH"
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/VERIFY.md"><span class="t">Verify on your own machine</span><span class="m">VERIFY.md</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/VERIFY_OBS.md"><span class="t">Verification against observations</span><span class="m">VERIFY_OBS.md</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md"><span class="t">Licensing</span><span class="m">LICENSING.md</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1"><span class="t">v1.8.1 release notes</span><span class="m">GitHub release</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.2"><span class="t">v1.8.2 release notes</span><span class="m">GitHub release</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/releases"><span class="t">Earlier release notes</span><span class="m">GitHub releases</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/tree/main/docs"><span class="t">Browse all documentation files</span><span class="m">docs/</span></a></li>
     </ul>
@@ -176,7 +176,7 @@ export PATH="$HOME/cppwrf/bin:$PATH"
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1">Release v1.8.1</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.2">Release v1.8.2</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
           <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>

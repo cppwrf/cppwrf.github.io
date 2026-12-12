@@ -44,7 +44,7 @@
       </ul>
     </nav>
     <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1" title="Latest release">v1.8.1</a>
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.2" title="Latest release">v1.8.2</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -76,19 +76,19 @@
         <h3>Spectral nudging crashes in real*8 builds</h3>
         <p>With <code>grid_fdda = 2</code>, the spectral filter passes default <code>REAL</code> arrays to FFTPACK5 routines that expect <code>REAL(KIND=4)</code>. In a real*8 build, the routines interpret eight-byte values as four-byte values and corrupt the filtered fields.</p>
         <p>While generating CPPWRF references, a serial 120 × 90 × 45 real-data case was run at 15 km with WRF <code>develop</code> at <code>9bc6373</code> and gfortran 14.2. With wavenumber 3 in each horizontal direction, the Make <code>-r8</code> build segfaulted at step 3. It completed three hours with nudging disabled, and the real*4 build completed with nudging enabled. Staging the FFT in explicit real*4 arrays let the real*8 case finish with finite output. The patched Make and CMake real*8 history files matched byte for byte, and real*4 files matched before and after the patch for each build system.</p>
-        <p class="status"><strong>Upstream status</strong> The issue and proposed FFT fix were open as of 30 November 2026. <a href="https://github.com/wrf-model/WRF/issues/2506">WRF issue #2506</a> · <a href="https://github.com/wrf-model/WRF/pull/2507">WRF pull request #2507</a></p>
+        <p class="status"><strong>Upstream status</strong> The issue and proposed FFT fix were open as of 12 December 2026. <a href="https://github.com/wrf-model/WRF/issues/2506">WRF issue #2506</a> · <a href="https://github.com/wrf-model/WRF/pull/2507">WRF pull request #2507</a></p>
       </article>
       <article class="finding measure" id="serial-water-vapor">
         <h3>Serial spectral nudging leaves water vapor unfiltered</h3>
         <p>The water-vapor block selects the MPI transpose path whenever <code>DM_PARALLEL</code> is defined, including serial builds that also define <code>STUBMPI</code>. The serial transpose stubs do nothing, so the water-vapor tendency <code>RQVNDGDTEN</code> uses the raw analysis differences at all wavelengths.</p>
         <p>In a 15 km WRF v4.8.0 real*4 case with <code>grid_fdda = 2</code> and wavenumber 3 in each direction, CPPWRF isolated the nudged variables one at a time and compared history output at every step. With water vapor nudged, the serial result diverged from CPPWRF’s filtered calculation at step 2 and matched exactly when CPPWRF left water vapor unfiltered. A one-rank <code>dmpar</code> run matched the filtered calculation. Giving the serial water-vapor block the same MPI guard as the other variables restored bit identity with the one-rank run in the compared history fields.</p>
-        <p class="status"><strong>Upstream status</strong> The issue and proposed guard change were open as of 30 November 2026. <a href="https://github.com/wrf-model/WRF/issues/2508">WRF issue #2508</a> · <a href="https://github.com/wrf-model/WRF/pull/2509">WRF pull request #2509</a></p>
+        <p class="status"><strong>Upstream status</strong> The issue and proposed guard change were open as of 12 December 2026. <a href="https://github.com/wrf-model/WRF/issues/2508">WRF issue #2508</a> · <a href="https://github.com/wrf-model/WRF/pull/2509">WRF pull request #2509</a></p>
       </article>
       <article class="finding measure" id="noah-mp-nests">
         <h3>Noah-MP nests corrupt the heap in real*8 builds</h3>
         <p>The WRF Registry assigns REAL interpolation and feedback routines to five INTEGER crop and irrigation fields. In a real*8 build, those routines write eight-byte values into arrays of four-byte integers. AddressSanitizer caught the first out-of-bounds write in <code>interp_mask_field</code> on <code>cropcat</code> during nest initialization.</p>
         <p>The failure blocked generation of a CPPWRF reference using WRF v4.8.0, serial <code>-r8</code>, a two-way nest, and <code>sf_surface_physics = 4</code> on both domains, with crop and irrigation options off. After switching the fields to the integer nesting routines, the real*8 run completed without AddressSanitizer errors. For the same configuration in real*4, every compared history and restart variable was byte-identical before and after the change.</p>
-        <p class="status"><strong>Upstream status</strong> The issue and proposed Registry fix were open as of 30 November 2026. The pull request also addresses the same mismatch in <code>irr_rand_field</code>, identified by inspecting the Registry. The configuration that allocates that field remains untested. <a href="https://github.com/wrf-model/WRF/issues/2510">WRF issue #2510</a> · <a href="https://github.com/wrf-model/WRF/pull/2511">WRF pull request #2511</a></p>
+        <p class="status"><strong>Upstream status</strong> The issue and proposed Registry fix were open as of 12 December 2026. The pull request also addresses the same mismatch in <code>irr_rand_field</code>, identified by inspecting the Registry. The configuration that allocates that field remains untested. <a href="https://github.com/wrf-model/WRF/issues/2510">WRF issue #2510</a> · <a href="https://github.com/wrf-model/WRF/pull/2511">WRF pull request #2511</a></p>
       </article>
       <article class="finding measure" id="skebs-real8">
         <h3>Related observation in stochastic backscatter</h3>
@@ -148,7 +148,7 @@
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.1">Release v1.8.1</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.2">Release v1.8.2</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
           <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
