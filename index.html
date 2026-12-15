@@ -26,6 +26,7 @@
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script src="assets/site.js" defer></script>
   <!-- /chrome:head -->
+  <link rel="stylesheet" href="concept.css">
 </head>
 <body>
 <!-- chrome:header -->
@@ -53,23 +54,177 @@
 <!-- /chrome:header -->
 <main id="main" tabindex="-1">
 
-  <section class="hero" aria-labelledby="title">
-    <div class="shell">
-      <div>
+  <section class="overview" aria-labelledby="title">
+    <div class="shell intro">
+      <div class="summary">
         <p class="label">WRF-ARW v4.8.0 · C++20 · CUDA · OpenMP</p>
         <h1 id="title">CPPWRF <span class="sub">The WRF-ARW weather model, ported to C++20 and CUDA</span></h1>
-        <p class="lede">One source tree for OpenMP CPUs and NVIDIA GPUs, in FP64 or FP32. In verified configurations its output is bit-identical to WRF’s: every compared value of every variable and output time is equal at tolerance&nbsp;0.</p>
-        <p class="scope small">Reference: WRF-ARW v4.8.0 built with gfortran 14.2 and Debian 13 glibc 2.41. FP64 builds are compared with WRF real*8, FP32 identity builds with WRF real*4. <a href="verification.html">Coverage and known limits</a>.</p>
+        <p class="lede">One source tree for OpenMP CPUs and NVIDIA GPUs, in FP64 or FP32. In verified configurations its output is <strong>bit-identical to WRF’s</strong>: every compared value of every variable and output time is equal at <strong class="zero">tolerance&nbsp;0</strong>.</p>
         <ul class="actions">
-          <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.4">Release v1.8.4</a></li>
-          <li><a class="text-link" href="docs.html#install">Install and run</a></li>
+          <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6V20c-3.3.7-4-1.3-4-1.3-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 6 0C17.2 4.6 18.2 5 18.2 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.7 1.1.7 2.2v3.5c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>Source on GitHub</a></li>
+          <li><a class="button secondary" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.4"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.2"/></svg>Release v1.8.4</a></li>
+          <li><a class="text-link" href="docs.html#install">Install and run<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
         </ul>
       </div>
+      <svg class="field" viewBox="0 0 600 442" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- Model plane, projected with equal divisions along each edge. -->
+          <path id="domain" d="M288 34 552 121 312 221 48 134Z"/>
+          <path id="grid" d="M0 0V240M12 0V240M24 0V240M36 0V240M48 0V240M60 0V240M72 0V240M84 0V240M96 0V240M108 0V240M120 0V240M132 0V240M144 0V240M156 0V240M168 0V240M180 0V240M192 0V240M204 0V240M216 0V240M228 0V240M240 0V240"/>
+          <g id="mesh" transform="matrix(1.1 .3625 -1 .41667 288 34)">
+            <use href="#grid"/><use href="#grid" transform="rotate(90 120 120)"/>
+          </g>
+          <path id="cross" d="M-5 0H5M0 -5V5"/>
+          <path id="scale" d="M0 0h10M0 10h4M0 20h4M0 30h4M0 40h4M0 50h7M0 60h4M0 70h4M0 80h4M0 90h4"/>
+          <path id="arrowhead" d="M-5 -3.5 5 0-5 3.5-3 0Z"/>
+          <clipPath id="bounds"><use href="#domain"/></clipPath>
+        </defs>
 
+        <!-- Registration, elevation guides and a sample column. -->
+        <g stroke="currentColor" opacity=".55" stroke-width=".9">
+          <use href="#cross" x="48" y="34"/><use href="#cross" x="552" y="34"/>
+          <use href="#cross" x="48" y="401"/><use href="#cross" x="552" y="401"/>
+          <path d="M48 111V342M312 200V422M552 100V328M288 14V234" stroke-dasharray="3 4"/>
+          <g transform="translate(569 121)">
+            <use href="#scale"/><use href="#scale" y="90"/><path d="M0 0V180h10"/>
+          </g>
+          <path d="M32 325 310 417 567 310M32 145 310 237 567 130" stroke-dasharray="2 5"/>
+        </g>
+
+        <!-- Relief, drawn in successive profiles. -->
+        <g transform="translate(0 180)" stroke="currentColor" stroke-linejoin="round">
+          <use href="#domain" fill="var(--paper)"/>
+          <use href="#mesh" opacity=".3"/>
+          <g class="ridges">
+            <path d="M48 134 76 118 85 118 100 107 110 106 139 85 158 83 168 75 183 75 216 53 232 59 257 37 277 41 288 34 335 45 346 42 368 52 379 49 399 64 416 67 440 80 460 77 474 90 490 92 516 108 552 121 312 221Z"/>
+            <path d="M48 134 89 119 123 97 147 91 172 76 194 80 216 58 227 60 257 43 287 53 312 40 339 61 373 60 399 69 421 70 439 86 457 81 477 99 490 96 512 113 552 121 312 221Z"/>
+            <path d="M48 134 98 121 116 105 147 100 174 83 203 86 217 72 224 72 248 52 277 67 318 48 335 62 367 64 394 77 433 86 457 86 481 106 512 117 552 121 312 221Z"/>
+            <path d="M48 134 77 129 96 116 109 114 122 100 132 101 152 83 168 91 185 85 209 90 246 61 263 68 270 64 288 73 325 54 343 72 368 70 397 81 424 85 451 95 483 109 534 128 312 221Z"/>
+            <path d="M48 134 80 131 102 113 123 104 132 106 152 90 167 94 186 94 206 101 240 69 255 76 271 69 289 77 305 66 322 64 352 84 370 74 392 86 410 82 453 103 484 115 525 132 312 221Z"/>
+            <path d="M48 134 87 131 103 119 122 112 130 114 155 97 166 99 190 110 213 101 243 83 267 75 285 84 301 71 319 72 346 94 365 80 383 89 411 87 450 109 472 114 514 137 312 221Z"/>
+            <path d="M60 138 96 134 122 118 134 118 156 105 184 116 211 106 226 92 241 94 269 80 285 91 303 77 338 100 362 90 393 99 414 92 445 117 464 118 503 141 312 221Z"/>
+            <path d="M74 143 99 137 118 127 142 115 158 113 181 124 209 110 222 98 240 102 260 91 292 98 301 87 328 105 353 97 377 104 419 101 440 120 464 121 493 146 312 221Z"/>
+            <path d="M90 148 111 142 140 123 176 133 209 116 223 106 238 109 259 99 287 106 310 104 328 115 355 104 383 110 418 110 435 124 468 133 483 150 312 221Z"/>
+            <path d="M103 152 134 138 149 136 187 136 219 117 239 116 258 106 289 113 313 112 335 121 367 111 404 122 425 117 450 137 471 155 312 221Z"/>
+            <path d="M120 158 144 144 172 143 201 136 213 126 235 123 260 114 283 120 309 119 340 130 361 120 396 129 423 124 457 161 312 221Z"/>
+            <path d="M139 164 174 151 217 131 242 130 260 123 312 131 334 137 356 128 391 138 407 136 446 165 312 221Z"/>
+            <path d="M155 169 182 158 221 138 239 137 260 132 308 139 339 147 366 137 385 148 406 145 432 171 312 221Z"/>
+            <path d="M178 177 198 160 228 148 268 141 302 148 336 155 366 147 396 156 421 176 312 221Z"/>
+            <path d="M195 182 228 157 270 151 309 158 333 164 368 157 407 181 312 221Z"/>
+            <path d="M212 188 232 168 264 161 330 173 361 167 394 187 312 221Z"/>
+            <path d="M229 194 260 172 310 181 358 178 379 193 312 221Z"/>
+            <path d="M247 200 267 185 310 191 348 189 364 199 312 221Z"/>
+            <path d="M268 207 287 198 313 201 340 199 350 205 312 221Z"/>
+          </g>
+          <use href="#mesh" opacity=".38"/>
+          <path d="M48 134 312 221 552 121" stroke-width="1.6"/>
+        </g>
+
+        <g transform="translate(0 90)" stroke="currentColor">
+          <use href="#domain" fill="var(--plane)" fill-opacity=".92" stroke-width="1.5"/>
+          <use href="#mesh" opacity=".72"/>
+        </g>
+
+        <!-- Streamlines on the upper plane. -->
+        <use href="#domain" stroke="currentColor" stroke-width="1.4" fill="var(--paper)" fill-opacity=".94"/>
+        <g clip-path="url(#bounds)" stroke="currentColor" stroke-width="1.1">
+          <g id="jets">
+            <path d="M25 110C198 90 207 -2 308 7S419 3 450 -2"/>
+            <path d="M25 118C192 98 210 7 310 15S419 11 450 7"/>
+            <path d="M25 126C190 106 207 20 310 23S410 18 455 12"/>
+            <path d="M25 134C188 111 209 29 314 31S405 25 462 20"/>
+            <path d="M25 142C197 112 211 37 315 39S411 36 469 24"/>
+            <path d="M25 150C198 118 214 45 319 47S416 39 472 29"/>
+            <path d="M25 158C208 120 221 51 319 55S421 46 476 35"/>
+            <path d="M25 166C217 123 222 54 324 62S428 49 484 39"/>
+            <path d="M25 174C222 125 225 56 324 69S432 56 492 42"/>
+            <path d="M25 182C238 121 231 60 324 76S440 60 504 43"/>
+            <path d="M25 190C238 130 246 64 324 83S446 65 509 48"/>
+            <path d="M25 198C246 130 253 70 324 90S461 65 515 53"/>
+            <path d="M25 206C245 146 259 76 324 97S469 70 522 58"/>
+            <path d="M25 214C242 154 258 90 318 102S405 119 530 60"/>
+            <path d="M25 222C244 158 262 99 317 109S406 125 538 64"/>
+            <path d="M25 230C242 167 265 106 319 116S403 131 546 68"/>
+            <path d="M25 238C239 172 269 114 319 123S399 139 551 72"/>
+            <path d="M25 246C240 185 267 122 321 130S396 146 565 74"/>
+            <path d="M25 254C242 194 270 131 322 137S390 154 574 78"/>
+            <path d="M25 262C256 197 271 140 324 144S414 154 582 82"/>
+            <path d="M25 270C254 205 282 151 328 151S421 155 594 86"/>
+            <path d="M25 278C259 211 281 162 337 157S429 157 596 92"/>
+            <path d="M25 286C259 224 284 171 340 164S443 155 598 97"/>
+            <path d="M25 294C262 227 288 180 350 170S469 152 605 102"/>
+            <path d="M25 302C266 235 289 191 355 177S469 159 606 109"/>
+            <path d="M25 310C270 238 289 201 364 183S486 160 612 115"/>
+            <path d="M25 318C275 246 293 209 373 189S492 167 618 121"/>
+          </g>
+          <use href="#jets" y="3" opacity=".35" stroke-width=".65"/>
+          <g fill="currentColor" stroke="none">
+            <use href="#arrowhead" transform="translate(152 91) rotate(-25)"/>
+            <use href="#arrowhead" transform="translate(208 85) rotate(-29)"/>
+            <use href="#arrowhead" transform="translate(253 59) rotate(-22)"/>
+            <use href="#arrowhead" transform="translate(159 127) rotate(-26)"/>
+            <use href="#arrowhead" transform="translate(265 102) rotate(-26)"/>
+            <use href="#arrowhead" transform="translate(285 145) rotate(-17)"/>
+            <use href="#arrowhead" transform="translate(229 168) rotate(-29)"/>
+            <use href="#arrowhead" transform="translate(306 182) rotate(-23)"/>
+            <use href="#arrowhead" transform="translate(355 71)"/>
+            <use href="#arrowhead" transform="translate(397 93) rotate(-10)"/>
+            <use href="#arrowhead" transform="translate(459 103) rotate(-17)"/>
+            <use href="#arrowhead" transform="translate(427 146) rotate(-13)"/>
+            <use href="#arrowhead" transform="translate(374 161) rotate(-10)"/>
+          </g>
+        </g>
+        <g stroke="currentColor" fill="var(--paper)" stroke-width="1.5">
+          <circle cx="48" cy="134" r="3"/><circle cx="552" cy="121" r="3"/><circle cx="312" cy="221" r="3"/>
+          <circle cx="48" cy="224" r="3"/><circle cx="552" cy="211" r="3"/><circle cx="312" cy="311" r="3"/>
+          <circle cx="48" cy="314" r="3"/><circle cx="552" cy="301" r="3"/><circle cx="312" cy="401" r="3"/>
+        </g>
+        <g stroke="var(--probe)" stroke-width="2">
+          <path d="M390 140V320"/>
+          <circle cx="390" cy="140" r="10"/>
+          <g fill="var(--probe)" stroke="var(--paper)">
+            <circle cx="390" cy="140" r="5.5"/><circle cx="390" cy="230" r="5.5"/><circle cx="390" cy="320" r="5.5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="reference">
+      <div class="shell">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></svg>
+        <p class="scope small"><strong>Reference:</strong> WRF-ARW v4.8.0 built with gfortran 14.2 and Debian 13 glibc 2.41. FP64 builds are compared with WRF real*8, FP32 identity builds with WRF real*4. <a href="verification.html">Coverage and known limits</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell verification" aria-labelledby="verify-title">
+    <div class="proof">
+      <div class="sec-head">
+        <p class="label"><b>01</b> <span>Verification · v1.8.4</span></p>
+        <h2 id="verify-title">Checked against WRF itself</h2>
+      </div>
+      <dl class="results">
+        <div>
+          <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.75 2.75L14 7.5"/></svg><span>CPU CI, full suite</span></dt>
+          <dd class="fig">1,164<small>suite checks passed</small></dd>
+          <dd class="cond">At <code>d1ec3dcc</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3196437918">GitLab pipeline 3196437918</a> passed 1,162 checks against WRF at tolerance 0 and 2 CPPWRF self-consistency checks. It also passed 44 output-file checks, 14 ideal-file checks, 58 differential tests and 108 CPU FP64 / 111 CPU FP32 ctest tests.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.75 2.75L14 7.5"/></svg><span>CUDA FP64</span></dt>
+          <dd class="fig">535<span>/</span>535<small>of 545 RRTMG legs</small></dd>
+          <dd class="cond">On Colab L4 (<code>sm_89</code>, <code>nvcc</code> 13.1.115) at <code>d1ec3dcc</code>, 535 of the 545 <code>cuda_dp</code> legs that run RRTMG passed: 534 against WRF real*8 at tolerance 0 and 1 restart self-consistency check. <strong>The 10 drop-in RRTMG legs were not run for v1.8.4 (next GPU proof).</strong> v1.8.4’s model source changes are in RRTMG only; the legs that run no RRTMG rely on the earlier verification of that unchanged code (v1.8.3 and v1.8.2).</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.75 2.75L14 7.5"/></svg><span>CUDA FP32 identity vs WRF real*4</span></dt>
+          <dd class="fig">403<span>/</span>403<small>checks</small></dd>
+          <dd class="cond">The full CUDA FP32 identity suite passed at tolerance 0 on Colab L4 (<code>sm_89</code>) at <code>d1ec3dcc</code> with <code>nvcc</code> 13.1.115.</dd>
+        </div>
+      </dl>
+      <p class="note after-ledger">Both GPU builds of v1.8.4 ran on one Colab L4; no <code>sm_120</code> or A100 GPU ran in the v1.8.4 proof. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
+    </div>
+    <div class="instrument">
       <figure class="readout" aria-labelledby="readout-title">
         <div class="readout-head">
-          <p class="label" id="readout-title">What tolerance 0 means</p>
+          <p id="readout-title"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-9 5 16 3-10 2 3h3"/></svg>What tolerance 0 means</p>
           <p class="label">IEEE 754 binary64</p>
         </div>
         <div class="readout-rows">
@@ -89,50 +244,27 @@
         </div>
         <figcaption class="readout-foot small">Illustration: the binary64 bit pattern of 288.15. A tolerance-0 check needs this equality for every compared value of every variable and output time, not a small difference.</figcaption>
       </figure>
+      <dl class="legacy">
+        <div class="deprecated">
+          <dt>Fast CUDA FP32 (deprecated)</dt>
+          <dd class="fig">–<small>not run</small></dd>
+          <dd class="cond">Deprecated in 1.8.0 and scheduled for removal in 1.9.0. The v1.8.0 through v1.8.4 GPU runs exclude this build. In v1.7.4 it passed 47/47 checks on Colab G4 (<code>sm_120</code>) by relative L2 error.</dd>
+        </div>
+      </dl>
     </div>
-  </section>
-
-  <section class="section shell" aria-labelledby="verify-title">
-    <div class="sec-head">
-      <p class="label"><b>01</b> Verification · v1.8.4</p>
-      <h2 id="verify-title">Checked against WRF itself</h2>
-    </div>
-    <dl class="ledger">
-      <div>
-        <dt>CPU CI, full suite</dt>
-        <dd class="fig">1,164<small>suite checks passed</small></dd>
-        <dd class="cond">At <code>d1ec3dcc</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3196437918">GitLab pipeline 3196437918</a> passed 1,162 checks against WRF at tolerance 0 and 2 CPPWRF self-consistency checks. It also passed 44 output-file checks, 14 ideal-file checks, 58 differential tests and 108 CPU FP64 / 111 CPU FP32 ctest tests.</dd>
-      </div>
-      <div>
-        <dt>CUDA FP64</dt>
-        <dd class="fig">535/535<small>of 545 RRTMG legs</small></dd>
-        <dd class="cond">On Colab L4 (<code>sm_89</code>, <code>nvcc</code> 13.1.115) at <code>d1ec3dcc</code>, 535 of the 545 <code>cuda_dp</code> legs that run RRTMG passed: 534 against WRF real*8 at tolerance 0 and 1 restart self-consistency check. The 10 drop-in RRTMG legs were not run for v1.8.4 (next GPU proof). v1.8.4’s model source changes are in RRTMG only; the legs that run no RRTMG rely on the earlier verification of that unchanged code (v1.8.3 and v1.8.2).</dd>
-      </div>
-      <div>
-        <dt>CUDA FP32 identity vs WRF real*4</dt>
-        <dd class="fig">403/403<small>checks</small></dd>
-        <dd class="cond">The full CUDA FP32 identity suite passed at tolerance 0 on Colab L4 (<code>sm_89</code>) at <code>d1ec3dcc</code> with <code>nvcc</code> 13.1.115.</dd>
-      </div>
-      <div>
-        <dt>Fast CUDA FP32 (deprecated)</dt>
-        <dd class="fig">–<small>not run</small></dd>
-        <dd class="cond">Deprecated in 1.8.0 and scheduled for removal in 1.9.0. The v1.8.0 through v1.8.4 GPU runs exclude this build. In v1.7.4 it passed 47/47 checks on Colab G4 (<code>sm_120</code>) by relative L2 error.</dd>
-      </div>
-    </dl>
-    <p class="note after-ledger">Both GPU builds of v1.8.4 ran on one Colab L4; no <code>sm_120</code> or A100 GPU ran in the v1.8.4 proof. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
   </section>
 
   <section class="section shell home-perf" aria-labelledby="perf-title">
     <div class="sec-head">
-      <p class="label"><b>02</b> Performance · CPPWRF v1.8.1</p>
+      <p class="label"><b>02</b> <span>Performance · CPPWRF v1.8.1</span></p>
       <h2 id="perf-title">One GPU against a full CPU node</h2>
     </div>
-    <div class="rail">
+    <div class="comparison">
       <div class="rail-side">
         <p>Against WRF v4.8.0 on a full 176-vCPU GCP node (<code>c3-highcpu-176</code>), one RTX PRO 6000 Blackwell ran <strong class="mono">4.4–8.1×</strong> as fast in steady stepping with CUDA FP32 identity (vs best WRF real*4) and <strong class="mono">1.8–3.1×</strong> with CUDA FP64 (vs best WRF real*8).</p>
         <p class="small">With hourly NetCDF-4 output, whole-run wall speed-ups are <strong class="mono">4.1–7.8×</strong> (FP32 identity) and <strong class="mono">2.2–4.6×</strong> (FP64). Projected at 7 December 2026 GCP spot list prices (<code>c3-highcpu-176</code> vs <code>g4-standard-48</code>), 24 h forecast costs are <strong class="mono">7.6–14.2×</strong> and <strong class="mono">3.4–7.9×</strong> lower; the GPU timings were measured on Modal and priced at the GCP <code>g4-standard-48</code> list price. GPU board energy was measured; CPU energy was not measurable on the VM. Timing only — bit identity comes from the <a href="verification.html">verification suite</a>.</p>
         <ul class="actions">
-          <li><a class="button secondary" href="performance.html">Full benchmark and conditions</a></li>
+          <li><a class="button secondary" href="performance.html">Full benchmark and conditions<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
         </ul>
       </div>
       <div class="rail-main">
@@ -161,16 +293,16 @@
           <li><i></i>CUDA FP64 vs best WRF real*8</li>
           <li><i class="ref"></i>1× (same speed as WRF)</li>
         </ul>
-        <dl class="conditions">
-          <dt>Date &amp; scope</dt><dd>7 December 2026. Timing, cost and GPU board energy only; bit identity comes from the verification suite proofs</dd>
-          <dt>CPPWRF</dt><dd>v1.8.1 (<code>62a5e233</code>), Release (<code>-O3 -DNDEBUG</code>), <code>nvcc</code> 13.1.115, <code>g++-14</code> 14.2.0, <code>sm_120</code></dd>
-          <dt>GPU</dt><dd>One NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB, 600 W limit) on Modal, four OpenMP host threads</dd>
-          <dt>WRF</dt><dd>WRF-ARW v4.8.0 on a full GCP <code>c3-highcpu-176</code> spot node (Intel Xeon Platinum 8481C, 2 sockets, 88 cores, 176 vCPUs, Debian 13, gfortran 14.2.0, glibc 2.41, MPICH 4.2.1). Best of stock (<code>-O2 -ftree-vectorize -funroll-loops</code>) and tuned (<code>-O3 -march=native -funroll-loops</code>) at the fastest of eight screened layouts (<code>sm88x2</code> for real*4, <code>sm44x4</code> for real*8)</dd>
-          <dt>Timing &amp; cases</dt><dd>Medians of timed runs after a 30-min warm-up (history off: 3–4 WRF across two spot VMs, 3 GPU; hourly output: 2 each). Six cases from 12 October 2026 GFS: C1 (24 h), C2–C4 (6 h), M15 and L15 (1 h); 24 h costs extrapolate C2–C4, M15 and L15</dd>
-          <dt>Prices &amp; energy</dt><dd>GCP spot list prices of 7 December 2026 (<code>us-central1</code>: CPU <code>c3-highcpu-176</code> $2.651968/h, GPU <code>g4-standard-48</code> $1.737880/h); GPU timings measured on Modal and priced at the GCP <code>g4-standard-48</code> list price as a projection. GPU board energy measured via <code>nvidia-smi</code>; CPU energy not measurable on the VM</dd>
-        </dl>
       </div>
     </div>
+    <dl class="conditions">
+      <dt>Date &amp; scope</dt><dd>7 December 2026. Timing, cost and GPU board energy only; bit identity comes from the verification suite proofs</dd>
+      <dt>CPPWRF</dt><dd>v1.8.1 (<code>62a5e233</code>), Release (<code>-O3 -DNDEBUG</code>), <code>nvcc</code> 13.1.115, <code>g++-14</code> 14.2.0, <code>sm_120</code></dd>
+      <dt>GPU</dt><dd>One NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB, 600 W limit) on Modal, four OpenMP host threads</dd>
+      <dt>WRF</dt><dd>WRF-ARW v4.8.0 on a full GCP <code>c3-highcpu-176</code> spot node (Intel Xeon Platinum 8481C, 2 sockets, 88 cores, 176 vCPUs, Debian 13, gfortran 14.2.0, glibc 2.41, MPICH 4.2.1). Best of stock (<code>-O2 -ftree-vectorize -funroll-loops</code>) and tuned (<code>-O3 -march=native -funroll-loops</code>) at the fastest of eight screened layouts (<code>sm88x2</code> for real*4, <code>sm44x4</code> for real*8)</dd>
+      <dt>Timing &amp; cases</dt><dd>Medians of timed runs after a 30-min warm-up (history off: 3–4 WRF across two spot VMs, 3 GPU; hourly output: 2 each). Six cases from 12 October 2026 GFS: C1 (24 h), C2–C4 (6 h), M15 and L15 (1 h); 24 h costs extrapolate C2–C4, M15 and L15</dd>
+      <dt>Prices &amp; energy</dt><dd>GCP spot list prices of 7 December 2026 (<code>us-central1</code>: CPU <code>c3-highcpu-176</code> $2.651968/h, GPU <code>g4-standard-48</code> $1.737880/h); GPU timings measured on Modal and priced at the GCP <code>g4-standard-48</code> list price as a projection. GPU board energy measured via <code>nvidia-smi</code>; CPU energy not measurable on the VM</dd>
+    </dl>
   </section>
 
   <section class="section shell" aria-labelledby="dropin-title">
@@ -212,9 +344,9 @@
   <section class="section shell" aria-labelledby="rel-title">
     <div class="sec-head">
       <p class="label"><b>05</b> Related project</p>
+      <h2 id="rel-title">CPPMPAS</h2>
     </div>
     <div class="related">
-      <h2 id="rel-title">CPPMPAS</h2>
       <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a> is an FP64 port of MPAS-Atmosphere 8.4.2.</p>
     </div>
   </section>
