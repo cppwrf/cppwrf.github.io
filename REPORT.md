@@ -56,3 +56,7 @@ Run `python3 tools/sync_chrome.py` after editing the stylesheet, navigation or r
 
 - For “535/535 of 545 RRTMG legs”, consider “535 of 545 RRTMG legs ran. All 535 passed.” This makes the coverage denominator clear at a glance.
 - Replace “next GPU proof” with “next GPU verification run” to match the section terminology.
+
+## Tolerance 0 animation
+
+Both inputs and their hex values fade in together at full height. The XOR fills left to right, then the check appears and stays still. The sequence runs once in about 2.45 seconds. Verified timing, hidden-tab pause and reduced motion with a simulated frame clock. The no-script HTML is unchanged.
