@@ -101,17 +101,17 @@
       <div>
         <dt>CPU CI, full suite</dt>
         <dd class="fig">1,164<small>suite checks passed</small></dd>
-        <dd class="cond">At <code>fd7c0678</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3189163349">GitLab pipeline 3189163349</a> passed 1,162 checks against WRF at tolerance 0 and 2 CPPWRF self-consistency checks. It also passed 44 output-file checks, 14 ideal-file checks, 58 differential tests and 104 CPU FP64 / 107 CPU FP32 ctest tests.</dd>
+        <dd class="cond">At <code>d1ec3dcc</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3196437918">GitLab pipeline 3196437918</a> passed 1,162 checks against WRF at tolerance 0 and 2 CPPWRF self-consistency checks. It also passed 44 output-file checks, 14 ideal-file checks, 58 differential tests and 108 CPU FP64 / 111 CPU FP32 ctest tests.</dd>
       </div>
       <div>
         <dt>CUDA FP64</dt>
-        <dd class="fig">32/32<small>new or changed legs</small></dd>
-        <dd class="cond">On Colab A100 (<code>sm_80</code>, <code>nvcc</code> 13.1.115) at <code>fd7c0678</code>, 30 legs passed against WRF real*8 at tolerance 0 and 2 passed restart self-consistency checks. The other <code>cuda_dp</code> cases rely on v1.8.2 verification because the FP64 device code is unchanged.</dd>
+        <dd class="fig">535/535<small>of 545 RRTMG legs</small></dd>
+        <dd class="cond">On Colab L4 (<code>sm_89</code>, <code>nvcc</code> 13.1.115) at <code>d1ec3dcc</code>, 535 of the 545 <code>cuda_dp</code> legs that run RRTMG passed: 534 against WRF real*8 at tolerance 0 and 1 restart self-consistency check. The 10 drop-in RRTMG legs were not run for v1.8.4 (next GPU proof). v1.8.4’s model source changes are in RRTMG only; the legs that run no RRTMG rely on the earlier verification of that unchanged code (v1.8.3 and v1.8.2).</dd>
       </div>
       <div>
         <dt>CUDA FP32 identity vs WRF real*4</dt>
-        <dd class="fig">403/403<small>checks on each GPU</small></dd>
-        <dd class="cond">The full CUDA FP32 identity suite passed at tolerance 0 on Colab L4 (<code>sm_89</code>) and, after release, on Colab G4 (<code>sm_120</code>). Both runs used <code>fd7c0678</code> and <code>nvcc</code> 13.1.115.</dd>
+        <dd class="fig">403/403<small>checks</small></dd>
+        <dd class="cond">The full CUDA FP32 identity suite passed at tolerance 0 on Colab L4 (<code>sm_89</code>) at <code>d1ec3dcc</code> with <code>nvcc</code> 13.1.115.</dd>
       </div>
       <div>
         <dt>Fast CUDA FP32 (deprecated)</dt>
@@ -119,7 +119,7 @@
         <dd class="cond">Deprecated in 1.8.0 and scheduled for removal in 1.9.0. The v1.8.0 through v1.8.4 GPU runs exclude this build. In v1.7.4 it passed 47/47 checks on Colab G4 (<code>sm_120</code>) by relative L2 error.</dd>
       </div>
     </dl>
-    <p class="note after-ledger">v1.8.4 makes layer-chunk gathers the default for RRTMG shortwave in CUDA FP32 identity. The L4 and G4 runs cover this change. CUDA FP64 did not run on <code>sm_120</code> for v1.8.4. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
+    <p class="note after-ledger">Both GPU builds of v1.8.4 ran on one Colab L4; no <code>sm_120</code> or A100 GPU ran in the v1.8.4 proof. <a href="verification.html">Comparison method, coverage and known limits</a>.</p>
   </section>
 
   <section class="section shell home-perf" aria-labelledby="perf-title">
