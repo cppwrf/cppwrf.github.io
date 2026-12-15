@@ -16,13 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- chrome:head -->
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#091322" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202">
+  <link rel="stylesheet" href="styles.css?v=8326d96c24c2">
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script src="assets/site.js" defer></script>
   <!-- /chrome:head -->
@@ -54,9 +54,11 @@
 <main id="main" tabindex="-1">
   <header class="page-head">
     <div class="shell">
-      <p class="label">Documentation · v1.8.4</p>
-      <h1>Documentation</h1>
-      <p class="lede">Install CPPWRF, run the self-test, then use the WRF preprocessing workflow for a real-data case. The full guides live on the repository’s <code>main</code> branch; source archives stay on the v1.8.4 release tag.</p>
+      <div class="page-intro">
+        <p class="label">Documentation · v1.8.4</p>
+        <h1>Documentation</h1>
+        <p class="lede">Install CPPWRF, run the self-test, then use the WRF preprocessing workflow for a real-data case. The full guides live on the repository’s <code>main</code> branch; source archives stay on the v1.8.4 release tag.</p>
+      </div>
       <nav aria-label="On this page">
         <ul class="toc">
           <li><a href="#install" data-n="01">Install</a></li>
@@ -72,7 +74,7 @@
       <p class="label"><b>01</b> Install</p>
       <h2 id="install-title">Install CPPWRF</h2>
     </div>
-    <div class="rail">
+    <div class="rail with-code">
       <div class="rail-side">
         <p>Build from source (the release page has the source archive), or use a container.</p>
         <dl class="conditions">
@@ -129,7 +131,7 @@ export PATH="$HOME/cppwrf/bin:$PATH"
       <p class="label"><b>03</b> Guides</p>
       <h2 id="guides-title">Guides on GitHub</h2>
     </div>
-    <ul class="index dense two">
+    <ul class="index dense guides">
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/USER_GUIDE.md"><span class="t">User guide and namelist options</span><span class="m">USER_GUIDE.md</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/MIGRATING_FROM_WRF.md"><span class="t">Migrating from WRF</span><span class="m">MIGRATING_FROM_WRF.md</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/FAQ.md"><span class="t">Frequently asked questions</span><span class="m">FAQ.md</span></a></li>

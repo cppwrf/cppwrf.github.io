@@ -7,13 +7,15 @@ Each page keeps its own <title>, description and Open Graph tags. Between the ma
     <!-- chrome:header --> ... <!-- /chrome:header -->
     <!-- chrome:footer --> ... <!-- /chrome:footer -->
 
-this script replaces the content. Run it from the repository root after changing navigation or the release:
+this script replaces the content. Run it from the repository root after changing
+navigation, the release or styles.css. The CSS query tracks the file contents:
 
     python3 tools/sync_chrome.py
 
 A nav item appears only when its page exists, so bugs.html and forecast.html join the menu when they land.
 Pages under review/ports/ are synced too, with links rewritten to the site root.
 """
+import hashlib
 import pathlib
 import re
 
@@ -33,13 +35,13 @@ NAV = [
 
 HEAD = """<!-- chrome:head -->
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#091322" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="{p}assets/favicon.png">
   <link rel="apple-touch-icon" href="{p}assets/mark.png">
   <link rel="preload" href="{p}assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{p}styles.css?v=20261202">
+  <link rel="stylesheet" href="{p}styles.css?v={css_version}">
   <script>document.documentElement.className="js";try{{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
   <script src="{p}assets/site.js" defer></script>
   <!-- /chrome:head -->"""
@@ -118,9 +120,9 @@ def footer(page, p):
 <!-- /chrome:footer -->"""
 
 
-def sync(path, page, prefix):
+def sync(path, page, prefix, css_version):
     text = path.read_text(encoding="utf-8")
-    for name, block in (("head", HEAD.format(p=prefix)), ("header", header(page, prefix)),
+    for name, block in (("head", HEAD.format(p=prefix, css_version=css_version)), ("header", header(page, prefix)),
                         ("footer", footer(page, prefix))):
         pat = re.compile(rf"<!-- chrome:{name} -->.*?<!-- /chrome:{name} -->", re.S)
         if not pat.search(text):
@@ -132,11 +134,12 @@ def sync(path, page, prefix):
 
 
 def main():
+    css_version = hashlib.sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
     for f in sorted(ROOT.glob("*.html")):
         prefix = "/" if f.name == "404.html" else ""
-        sync(f, f.name, prefix)
+        sync(f, f.name, prefix, css_version)
     for f in sorted((ROOT / "review" / "ports").glob("*.html")):
-        sync(f, f.name, "/")
+        sync(f, f.name, "/", css_version)
 
 
 if __name__ == "__main__":

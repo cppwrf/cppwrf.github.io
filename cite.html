@@ -16,13 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- chrome:head -->
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0C1015" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#091322" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202">
+  <link rel="stylesheet" href="styles.css?v=8326d96c24c2">
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script src="assets/site.js" defer></script>
   <!-- /chrome:head -->
@@ -54,9 +54,11 @@
 <main id="main" tabindex="-1">
   <header class="page-head">
     <div class="shell">
-      <p class="label">Citation and license</p>
-      <h1>Cite CPPWRF</h1>
-      <p class="lede">Use the software citation for CPPWRF v1.8.4.</p>
+      <div class="page-intro">
+        <p class="label">Citation and license</p>
+        <h1>Cite CPPWRF</h1>
+        <p class="lede">Use the software citation for CPPWRF v1.8.4.</p>
+      </div>
       <nav aria-label="On this page">
         <ul class="toc">
           <li><a href="#citation" data-n="01">Citation</a></li>
@@ -72,7 +74,7 @@
       <p class="label"><b>01</b> Citation</p>
       <h2 id="citation-title">Software citation</h2>
     </div>
-    <div class="rail">
+    <div class="rail with-code">
       <div class="rail-side">
         <dl class="conditions cite-ids">
           <dt>All versions</dt><dd><a href="https://doi.org/10.5281/zenodo.24442751">10.5281/zenodo.24442751</a></dd>
@@ -131,9 +133,9 @@
   <section class="section shell" id="related" aria-labelledby="related-title">
     <div class="sec-head">
       <p class="label"><b>03</b> Related project</p>
+      <h2 id="related-title">CPPMPAS</h2>
     </div>
     <div class="related">
-      <h2 id="related-title">CPPMPAS</h2>
       <p><a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS</a> is an FP64 port of MPAS-Atmosphere 8.4.2.</p>
     </div>
   </section>
