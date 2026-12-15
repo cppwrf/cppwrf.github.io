@@ -3,8 +3,6 @@
   const hero = document.querySelector(".atmosphere");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const phone = matchMedia("(max-width: 43rem)");
-  const controls = hero.querySelector(".motion-controls");
-  const pause = controls.querySelector(".pause");
   const match = hero.querySelector(".match span");
   const tick = match.querySelector("path");
   const rows = [...hero.querySelectorAll(".bits-row")].map(row => ({
@@ -107,14 +105,10 @@
 
   function setPaused(value) {
     paused = value;
-    pause.classList.toggle("paused", value);
-    pause.title = value ? "Resume animation" : "Pause animation";
-    pause.setAttribute("aria-label", pause.title);
     sync();
   }
 
   function reset() {
-    controls.hidden = reduced.matches;
     if (reduced.matches) {
       elapsed = finish;
       rows.forEach(row => {
@@ -131,8 +125,6 @@
     setPaused(false);
   }
 
-  pause.addEventListener("click", () => setPaused(!paused));
-  controls.querySelector(".replay").addEventListener("click", reset);
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", reset);
   if ("IntersectionObserver" in window) {
