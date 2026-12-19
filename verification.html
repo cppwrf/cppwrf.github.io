@@ -44,7 +44,7 @@
       </ul>
     </nav>
     <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.4" title="Latest release">v1.8.4</a>
+      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.5" title="Latest release">v1.8.5</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -55,7 +55,7 @@
   <header class="page-head">
     <div class="shell">
       <div class="page-intro">
-        <p class="label">Verification · v1.8.4</p>
+        <p class="label">Verification · v1.8.5</p>
         <h1>Verification</h1>
         <p class="lede">CPPWRF checks its output against WRF-ARW v4.8.0 for the configurations in the verification suite. An exact check passes only when the compared values are equal at tolerance 0.</p>
       </div>
@@ -73,37 +73,37 @@
   <section class="section shell" id="results" aria-labelledby="results-title">
     <div class="sec-head">
       <p class="label"><b>01</b> Release results</p>
-      <h2 id="results-title">v1.8.4 verification results</h2>
+      <h2 id="results-title">v1.8.5 verification results</h2>
     </div>
     <dl class="results">
       <div>
         <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.75 2.75L14 7.5"/></svg><span>CPU CI, full suite</span></dt>
         <dd class="fig">1,164<small>suite checks passed</small></dd>
-        <dd class="cond">At <code>d1ec3dcc</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3196437918">GitLab pipeline 3196437918</a> passed 1,162 checks against WRF at tolerance 0 and 2 CPPWRF self-consistency checks. It also passed 44 output-file checks, 14 ideal-file checks, 58 differential tests and 108 CPU FP64 / 111 CPU FP32 ctest tests.</dd>
+        <dd class="cond">At <code>cc5a6682</code>, <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3222184327">GitLab pipeline 3222184327</a> passed 1,162 checks against WRF at tolerance 0 and 2 CPPWRF self-consistency checks. It also passed 44 output-file checks, 14 ideal-file checks, 58 differential tests and 111 CPU FP64 / 114 CPU FP32 ctest tests.</dd>
       </div>
       <div>
         <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.75 2.75L14 7.5"/></svg><span>CUDA FP64</span></dt>
-        <dd class="fig">535/535<small>of 545 RRTMG legs</small></dd>
-        <dd class="cond">On Colab L4 (<code>sm_89</code>, <code>nvcc</code> 13.1.115) at <code>d1ec3dcc</code>, 535 of the 545 <code>cuda_dp</code> legs that run RRTMG passed: 534 against WRF real*8 at tolerance 0 and 1 restart self-consistency check. <strong>The 10 drop-in RRTMG legs were not run for v1.8.4 (next GPU proof).</strong> v1.8.4’s model source changes are in RRTMG only; the legs that run no RRTMG rely on the earlier verification of that unchanged code (v1.8.3 and v1.8.2).</dd>
+        <dd class="fig">557/558<small>attempted RRTMG legs</small></dd>
+        <dd class="cond">On Colab L4 (<code>sm_89</code>, <code>nvcc</code> 13.1.115) at <code>83491c91</code>, 557 of the 558 attempted <code>cuda_dp</code> legs passed: 556 against WRF real*8 at tolerance 0 and 1 restart self-consistency check, including the 10 drop-in RRTMG legs and the 18 new shortwave arms. <strong>Of the 563 RRTMG legs, five were omitted and <code>real_d0_r8_fp64_cuda_chain</code> failed because matching WRF reference frames were unavailable; all six passed in v1.8.4.</strong> v1.8.5’s model source changes are in RRTMG shortwave only; the 182 legs that run no RRTMG rest on the earlier GPU proofs of that unchanged code (v1.8.3 and v1.8.2).</dd>
       </div>
       <div>
         <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.75 2.75L14 7.5"/></svg><span>CUDA FP32 identity vs WRF real*4</span></dt>
-        <dd class="fig">403/403<small>checks</small></dd>
-        <dd class="cond">The full CUDA FP32 identity suite passed at tolerance 0 on Colab L4 (<code>sm_89</code>) at <code>d1ec3dcc</code> with <code>nvcc</code> 13.1.115.</dd>
+        <dd class="fig">419/419<small>checks</small></dd>
+        <dd class="cond">The full CUDA FP32 identity suite, including the 16 new shortwave arms, passed at tolerance 0 against WRF real*4 on Colab L4 (<code>sm_89</code>) at <code>83491c91</code> with <code>nvcc</code> 13.1.115.</dd>
       </div>
     </dl>
     <dl class="legacy">
       <div class="deprecated">
         <dt>Fast CUDA FP32 (deprecated)</dt>
         <dd class="fig">–<small>not run</small></dd>
-        <dd class="cond">Deprecated in 1.8.0 and scheduled for removal in 1.9.0. The v1.8.0 through v1.8.4 GPU runs exclude this build. In v1.7.4 it passed 47/47 checks on Colab G4 (<code>sm_120</code>) by relative L2 error.</dd>
+        <dd class="cond">Deprecated in 1.8.0 and scheduled for removal in 1.9.0. The v1.8.0 through v1.8.5 GPU runs exclude this build. In v1.7.4 it passed 47/47 checks on Colab G4 (<code>sm_120</code>) by relative L2 error.</dd>
       </div>
     </dl>
     <dl class="conditions">
-      <dt>CPU CI</dt><dd>The full CPU suite in <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3196437918">GitLab pipeline 3196437918</a> at release candidate <code>d1ec3dcc</code> included 384 CPU FP32 cases.</dd>
-      <dt>sm_89</dt><dd>Both GPU builds ran on one Colab L4 (NVIDIA L4, <code>nvcc</code> 13.1.115) at <code>d1ec3dcc</code>. CUDA FP32 identity: 403/403 <code>cuda_sp_id</code> checks passed against WRF real*4 at tolerance 0; all 21 unit test runs passed; of 111 ctest tests, none failed and 4 were skipped (<code>test_libm_special</code> on glibc 2.39 and <code>restart_alarm</code>, <code>restart_guard</code> and <code>test_wrf_readers</code> without their input data); the model binary had 945 floating-point min/max instructions, none with a zero operand. CUDA FP64: the 535 legs cover <code>cldovrlp</code> 0 to 5 and day and night starts; the restart check (<code>real_p4_r8_fp64_cuda_rst_t2x2</code>) compared CPPWRF restart files with each other and found them identical; 20 of 21 unit test runs passed and <code>test_mcica_checkpoint</code> was skipped (its FP64 <code>cldovrlp = 4</code> alpha-lane check needs glibc 2.41; the runtime has 2.39); of 109 ctest tests, 103 passed, 5 were skipped and <code>tile_nest_stress</code> ran out of memory with 4 FP64 runs at once on the L4’s 22.5 GiB, then passed when rerun with 2 at once (32/32 runs clean); the model binary had 844 floating-point min/max instructions, none with a zero operand.</dd>
-      <dt>Not run</dt><dd>No <code>sm_120</code> or A100 (<code>sm_80</code>) GPU ran in the v1.8.4 proof. The 10 drop-in <code>cuda_dp</code> legs that run RRTMG (<code>dropin_rsa_rsm</code>, <code>dropin_rsa_rsm0</code>, <code>dropin_au1dt</code>, <code>dropin_au1rs1</code>, <code>dropin_au1rs2</code>, <code>dropin_au1fd2</code>, <code>dropin_au2n3t</code>, <code>run_p4</code>, <code>run_met_p4</code>, <code>run_met_su1</code>) were not run for v1.8.4; the next GPU proof runs them. v1.8.3’s CUDA FP32 identity checks passed on <code>sm_120</code> after that release.</dd>
-      <dt>Notes</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.4">v1.8.4 release notes</a></dd>
+      <dt>CPU CI</dt><dd>The full CPU suite in <a href="https://gitlab.com/cppwrf/cppwrf/-/pipelines/3222184327">GitLab pipeline 3222184327</a> at <code>cc5a6682</code> included 384 CPU FP32 cases. The release tag <code>8c0dbdfc</code> is a documentation-only commit on <code>cc5a6682</code>, which is itself a documentation-only update to <code>83491c91</code>, the commit of the GPU runs.</dd>
+      <dt>sm_89</dt><dd>Both GPU builds ran on one Colab L4 (NVIDIA L4, <code>nvcc</code> 13.1.115) at <code>83491c91</code>. CUDA FP32 identity: 419/419 <code>cuda_sp_id</code> checks passed against WRF real*4 at tolerance 0, the whole identity suite including the 16 new shortwave arms; of 114 ctest tests, none failed and 4 were skipped. CUDA FP64: 557 of the 558 attempted <code>cuda_dp</code> legs passed (556 against WRF real*8 at tolerance 0 and 1 restart self-consistency check), including the 10 drop-in RRTMG legs and the 18 new shortwave arms; of 112 ctest tests, none failed and 5 were skipped, and <code>tile_nest_stress</code> passed with its default memory cap (the v1.8.4 out-of-memory issue is fixed).</dd>
+      <dt>Not run</dt><dd>No <code>sm_120</code> or A100 (<code>sm_80</code>) GPU ran in the v1.8.5 proof. Of the 563 <code>cuda_dp</code> legs that run RRTMG, five were omitted and <code>real_d0_r8_fp64_cuda_chain</code> failed because matching WRF reference frames were unavailable; all six passed in the v1.8.4 proof. The fast CUDA FP32 build (deprecated) is not part of the proof.</dd>
+      <dt>Notes</dt><dd><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.5">v1.8.5 release notes</a></dd>
     </dl>
   </section>
 
@@ -161,6 +161,8 @@
       </div>
     </div>
     <div class="release-list">
+      <h3><span class="mono">v1.8.5</span> additions</h3>
+      <p>v1.8.5 adds two optional forms of RRTMG shortwave’s GPU batch, both off by default: <code>CPPWRF_SW_SFCDIR=1</code> keeps the direct-beam contributions and the direct / UV / near-IR sums at the surface only, and <code>CPPWRF_SW_REUSE=1</code> (without aerosols; CUDA FP64 and FP32 identity builds) skips, in clear-sky layers, results that are already known. Both work up to 48 layers. ctest compares every output of both forms with the default form byte for byte, and 18 <code>cuda_dp</code> and 16 <code>cuda_sp_id</code> arms run them against WRF at tolerance 0. <code>tile_nest_stress</code> now limits GPU concurrency by estimated memory. See the <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/RELEASE_NOTES.md#185-verification">v1.8.5 release notes</a>.</p>
       <h3><span class="mono">v1.8.4</span> additions</h3>
       <p>v1.8.4 draws the RRTMG McICA subcolumns from exact generator checkpoints, in parallel in the GPU batches (the same draws), computes <code>cldovrlp = 4</code>’s overlap parameter as WRF real*8 does, and fixes two RRTMG shortwave differences from WRF on inputs outside the verified configurations (a NaN optical depth in <code>reftra_sw</code>; <code>laytrop = 0</code> in band 26). See the <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/RELEASE_NOTES.md#184-verification">v1.8.4 release notes</a>.</p>
       <h3><span class="mono">v1.8.3</span> additions</h3>
@@ -189,8 +191,8 @@
     <ul class="index dense two after-cols">
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/STATUS.md"><span class="t">Coverage matrix</span><span class="m">STATUS.md</span><span class="d">Implementation and verification status of each option.</span></a></li>
       <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/FP32_IDENTITY.md"><span class="t">FP32 identity cases</span><span class="m">FP32_IDENTITY.md</span><span class="d">The configurations where FP32 matches WRF real*4.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.4"><span class="t">v1.8.4 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
-      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases"><span class="t">Earlier release notes</span><span class="m">GitHub</span><span class="d">v1.8.3 and before.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.5"><span class="t">v1.8.5 release notes</span><span class="m">GitHub</span><span class="d">Additions and their verification.</span></a></li>
+      <li><a href="https://github.com/Xassemblianist/CPPWRF/releases"><span class="t">Earlier release notes</span><span class="m">GitHub</span><span class="d">v1.8.4 and before.</span></a></li>
     </ul>
   </section>
 
@@ -201,7 +203,7 @@
     </div>
     <div class="rail">
       <div class="rail-side">
-        <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.8.4.</p>
+        <p class="small">Bit identity is a property of a configuration and a toolchain, not of the code alone. These are the limits stated for v1.8.5.</p>
       </div>
       <ol class="register rail-main">
         <li>Bit identity applies to verified configurations and the specified WRF reference toolchain. Every build checks a run’s scheme/feature combination against <code>data/verified_combos.txt</code>, and the FP32 builds (not FP64) also its other option values against <code>data/verified_options.txt</code>; what they accept, what stops a run and what <code>cppwrf.allow_unverified = true</code> overrides is stated once, in the User Guide’s <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/USER_GUIDE.md#verified-combinations">Verified combinations</a> and <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/USER_GUIDE.md#option-values-of-the-fp32-builds">Option values of the FP32 builds</a>. An FP32 option value counts as verified only if a suite case reaches its code and the case fails when that value is mutated. In CPU FP32, CUDA FP32 identity and fast CUDA FP32, <code>--unproven</code> lists 13 individual values and 10 paired values separately. All listed values, including <code>aer_opt = 3</code>, require <code>cppwrf.allow_unverified = true</code>. Some FP64 cases run unproven values without reaching their code.</li>
@@ -210,7 +212,7 @@
         <li>Decomposed nests are verified only for two domains with <code>feedback = 1</code> and <code>smooth_option = 2</code> (one-way nests, other smoothers and three-domain decomposed nests stop unless <code>cppwrf.allow_unverified = true</code>; decomposed nests with terrain corrections, the lake model or Noah-MP are always refused). The lake model and the single-layer UCM refuse moving nests. Prescribed moving nests that write restarts require <code>cppwrf.allow_unverified = true</code>. The multi-layer urban models (BEP, BEP+BEM; BEP with BouLac stops on restarts unless <code>cppwrf.allow_unverified = true</code>, and runs with a class-2 urban point whose <code>URBPARM.TBL</code> class-2 street directions, street widths, building widths, or building height bins and percentages differ from WRF 4.8.0’s are always refused) and the 3-D PWP ocean (refuses <code>fractional_seaice = 1</code>) run on one domain only. <code>aer_opt</code> 2 / 3 run on one domain with a fixed time step, surface analysis nudging runs on one patch (FASDAS is refused), spectral nudging refuses nests, and <code>cppwrf_ndown</code> runs unverified configuration values only with <code>&amp;cppwrf allow_unverified = .true.</code> (marking <code>wrfinput_d02</code> / <code>wrfbdy_d02</code>; unsupported options such as non-NetCDF I/O forms, <code>time_step_fract_den &lt;= 0</code> and vertical refinement are always refused).</li>
         <li>Native restart files have limits with nests, adaptive time stepping, <code>tmn_update</code> and stochastic physics (<code>&amp;stoch</code>), and by default are read only by the commit that wrote them (<code>run.restart_any_commit = true</code> skips that check). For those configurations and for resuming across versions, use WRF-format <code>wrfrst</code> files; resumed runs with <code>override_restart_timers = .true.</code> or <code>write_hist_at_0h_rst = .true.</code>, and fixed-step runs resumed from a WRF-format <code>wrfrst</code> whose <code>Times</code> is not <code>ITIMESTEP × dt</code> after the start, require <code>cppwrf.allow_unverified = true</code>.</li>
         <li>Single-machine MPI verification covers up to 48 CPU ranks and two Tesla T4 GPUs (nine CUDA FP64 layouts and seven CUDA FP32 identity layouts). Runs across several nodes, more than two GPUs and GPU-aware MPI remain untested.</li>
-        <li>The v1.8.4 GPU proof ran on <code>sm_89</code> only; <code>sm_120</code> and <code>sm_80</code> were not re-proven, and the 10 drop-in <code>cuda_dp</code> legs that run RRTMG were not run for v1.8.4. See the <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/RELEASE_NOTES.md#known-issues-and-limitations-of-184">v1.8.4 release notes</a>.</li>
+        <li>The v1.8.5 GPU proof ran on <code>sm_89</code> only; <code>sm_120</code> and <code>sm_80</code> were not re-proven. Six <code>cuda_dp</code> legs that run RRTMG (five omitted, one failed without WRF reference frames) rest on the v1.8.4 proof. See the <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/RELEASE_NOTES.md#known-issues-and-limitations-of-185">v1.8.5 release notes</a>.</li>
         <li>HIP support is compile-only. Runtime verification covers NVIDIA GPUs through CUDA.</li>
         <li>On <code>sm_89</code> and <code>sm_120</code>, some CUDA min/max clamps against non-zero constants can still lower to hardware min/max (<code>FMNMX</code> in FP32) and return a canonical NaN, losing the selected NaN’s sign and payload.</li>
       </ol>
@@ -242,7 +244,7 @@
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.4">Release v1.8.4</a></li>
+          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.5">Release v1.8.5</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
           <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a></li>
           <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
