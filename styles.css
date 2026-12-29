@@ -498,3 +498,7 @@ summary::marker { color: var(--red) }
   .foot-grid { column-gap: .5em }
   .bits-fields span:nth-child(2) { text-align: left }
 }
+
+/* the lab mark in the header is a picture link: no outside-link arrow, no underline */
+a.lab::after { content: none }
+a.lab { text-decoration: none; border-bottom: 0 }
