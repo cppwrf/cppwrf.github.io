@@ -31,9 +31,9 @@
 <!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="shell head-bar">
-    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div id="site-menu">
+    <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Overview</a></li>
         <li><a href="verification.html">Verification</a></li>
@@ -43,12 +43,21 @@
         <li><a href="cite.html">Cite</a></li>
       </ul>
     </nav>
-    <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
-      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    </div>
+    <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
   </div>
+  <a class="lab" href="index.html">
+    <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
+      <title>XASMLAB</title>
+      <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
+      <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
+      <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
+      <path d="M440 0H459V83H511V100H440Z"/>
+      <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
+    </svg>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 </header>
 <!-- /chrome:header -->
 <main id="main" tabindex="-1">
@@ -113,7 +122,7 @@
         <p><strong>Timing and medians:</strong> each case and build ran a 30-minute warm-up (excluded), followed by timed repetitions. Reported values are medians: with history off, <code>n = 3–4</code> for WRF (4 on C1–C3 and C4 tuned real*4; 3 on the other C4 builds, M15 and L15, combined across two identical <code>c3-highcpu-176</code> spot VMs after preemption of the first VM; between-VM check below) and <code>n = 3</code> for CPPWRF; with hourly output, <code>n = 2</code> for both models. Steady stepping excludes step 1 and timed I/O; wall time runs launch to exit. Timing, cost and GPU board energy only — bit identity comes from the <a href="verification.html">verification suite</a>.</p>
       </article>
     </div>
-    <div class="table-box">
+    <div class="table-box" tabindex="0">
       <table role="table" class="case-table">
         <caption>Benchmark cases (v1.8.1 full-node benchmark, 7 December 2026)</caption>
         <thead role="rowgroup">
@@ -207,7 +216,7 @@
         <li><i class="ref"></i>1× (same speed as WRF)</li>
       </ul>
     </div>
-    <div class="table-box">
+    <div class="table-box" tabindex="0">
       <table role="table" class="matrix">
         <caption>Steady stepping, history off — median ms per domain-1 step (speed-up vs best same-precision WRF in parentheses; WRF layouts: sm88x2 for real*4, sm44x4 for real*8)</caption>
         <thead role="rowgroup">
@@ -283,7 +292,7 @@
     <details class="disclosure">
       <summary>Speed-ups vs stock and tuned WRF, history-off wall times and between-VM check</summary>
       <div class="disclosure-body">
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table" class="matrix">
             <caption>Steady-step speed-ups vs stock (-O2) and tuned (-O3 -march=native) WRF</caption>
             <thead role="rowgroup">
@@ -341,7 +350,7 @@
             </tbody>
           </table>
         </div>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table">
             <caption>Whole-run wall time, history off — median seconds, launch to exit (speed-up vs best same-precision WRF in parentheses)</caption>
             <thead role="rowgroup">
@@ -413,7 +422,7 @@
             </tbody>
           </table>
         </div>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table">
             <caption>Between-VM check: WRF history-off steady ms/step, median per spot VM (vm1 = first VM, vm2 = second VM after preemption)</caption>
             <thead role="rowgroup">
@@ -464,7 +473,7 @@
     </div>
     <p class="measure">Both models write one NetCDF-4 frame per simulated hour using deflate level 2: 25 frames for 24 h C1, 7 frames for 6 h C2 and C3, 14 frames (7 per domain) for 6 h C4, and 2 frames for 1 h M15 and L15. Wall time runs from process launch to exit (median of <code>n = 2</code> timed runs per case and build).</p>
     <p class="measure">Across all six cases, CPPWRF CUDA FP32 identity ran <strong class="mono">4.1–7.8×</strong> as fast as best WRF real*4 (4.09–7.82×), and CUDA FP64 ran <strong class="mono">2.2–4.6×</strong> as fast as best WRF real*8 (2.19–4.59×).</p>
-    <div class="table-box">
+    <div class="table-box" tabindex="0">
       <table role="table">
         <caption>Whole-run wall time, hourly output (NetCDF-4 deflate 2) — median seconds, launch to exit (speed-up vs best same-precision WRF in parentheses)</caption>
         <thead role="rowgroup">
@@ -549,7 +558,7 @@
     <div class="callout after-cols measure">
       <p><strong>GPU cost is a projection:</strong> the CPPWRF GPU timings were measured on Modal (one RTX PRO 6000 Blackwell in an 8-vCPU, 64 GiB container), not on a GCP <code>g4-standard-48</code> VM, and are priced at the GCP <code>g4-standard-48</code> spot list price. The GPU costs below are therefore not a measured GCP bill; start-up and NetCDF-4 output times reflect the Modal host. The WRF timings were measured on the <code>c3-highcpu-176</code> spot VMs they are priced at.</p>
     </div>
-    <div class="table-box">
+    <div class="table-box" tabindex="0">
       <table role="table">
         <caption>24 h forecast cost, hourly output, at 7 December 2026 GCP spot list prices (<code>c3-highcpu-176</code> $2.651968/h, <code>g4-standard-48</code> $1.737880/h; GPU projected) — USD and TRY (CPU/GPU cost ratio in parentheses)</caption>
         <thead role="rowgroup">
@@ -611,7 +620,7 @@
     <details class="disclosure">
       <summary>Cost per forecast hour (USD), history off and hourly output, all WRF builds</summary>
       <div class="disclosure-body">
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table">
             <caption>Cost per forecast hour (USD) for a 24 h forecast — GCP spot list prices of 7 December 2026 (CPU <code>c3-highcpu-176</code> $2.651968/h, GPU <code>g4-standard-48</code> $1.737880/h, GPU projected; CPU/GPU cost ratio vs best same-precision WRF in parentheses)</caption>
             <thead role="rowgroup">
@@ -748,7 +757,7 @@
       <h2 id="energy-title">GPU board energy</h2>
     </div>
     <p class="measure">GPU board energy was integrated from <code>nvidia-smi power.draw</code> (GPU board only, excluding the host CPU and system) during the history-off runs. <strong>CPU energy was not measurable on the GCP <code>c3-highcpu-176</code> VM</strong> (no RAPL counters under <code>/sys/class/powercap</code> and no <code>perf</code> energy counters), so no CPU/GPU energy ratio is reported.</p>
-    <div class="table-box">
+    <div class="table-box" tabindex="0">
       <table role="table">
         <caption>GPU board power and energy, history off (nvidia-smi power.draw; board only, not host)</caption>
         <thead role="rowgroup">
@@ -864,7 +873,7 @@
         <p class="measure">Across C1–C4 against a 24-core (48-vCPU) AMD EPYC 9B45 WRF baseline, v1.6.1 CUDA FP32 identity ran 6.0–11.2× as fast as stock WRF real*4; CUDA FP64 ran 1.9–3.3× as fast as stock WRF real*4 and 2.9–5.6× as fast as WRF real*8.</p>
         <p class="measure">CPPWRF v1.6.1 (<code>418e0e60</code>) used Release builds with <code>nvcc</code> 13.1.115 and GCC/G++ 13.3.0 on one NVIDIA RTX PRO 6000 Blackwell Server Edition (<code>sm_120</code>) with four OpenMP host threads, after a 30-minute warm-up and five interleaved timed blocks with history off. The session measured CPPWRF only and reused the v1.2.1 WRF v4.8.0 baseline (gfortran 14.2, glibc 2.41, best of eight screened layouts) from another Colab G4 VM, so speed-ups include variation between sessions.</p>
         <p class="note measure">Reused 24-core WRF medians in ms/step (stock real*4, tuned real*4, stock real*8): C1 (46.5, 40.9, 72.8), C2 (478.4, 427.4, 842.3), C3 (196.9, 151.4, 241.6), C4 (501.1, 402.3, 704.5).</p>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table" class="matrix">
             <caption>Historical: CPPWRF v1.6.1 median steady step times vs 24-core Colab G4 WRF</caption>
             <thead role="rowgroup">
@@ -952,7 +961,7 @@
       <summary>v1.4.0 steady stepping, layouts and hourly history on Colab G4 (23–24 November 2026)</summary>
       <div class="disclosure-body">
         <p class="measure">Ran on one Colab G4 runtime (NVIDIA RTX PRO 6000 Blackwell 96 GB and 24-core / 48-thread AMD EPYC 9B45) using CPPWRF v1.4.0 (<code>a63ed9f</code>) and WRF v4.8.0 (gfortran 14.2, glibc 2.41, MPICH; stock real*4/real*8 <code>-O2 -ftree-vectorize -funroll-loops</code>, tuned real*4 <code>-O3 -march=native -funroll-loops</code>). Fast CUDA FP32 was deprecated in v1.8.0. Same-precision steady speed-ups use stock WRF real*4 for FP32 builds and stock WRF real*8 for FP64 builds (five blocks, three for CPU FP64; CV at most 0.80%).</p>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table" class="matrix">
             <caption>Historical: CPPWRF v1.4.0 median seconds per simulated hour (speed-up in parentheses)</caption>
             <thead role="rowgroup">
@@ -1011,7 +1020,7 @@
             </tbody>
           </table>
         </div>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table" class="matrix">
             <caption>Historical: v1.4.0 process layouts (24-core Colab G4)</caption>
             <thead role="rowgroup">
@@ -1070,7 +1079,7 @@
             </tbody>
           </table>
         </div>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table" class="history">
             <caption>Historical: v1.4.0 median wall time and Colab GPU runtime charges with hourly history (three timed blocks)</caption>
             <thead role="rowgroup">
@@ -1123,7 +1132,7 @@
       <summary>v1.4.0 exact checks within the Colab G4 benchmark</summary>
       <div class="disclosure-body">
         <p class="measure">Comparisons used every variable and frame at tolerance 0, including dimensions, types and attributes, with <code>TITLE</code> excluded. On the AMD host, the default CPPWRF FP64 build uses Intel-equivalent vector <code>log</code> and <code>log10</code>; the CPU FP64 machine-math build uses the host’s versions.</p>
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table" class="identity-table">
             <caption>Historical: exact comparisons in the v1.4.0 history-on benchmark</caption>
             <thead role="rowgroup">
@@ -1177,17 +1186,17 @@
         <div class="figures">
           <h3>Speed-up by case and WRF build (v1.4.0, 24-core Colab G4)</h3>
           <figure class="plate">
-            <div class="img"><img src="assets/speedup.png" width="1200" height="810" loading="lazy" decoding="async" alt="Historical v1.4.0 Colab G4 plot: across C1–C4, CUDA FP32 identity has larger steady-stepping speed-ups than CUDA FP64 against stock or tuned 24-core WRF real*4."></div>
+            <div class="img" tabindex="0"><img src="assets/speedup.png" width="1200" height="810" loading="lazy" decoding="async" alt="Historical v1.4.0 Colab G4 plot: across C1–C4, CUDA FP32 identity has larger steady-stepping speed-ups than CUDA FP64 against stock or tuned 24-core WRF real*4."></div>
             <figcaption>Historical v1.4.0 (24-core Colab G4): columns compare CPPWRF with stock WRF real*4, tuned WRF real*4 and WRF real*8 at their fastest screened layouts. Rows show steady stepping with history off, wall time with history off and wall time with hourly history. Bars show median speed-ups and whiskers span the smallest to largest per-block ratios. <a href="assets/speedup.png" aria-label="Open full-size plot: Historical v1.4.0 speed-up plot comparing CPPWRF builds with three WRF builds">Full-size plot</a></figcaption>
           </figure>
           <h3>Wall-time breakdown (v1.4.0, 24-core Colab G4)</h3>
           <figure class="plate">
-            <div class="img"><img src="assets/wall-time.png" width="1200" height="690" loading="lazy" decoding="async" alt="Historical v1.4.0 Colab G4 plot: hourly history output adds to wall time for all four cases. On CUDA, some history output overlaps stepping."></div>
+            <div class="img" tabindex="0"><img src="assets/wall-time.png" width="1200" height="690" loading="lazy" decoding="async" alt="Historical v1.4.0 Colab G4 plot: hourly history output adds to wall time for all four cases. On CUDA, some history output overlaps stepping."></div>
             <figcaption>Historical v1.4.0 (24-core Colab G4): splits the median wall-time run into steady steps, the first step, history output, input reads during stepping and remaining time, with history off (left) and hourly history (right). <a href="assets/wall-time.png" aria-label="Open full-size plot: Historical v1.4.0 wall-time breakdown for C1 through C4 with history off and on">Full-size plot</a></figcaption>
           </figure>
           <h3>GPU energy and WRF layout screening (v1.4.0, 24-core Colab G4)</h3>
           <figure class="plate">
-            <div class="img"><img src="assets/energy-layouts.png" width="1200" height="1044" loading="lazy" decoding="async" alt="Historical v1.4.0 Colab G4 plot: with history off, CUDA FP32 uses less GPU board energy per simulated day than CUDA FP64. The fastest WRF layout varies by case and build."></div>
+            <div class="img" tabindex="0"><img src="assets/energy-layouts.png" width="1200" height="1044" loading="lazy" decoding="async" alt="Historical v1.4.0 Colab G4 plot: with history off, CUDA FP32 uses less GPU board energy per simulated day than CUDA FP64. The fastest WRF layout varies by case and build."></div>
             <figcaption>Historical v1.4.0 (24-core Colab G4): upper panels show GPU board energy in Wh per simulated day and steady GPU board power in watts with history off; lower panels show median 24-core WRF step time per layout relative to the fastest screened layout. <a href="assets/energy-layouts.png" aria-label="Open full-size plot: Historical v1.4.0 GPU board energy and power, and WRF process layout screening">Full-size plot</a></figcaption>
           </figure>
         </div>
@@ -1204,7 +1213,7 @@
     <details class="disclosure">
       <summary>Selected rank counts and stepping times</summary>
       <div class="disclosure-body">
-        <div class="table-box">
+        <div class="table-box" tabindex="0">
           <table role="table">
             <caption>Stepping seconds per simulated hour at selected rank counts</caption>
             <thead role="rowgroup">

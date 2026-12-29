@@ -1,4 +1,4 @@
-// cppwrf.org: colour theme toggle and the small-screen menu. Everything works without this file.
+// Colour theme, small-screen navigation and cover controls.
 (function () {
   var root = document.documentElement;
   var KEY = "cppwrf-theme";
@@ -33,8 +33,26 @@
       menu.setAttribute("aria-expanded", open ? "true" : "false");
     }
     menu.addEventListener("click", function () { set(!header.classList.contains("open")); });
+    function closeOutside(e) {
+      if (header.classList.contains("open") && !header.contains(e.target)) set(false);
+    }
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    window.matchMedia("(max-width: 980px)").addEventListener("change", function () { set(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && header.classList.contains("open")) { set(false); menu.focus(); }
+    });
+  }
+
+  var scrollButton = document.querySelector(".scroll-down");
+  if (scrollButton) {
+    scrollButton.form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var main = document.getElementById("main");
+      main.focus({ preventScroll: true });
+      main.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
     });
   }
 })();

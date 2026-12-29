@@ -26,15 +26,21 @@
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script src="assets/site.js" defer></script>
   <!-- /chrome:head -->
-  <script src="assets/hero.js" defer></script>
+  <script>
+    try {
+      if (localStorage.getItem('cppwrf-wind') === 'mono')
+        document.documentElement.classList.add('wind-mono');
+    } catch {}
+  </script>
 </head>
 <body>
 <!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
+<div class="first-screen">
 <header class="site-header">
-  <div class="shell head-bar">
-    <a class="brand" href="index.html"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64"><span class="brand-word">CPPWRF</span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div id="site-menu">
+    <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Overview</a></li>
         <li><a href="verification.html">Verification</a></li>
@@ -44,14 +50,34 @@
         <li><a href="cite.html">Cite</a></li>
       </ul>
     </nav>
-    <div class="head-tools">
-      <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
-      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    </div>
+    <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
   </div>
+  <a class="lab" href="index.html">
+    <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
+      <title>XASMLAB</title>
+      <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
+      <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
+      <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
+      <path d="M440 0H459V83H511V100H440Z"/>
+      <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
+    </svg>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 </header>
 <!-- /chrome:header -->
+  <div class="cover">
+    <img src="assets/cppwrf-wind.webp" width="2560" height="2560" alt="" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+    <h1 id="title">CPPWRF</h1>
+    <form action="#main">
+      <button class="scroll-down" type="submit">Scroll down</button>
+    </form>
+    <button class="wind-toggle" type="button" hidden>Mono</button>
+  </div>
+</div>
+<script src="assets/wind.js" defer></script>
 <main id="main" tabindex="-1">
 
   <section class="overview" aria-labelledby="title">
@@ -98,7 +124,7 @@
       <div class="shell intro">
         <div class="summary">
           <p class="label">WRF-ARW v4.8.0 · C++20 · CUDA · OpenMP</p>
-          <h1 id="title">CPPWRF <span class="sub">The WRF-ARW weather model, ported to C++20 and CUDA</span></h1>
+          <p class="sub">The WRF-ARW weather model, ported to C++20 and CUDA</p>
           <p class="lede">One source tree for OpenMP CPUs and NVIDIA GPUs, in FP64 or FP32. In verified configurations its output is <strong>bit-identical to WRF’s</strong>: every compared value of every variable and output time is equal at <strong class="zero">tolerance&nbsp;0</strong>.</p>
           <ul class="actions">
             <li><a class="button" href="https://github.com/Xassemblianist/CPPWRF"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6V20c-3.3.7-4-1.3-4-1.3-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 6 0C17.2 4.6 18.2 5 18.2 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.7 1.1.7 2.2v3.5c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>Source on GitHub</a></li>
