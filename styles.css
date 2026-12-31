@@ -217,7 +217,9 @@ html:not(.landed) .first-screen .pill:hover, .scroll-down:hover, .wind-toggle:ho
 .place li a:is(:hover, [aria-current]) { color: var(--ink) }
 @media (prefers-reduced-motion: reduce) { .ground, .site-header, .place { transition: none } }
 
-@media (1280px < width < 1420px) { .site-nav { gap: 6px } .site-nav .pill { padding-inline: 12px } }
+/* Room for the full laboratory name at the top of the first page (intro.js). */
+.opening .lab .wordmark { visibility: hidden }
+@media (1280px < width < 1700px) { .site-nav { gap: 6px } .site-nav .pill { padding-inline: 11px } }
 @media (max-width: 1280px) {
   :root { --pill: 36px }
   .no-js .cover { min-height: max(100dvh, 680px) }
