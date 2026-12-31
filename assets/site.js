@@ -38,7 +38,7 @@
     }
     document.addEventListener("click", closeOutside);
     document.addEventListener("focusin", closeOutside);
-    window.matchMedia("(max-width: 980px)").addEventListener("change", function () { set(false); });
+    window.matchMedia("(max-width: 1280px)").addEventListener("change", function () { set(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && header.classList.contains("open")) { set(false); menu.focus(); }
     });

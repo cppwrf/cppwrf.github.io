@@ -8,9 +8,9 @@ Open `index.html` in a browser, or serve the repository root locally.
 python3 -m http.server --bind 127.0.0.1 8000
 ```
 
-For GitHub Pages, publish from the repository branch and its root directory. The root includes `.nojekyll` so GitHub Pages can serve the files directly. The site uses static HTML, one stylesheet, a small script (`assets/site.js`: theme toggle and phone menu), local images and self-hosted fonts: IBM Plex Sans and IBM Plex Mono, and Sora for the wordmark (all SIL OFL 1.1, licences in `assets/fonts/`). No third-party requests.
+For GitHub Pages, publish from the repository branch and its root directory. The root includes `.nojekyll` so GitHub Pages can serve the files directly. The site uses static HTML, one stylesheet, a small script (`assets/site.js`: theme toggle and phone menu), local images and self-hosted fonts: IBM Plex Sans and IBM Plex Mono, and Sora (SIL OFL 1.1, licences in `assets/fonts/`), and XASMFont, the laboratory's own display font. No third-party requests.
 
-The design system is described in [DESIGN.md](DESIGN.md). The header, footer and shared `<head>` block are written into every page by `tools/sync_chrome.py`; run it after changing the navigation or the release version:
+The design system is described in [DESIGN.md](DESIGN.md). The header, footer and shared `<head>` block are written into every page by `tools/sync_chrome.py`; run it after changing the navigation or the release version. **It still holds the previous header and footer: update its templates to the ones in `docs.html` before running it.**
 
 ```sh
 python3 tools/sync_chrome.py

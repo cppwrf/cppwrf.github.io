@@ -11,40 +11,36 @@
   <meta property="og:title" content="Docs · CPPWRF">
   <meta property="og:description" content="Install CPPWRF, run the self-test, and start a real-data forecast with WPS inputs.">
   <meta property="og:url" content="https://cppwrf.org/docs.html">
-  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image" content="https://cppwrf.org/assets/card.jpg">
   <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
   <meta name="twitter:card" content="summary_large_image">
   <!-- chrome:head -->
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#091322" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=e95b8c20d4f3">
+  <link rel="preload" href="assets/fonts/XASMFont.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=xasm1">
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/page.js" defer></script>
   <!-- /chrome:head -->
 </head>
 <body>
 <!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
-  <div id="site-menu">
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html">Overview</a></li>
-        <li><a href="verification.html">Verification</a></li>
-        <li><a href="performance.html">Performance</a></li>
-        <li><a href="bugs.html">Bugs</a></li>
-        <li><a href="docs.html" aria-current="page">Docs</a></li>
-        <li><a href="cite.html">Cite</a></li>
-      </ul>
-    </nav>
-    <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
-  </div>
+  <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <nav class="site-nav" id="site-menu" aria-label="Main">
+    <a class="pill" href="index.html">Overview</a>
+    <a class="pill" href="verification.html">Verification</a>
+    <a class="pill" href="performance.html">Performance</a>
+    <a class="pill" href="bugs.html">Bugs</a>
+    <a class="pill" href="docs.html" aria-current="page">Docs</a>
+    <a class="pill" href="cite.html">Cite</a>
+  </nav>
   <a class="lab" href="https://xasmlab.github.io/">
     <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
       <title>XASMLAB</title>
@@ -57,8 +53,12 @@
       <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
     </svg>
   </a>
-  <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  <div class="site-end">
+    <a class="pill version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
+    <button class="pill theme-toggle" id="theme" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+  </div>
 </header>
+<div class="ground"></div>
 <!-- /chrome:header -->
 <main id="main" tabindex="-1">
   <header class="page-head">
@@ -80,7 +80,6 @@
 
   <section class="section shell" id="install" aria-labelledby="install-title">
     <div class="sec-head">
-      <p class="label"><b>01</b> Install</p>
       <h2 id="install-title">Install CPPWRF</h2>
     </div>
     <div class="rail with-code">
@@ -116,7 +115,6 @@ export PATH="$HOME/cppwrf/bin:$PATH"
 
   <section class="section shell" id="forecast" aria-labelledby="forecast-title">
     <div class="sec-head">
-      <p class="label"><b>02</b> First forecast</p>
       <h2 id="forecast-title">First real-data forecast</h2>
     </div>
     <div class="rail">
@@ -137,7 +135,6 @@ export PATH="$HOME/cppwrf/bin:$PATH"
 
   <section class="section shell" id="guides" aria-labelledby="guides-title">
     <div class="sec-head">
-      <p class="label"><b>03</b> Guides</p>
       <h2 id="guides-title">Guides on GitHub</h2>
     </div>
     <ul class="index dense guides">
@@ -165,40 +162,32 @@ export PATH="$HOME/cppwrf/bin:$PATH"
 </main>
 <!-- chrome:footer -->
 <footer class="site-footer">
-  <div class="shell">
-    <div class="foot-grid">
-      <div>
-        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
-        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
-        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
-      </div>
-      <nav aria-label="Site">
-        <h2>Site</h2>
-        <ul>
-          <li><a href="index.html">Overview</a></li>
-          <li><a href="verification.html">Verification</a></li>
-          <li><a href="performance.html">Performance</a></li>
-          <li><a href="bugs.html">Bugs</a></li>
-          <li><a href="docs.html">Docs</a></li>
-          <li><a href="cite.html">Cite</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Project">
-        <h2>Project</h2>
-        <ul>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6">Release v1.8.6</a></li>
-          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a></li>
-          <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
-          <li><a href="cite.html">Cite</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-legal">
-      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
-      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
-    </div>
+  <div>
+    <h2>CPPWRF</h2>
+    <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+    <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+  </div>
+  <nav aria-label="Project">
+    <h2>Project</h2>
+    <a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a>
+    <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6">Release v1.8.6</a>
+    <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a>
+    <a href="https://github.com/sponsors/Xassemblianist">Sponsor</a>
+  </nav>
+  <nav aria-label="Publications">
+    <h2>Publications</h2>
+    <a href="performance.html#paper">Model description, submitted to GMD</a>
+    <a href="https://doi.org/10.5281/zenodo.24442751">Software archive on Zenodo</a>
+    <a href="cite.html">How to cite CPPWRF</a>
+  </nav>
+  <nav aria-label="Laboratory">
+    <h2>Xassembly Laboratory</h2>
+    <a href="https://xasmlab.github.io/">XASMLAB</a>
+    <a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS, a port of MPAS-Atmosphere 8.4.2</a>
+  </nav>
+  <div class="foot-legal">
+    <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
+    <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
   </div>
 </footer>
 <!-- /chrome:footer -->

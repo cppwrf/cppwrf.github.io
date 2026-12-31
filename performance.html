@@ -11,40 +11,36 @@
   <meta property="og:title" content="Performance · CPPWRF">
   <meta property="og:description" content="CPPWRF v1.8.1 vs WRF-ARW v4.8.0 benchmarks: full 176-vCPU GCP node against one NVIDIA RTX PRO 6000 Blackwell, covering steady stepping, hourly output, 24 h forecast cost, GPU energy and earlier Colab G4 history.">
   <meta property="og:url" content="https://cppwrf.org/performance.html">
-  <meta property="og:image" content="https://cppwrf.org/assets/og-card.png">
+  <meta property="og:image" content="https://cppwrf.org/assets/card.jpg">
   <meta property="og:image:alt" content="CPPWRF, a C++20/CUDA port of WRF-ARW v4.8.0">
   <meta name="twitter:card" content="summary_large_image">
   <!-- chrome:head -->
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#091322" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/mark.png">
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=e95b8c20d4f3">
+  <link rel="preload" href="assets/fonts/XASMFont.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=xasm1">
   <script>document.documentElement.className="js";try{var t=localStorage.getItem("cppwrf-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/page.js" defer></script>
   <!-- /chrome:head -->
 </head>
 <body>
 <!-- chrome:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
-  <div id="site-menu">
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html">Overview</a></li>
-        <li><a href="verification.html">Verification</a></li>
-        <li><a href="performance.html" aria-current="page">Performance</a></li>
-        <li><a href="bugs.html">Bugs</a></li>
-        <li><a href="docs.html">Docs</a></li>
-        <li><a href="cite.html">Cite</a></li>
-      </ul>
-    </nav>
-    <a class="version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
-  </div>
+  <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <nav class="site-nav" id="site-menu" aria-label="Main">
+    <a class="pill" href="index.html">Overview</a>
+    <a class="pill" href="verification.html">Verification</a>
+    <a class="pill" href="performance.html" aria-current="page">Performance</a>
+    <a class="pill" href="bugs.html">Bugs</a>
+    <a class="pill" href="docs.html">Docs</a>
+    <a class="pill" href="cite.html">Cite</a>
+  </nav>
   <a class="lab" href="https://xasmlab.github.io/">
     <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
       <title>XASMLAB</title>
@@ -57,8 +53,12 @@
       <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
     </svg>
   </a>
-  <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  <div class="site-end">
+    <a class="pill version" href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6" title="Latest release">v1.8.6</a>
+    <button class="pill theme-toggle" id="theme" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+  </div>
 </header>
+<div class="ground"></div>
 <!-- /chrome:header -->
 <main id="main" tabindex="-1">
   <header class="page-head">
@@ -85,7 +85,7 @@
 
   <section class="section shell" id="protocol" aria-labelledby="protocol-title">
     <div class="sec-head">
-      <p class="label"><b>01</b> Protocol · 7 December 2026</p>
+      <p class="label">Protocol · 7 December 2026</p>
       <h2 id="protocol-title">Full-node benchmark protocol</h2>
     </div>
     <dl class="results benchmarks">
@@ -185,7 +185,6 @@
 
   <section class="section shell" id="steady" aria-labelledby="steady-title">
     <div class="sec-head">
-      <p class="label"><b>02</b> Steady stepping</p>
       <h2 id="steady-title">Steady stepping with history off</h2>
     </div>
     <p class="measure">Across C1–C4, M15 and L15, CPPWRF v1.8.1 CUDA FP32 identity ran <strong class="mono">4.4–8.1×</strong> as fast as the faster of stock (<code>-O2</code>) and tuned (<code>-O3 -march=native</code>) WRF v4.8.0 real*4 on the full 176-vCPU node (5.3–9.1× vs stock <code>-O2</code>). CUDA FP64 ran <strong class="mono">1.8–3.1×</strong> as fast as the faster WRF real*8 build (2.0–3.4× vs stock <code>-O2</code>).</p>
@@ -468,7 +467,6 @@
 
   <section class="section shell" id="history" aria-labelledby="history-title">
     <div class="sec-head">
-      <p class="label"><b>03</b> Hourly output</p>
       <h2 id="history-title">Whole-run wall time with hourly output</h2>
     </div>
     <p class="measure">Both models write one NetCDF-4 frame per simulated hour using deflate level 2: 25 frames for 24 h C1, 7 frames for 6 h C2 and C3, 14 frames (7 per domain) for 6 h C4, and 2 frames for 1 h M15 and L15. Wall time runs from process launch to exit (median of <code>n = 2</code> timed runs per case and build).</p>
@@ -550,7 +548,6 @@
 
   <section class="section shell" id="cost" aria-labelledby="cost-title">
     <div class="sec-head">
-      <p class="label"><b>04</b> Forecast cost</p>
       <h2 id="cost-title">24 h forecast cost</h2>
     </div>
     <p class="measure">Cost figures are projections: measured run times multiplied by Google Cloud Compute Engine spot list prices effective 7 December 2026 in <code>us-central1</code> (vCPU, memory and GPU charges only; disk and network not included). CPU: one <code>c3-highcpu-176</code> spot VM (176 vCPUs, 352 GiB), the machine type WRF ran on, at <strong class="mono">$2.651968/h</strong> (176 × $0.01228 per vCPU-hour + 352 × $0.001394 per GiB-hour). GPU: one <code>g4-standard-48</code> spot VM (1 × RTX PRO 6000 96 GB, 48 vCPUs, 180 GiB) at <strong class="mono">$1.737880/h</strong> (1 × $0.4672 per GPU-hour + 48 × $0.01826 per vCPU-hour + 180 × $0.00219 per GiB-hour). TRY equivalents use GCP’s 7 December 2026 billing conversion rate, 50.67735 TRY/USD.</p>
@@ -753,7 +750,6 @@
 
   <section class="section shell" id="energy" aria-labelledby="energy-title">
     <div class="sec-head">
-      <p class="label"><b>05</b> Energy</p>
       <h2 id="energy-title">GPU board energy</h2>
     </div>
     <p class="measure">GPU board energy was integrated from <code>nvidia-smi power.draw</code> (GPU board only, excluding the host CPU and system) during the history-off runs. <strong>CPU energy was not measurable on the GCP <code>c3-highcpu-176</code> VM</strong> (no RAPL counters under <code>/sys/class/powercap</code> and no <code>perf</code> energy counters), so no CPU/GPU energy ratio is reported.</p>
@@ -862,7 +858,7 @@
 
   <section class="section shell" id="history-archive" aria-labelledby="archive-title">
     <div class="sec-head">
-      <p class="label"><b>06</b> Earlier benchmarks · historical</p>
+      <p class="label">Earlier benchmarks · historical</p>
       <h2 id="archive-title">Earlier 24-core Colab G4 benchmarks (v1.6.1 and v1.4.0)</h2>
     </div>
     <p class="measure">These earlier sessions compared one NVIDIA RTX PRO 6000 Blackwell against a 24-core (48-vCPU) AMD EPYC 9B45 CPU on Google Colab G4 rather than a full multi-socket CPU node. They are kept here as historical reference for v1.6.1 (29 November 2026) and v1.4.0 (23–24 November 2026, accompanying the model description).</p>
@@ -1206,7 +1202,6 @@
 
   <section class="section shell" id="mpi" aria-labelledby="mpi-title">
     <div class="sec-head">
-      <p class="label"><b>07</b> CPU MPI scaling</p>
       <h2 id="mpi-title">Earlier CPU MPI scaling measurements</h2>
     </div>
     <p class="measure">A separate one-hour measurement on one Colab G4 (AMD EPYC 9B45, 24 cores and 48 vCPUs) compared WRF-ARW v4.8.0 real*8 <code>dmpar</code> (gfortran 14.2) with CPPWRF CPU FP64. Both used MPICH 4.2.1 over shared memory. The cases were P4 (119 × 89 × 44, radiation every minute), L (359 × 269 × 44, radiation every 15 minutes) and the N3 two-way nest (radiation every minute). Each rank used one thread. History was off and each layout was timed once.</p>
@@ -1301,7 +1296,6 @@
 
   <section class="section shell" id="paper" aria-labelledby="paper-title">
     <div class="sec-head">
-      <p class="label"><b>08</b> Model description</p>
       <h2 id="paper-title">Model description</h2>
     </div>
     <p>The CPPWRF v1.6.0 software archive accompanies the model description submitted to Geoscientific Model Development. Its benchmark is the v1.4.0 Colab G4 session (<code>a63ed9f</code>, <a href="#v140-history">above</a>).</p>
@@ -1313,40 +1307,32 @@
 </main>
 <!-- chrome:footer -->
 <footer class="site-footer">
-  <div class="shell">
-    <div class="foot-grid">
-      <div>
-        <p class="foot-brand"><img class="mark-light" src="assets/mark-64.png" alt="" width="60" height="64"><img class="mark-dark" src="assets/mark-dark-64.png" alt="" width="64" height="64">CPPWRF</p>
-        <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
-        <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
-      </div>
-      <nav aria-label="Site">
-        <h2>Site</h2>
-        <ul>
-          <li><a href="index.html">Overview</a></li>
-          <li><a href="verification.html">Verification</a></li>
-          <li><a href="performance.html">Performance</a></li>
-          <li><a href="bugs.html">Bugs</a></li>
-          <li><a href="docs.html">Docs</a></li>
-          <li><a href="cite.html">Cite</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Project">
-        <h2>Project</h2>
-        <ul>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6">Release v1.8.6</a></li>
-          <li><a href="https://doi.org/10.5281/zenodo.24442751">Zenodo archive</a></li>
-          <li><a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a></li>
-          <li><a href="https://github.com/sponsors/Xassemblianist">Sponsor</a></li>
-          <li><a href="cite.html">Cite</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-legal">
-      <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
-      <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
-    </div>
+  <div>
+    <h2>CPPWRF</h2>
+    <p>A C++20/CUDA port of WRF-ARW v4.8.0 for OpenMP CPUs and NVIDIA GPUs.</p>
+    <p>Ömer Kaan Yılmaz · Türkiye<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+  </div>
+  <nav aria-label="Project">
+    <h2>Project</h2>
+    <a href="https://github.com/Xassemblianist/CPPWRF">Source on GitHub</a>
+    <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6">Release v1.8.6</a>
+    <a href="https://github.com/Xassemblianist/CPPWRF/blob/main/docs/LICENSING.md">Licensing</a>
+    <a href="https://github.com/sponsors/Xassemblianist">Sponsor</a>
+  </nav>
+  <nav aria-label="Publications">
+    <h2>Publications</h2>
+    <a href="performance.html#paper">Model description, submitted to GMD</a>
+    <a href="https://doi.org/10.5281/zenodo.24442751">Software archive on Zenodo</a>
+    <a href="cite.html">How to cite CPPWRF</a>
+  </nav>
+  <nav aria-label="Laboratory">
+    <h2>Xassembly Laboratory</h2>
+    <a href="https://xasmlab.github.io/">XASMLAB</a>
+    <a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS, a port of MPAS-Atmosphere 8.4.2</a>
+  </nav>
+  <div class="foot-legal">
+    <p>CPPWRF is free software under GPL-3.0-or-later. The included AER RRTMG/RRTM and UCAR Noah-MP material retains its upstream no-sale terms; see <a href="cite.html#license">License</a>.</p>
+    <p>WRF was developed at NCAR, operated by UCAR. WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR.</p>
   </div>
 </footer>
 <!-- /chrome:footer -->
